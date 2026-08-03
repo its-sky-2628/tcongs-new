@@ -1,0 +1,860 @@
+@import "tailwindcss";
+
+/* ========================================
+   TCONGS — GLOBAL DESIGN SYSTEM
+======================================== */
+
+:root {
+  --bg: #f3f0e9;
+  --surface: #ebe7de;
+
+  --dark: #111111;
+  --dark-soft: #181818;
+
+  --text: #111111;
+  --text-muted: #696969;
+
+  --accent: #2563EB;
+  --accent-dark: #9fd600;
+
+  --border: rgba(17, 17, 17, 0.12);
+
+  --container: 1440px;
+}
+
+/* ========================================
+   RESET
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--bg);
+  color: var(--text);
+
+  font-family:
+    Inter,
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ========================================
+   SELECTION
+======================================== */
+
+::selection {
+  background: var(--accent);
+  color: var(--dark);
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b4b0a7;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8f8b83;
+}
+
+/* ========================================
+   LAYOUT
+======================================== */
+
+.site-container {
+  width: min(
+    calc(100% - 48px),
+    var(--container)
+  );
+
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: 120px;
+}
+
+/* ========================================
+   TYPOGRAPHY
+======================================== */
+
+.display-text {
+  font-size: clamp(
+    4rem,
+    9vw,
+    9.5rem
+  );
+
+  line-height: 0.88;
+  letter-spacing: -0.07em;
+  font-weight: 800;
+}
+
+.section-title {
+  font-size: clamp(
+    2.8rem,
+    6vw,
+    6rem
+  );
+
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  font-weight: 750;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ========================================
+   UTILITY
+======================================== */
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .site-container {
+    width: min(
+      calc(100% - 32px),
+      var(--container)
+    );
+  }
+
+  .section-padding {
+    padding-block: 80px;
+  }
+
+  .display-text {
+    letter-spacing: -0.055em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ========================================
+   HERO TICKER
+======================================== */
+
+.ticker-track {
+  animation: tcongsTicker 25s linear infinite;
+}
+
+@keyframes tcongsTicker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   SERVICES
+======================================== */
+
+.service-card {
+  isolation: isolate;
+}
+
+.service-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(37, 99, 235, 0.08),
+      transparent 35%
+    );
+
+  opacity: 1;
+  transition: opacity 0.4s ease;
+
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  opacity: 0;
+}
+
+/* ========================================
+   FOCUS STATES
+======================================== */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   SECTION ANCHORS
+======================================== */
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+
+/* ========================================
+   SERVICES
+======================================== */
+
+.service-card {
+  isolation: isolate;
+}
+
+.service-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(37, 99, 235, 0.08),
+      transparent 35%
+    );
+
+  opacity: 1;
+  transition: opacity 0.4s ease;
+
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  opacity: 0;
+}
+
+/* ========================================
+   FOCUS STATES
+======================================== */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   SECTION ANCHORS
+======================================== */
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+
+/* ========================================
+   PROCESS
+======================================== */
+
+.process-step::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--accent);
+
+  transition:
+    width 0.6s
+    cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.process-step:hover::after {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .process-step {
+    padding-block: 36px;
+  }
+
+  .process-step > div:last-child {
+    position: absolute;
+    right: 0;
+    top: 32px;
+  }
+}
+
+
+/* ========================================
+   SELECTED WORK
+======================================== */
+
+.work-marquee {
+  animation:
+    workMarquee 24s
+    linear infinite;
+}
+
+@keyframes workMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-marquee {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   PROJECT VISUAL POLISH
+======================================== */
+
+#work article {
+  transition:
+    opacity 0.35s ease;
+}
+
+#work article:hover {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  #work:has(article:hover)
+  article:not(:hover) {
+    opacity: 0.55;
+  }
+}
+
+
+/* ========================================
+   CAPABILITIES MARQUEE
+======================================== */
+
+.capabilities-track {
+  animation:
+    capabilitiesMarquee
+    20s linear infinite;
+}
+
+@keyframes capabilitiesMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capabilities-track {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   TECHNOLOGY
+======================================== */
+
+.tech-item {
+  isolation: isolate;
+}
+
+.tech-item::after {
+  content: "";
+
+  position: absolute;
+  right: -60px;
+  top: -60px;
+
+  width: 140px;
+  height: 140px;
+
+  border-radius: 999px;
+
+  background: rgba(
+    200,
+    255,
+    54,
+    0.08
+  );
+
+  filter: blur(30px);
+
+  transition:
+    opacity 0.3s ease;
+
+  pointer-events: none;
+}
+
+.tech-item:hover::after {
+  opacity: 0;
+}
+
+
+/* ========================================
+   CONTACT FORM
+======================================== */
+
+.contact-input {
+  border: 0;
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.12);
+
+  border-radius: 0;
+
+  background: transparent;
+
+  padding:
+    12px 0
+    14px;
+
+  color: white;
+
+  font-size: 15px;
+
+  outline: none;
+
+  transition:
+    border-color 0.25s ease;
+}
+
+.contact-input::placeholder {
+  color:
+    rgba(255, 255, 255, 0.22);
+}
+
+.contact-input:focus {
+  border-color: var(--accent);
+}
+
+select.contact-input {
+  cursor: pointer;
+}
+
+textarea.contact-input {
+  min-height: 140px;
+  line-height: 1.7;
+}
+
+/* Autofill */
+
+.contact-input:-webkit-autofill,
+.contact-input:-webkit-autofill:hover,
+.contact-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: white;
+
+  -webkit-box-shadow:
+    0 0 0 1000px #111111 inset;
+
+  transition:
+    background-color 9999s ease-in-out 0s;
+}
+
+
+/* ========================================
+   NAVIGATION POLISH
+======================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+button,
+a[href] {
+  -webkit-tap-highlight-color:
+    transparent;
+}
+
+/* ========================================
+   MOBILE INTERACTION
+======================================== */
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  button,
+  nav a {
+    min-height: 42px;
+  }
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer a {
+  text-underline-offset: 4px;
+}
+
+/* ========================================
+   BETTER TEXT RENDERING
+======================================== */
+
+body {
+  text-rendering:
+    optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* ========================================
+   MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ========================================
+   SUBTLE GRAIN
+======================================== */
+
+.grain-overlay {
+  opacity: 0.025;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.55'/%3E%3C/svg%3E");
+
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+
+/* ========================================
+   RESPONSIVE POLISH
+======================================== */
+
+@media (max-width: 1024px) {
+  .site-container {
+    width:
+      min(
+        calc(100% - 40px),
+        var(--container)
+      );
+  }
+}
+
+@media (max-width: 767px) {
+  .site-container {
+    width:
+      min(
+        calc(100% - 28px),
+        var(--container)
+      );
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  section {
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-container {
+    width:
+      calc(100% - 24px);
+  }
+}
+
+/* Prevent accidental horizontal scroll */
+
+html,
+body,
+#root {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+
+/* ========================================
+   HERO RESPONSIVE POLISH
+======================================== */
+
+@media (max-width: 767px) {
+  #home {
+    padding-top: 88px;
+  }
+
+  #home h1 {
+    font-size:
+      clamp(
+        3.6rem,
+        19vw,
+        6rem
+      );
+
+    line-height: 0.88;
+
+    letter-spacing: -0.07em;
+  }
+}
+
+@media (max-width: 390px) {
+  #home h1 {
+    font-size:
+      clamp(
+        3.25rem,
+        18vw,
+        5rem
+      );
+  }
+}
+
+
+/* ========================================
+   MOBILE SECTION POLISH
+======================================== */
+
+@media (max-width: 767px) {
+  .service-card {
+    min-height: 390px;
+  }
+
+  .tech-item {
+    min-height: 180px;
+  }
+
+  #work article {
+    padding-block: 44px;
+  }
+
+  #work article:first-of-type {
+    border-top: 1px solid
+      rgba(17, 17, 17, 0.1);
+  }
+
+  select,
+  input,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Avoid sticky behaviour on short screens */
+
+@media (max-height: 700px) {
+  .lg\:sticky {
+    position: static;
+  }
+}
+
+
+/* ========================================
+   FINAL SMOOTH NAVIGATION
+======================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* ========================================
+   TCONGS — FINAL INTERACTION POLISH
+======================================== */
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+textarea {
+  resize: vertical;
+}
+
+body,
+#root {
+  min-height: 100vh;
+}
+
+section {
+  isolation: isolate;
+}
+
+/* Better keyboard interaction */
+
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* smoother card rendering */
+
+.service-card,
+.tech-item {
+  contain: paint;
+}
+
+/* Mobile touch targets */
+
+@media (max-width: 768px) {
+  button,
+  nav a,
+  [role="button"] {
+    min-height: 42px;
+  }
+}

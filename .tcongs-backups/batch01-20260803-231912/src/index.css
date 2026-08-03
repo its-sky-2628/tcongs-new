@@ -1,0 +1,1677 @@
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+
+
+
+/* =========================================================
+   TCONGS PREMIUM DARK TECH BATCH 01
+
+   Visual Direction:
+   Deep Navy
+   Cyan
+   Teal
+   Violet
+   Warm Amber Micro Accent
+========================================================= */
+
+
+/* =========================================================
+   01 — DESIGN TOKENS
+========================================================= */
+
+:root {
+
+  --t-bg:
+    #060A12;
+
+  --t-bg-2:
+    #080E19;
+
+  --t-bg-3:
+    #0B1220;
+
+  --t-surface:
+    #0E1627;
+
+  --t-surface-2:
+    #111C30;
+
+  --t-surface-3:
+    #152137;
+
+
+  --t-white:
+    #F5F7FB;
+
+  --t-text:
+    #DCE4EF;
+
+  --t-muted:
+    #94A3B8;
+
+  --t-dim:
+    #66758B;
+
+
+  --t-cyan:
+    #22D3EE;
+
+  --t-teal:
+    #2DD4BF;
+
+  --t-violet:
+    #8B5CF6;
+
+  --t-indigo:
+    #6366F1;
+
+  --t-amber:
+    #F5B82E;
+
+
+  --t-border:
+    rgba(148,163,184,.13);
+
+  --t-border-strong:
+    rgba(148,163,184,.20);
+
+
+  --t-gradient:
+    linear-gradient(
+      100deg,
+      #22D3EE 0%,
+      #2DD4BF 40%,
+      #8B5CF6 100%
+    );
+
+
+  --t-gradient-alt:
+    linear-gradient(
+      110deg,
+      #22D3EE,
+      #6366F1 55%,
+      #8B5CF6
+    );
+
+
+  --t-shadow:
+    0 24px 80px
+    rgba(0,0,0,.34);
+
+
+  --t-radius:
+    22px;
+
+}
+
+
+/* =========================================================
+   02 — PAGE FOUNDATION
+========================================================= */
+
+html {
+
+  background:
+    var(--t-bg);
+
+  scroll-behavior:
+    smooth;
+
+}
+
+
+body {
+
+  margin:
+    0;
+
+  background:
+
+    radial-gradient(
+      900px 600px at 8% -10%,
+      rgba(34,211,238,.075),
+      transparent 65%
+    ),
+
+    radial-gradient(
+      800px 600px at 95% 18%,
+      rgba(139,92,246,.075),
+      transparent 65%
+    ),
+
+    var(--t-bg);
+
+  color:
+    var(--t-text);
+
+  -webkit-font-smoothing:
+    antialiased;
+
+  -moz-osx-font-smoothing:
+    grayscale;
+
+  overflow-x:
+    hidden;
+
+}
+
+
+#root {
+
+  min-height:
+    100vh;
+
+  isolation:
+    isolate;
+
+}
+
+
+/* =========================================================
+   03 — TEXT
+========================================================= */
+
+body p {
+
+  color:
+    var(--t-muted);
+
+}
+
+
+body h1,
+body h2,
+body h3,
+body h4 {
+
+  color:
+    var(--t-white);
+
+  letter-spacing:
+    -.025em;
+
+}
+
+
+body strong {
+
+  color:
+    var(--t-white);
+
+}
+
+
+/* =========================================================
+   04 — SELECTION
+========================================================= */
+
+::selection {
+
+  background:
+    rgba(34,211,238,.25);
+
+  color:
+    white;
+
+}
+
+
+/* =========================================================
+   05 — SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+
+  width:
+    8px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+  background:
+    #060A12;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+  background:
+    linear-gradient(
+      #1C3145,
+      #273653
+    );
+
+  border-radius:
+    999px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+  background:
+    #354967;
+
+}
+
+
+/* =========================================================
+   06 — LINKS
+========================================================= */
+
+a {
+
+  color:
+    inherit;
+
+  text-decoration:
+    none;
+
+}
+
+
+/* =========================================================
+   07 — SECTION COLOR NORMALIZATION
+
+   Removes harsh pure-white sections while retaining
+   intentional dark hierarchy.
+========================================================= */
+
+body section {
+
+  position:
+    relative;
+
+}
+
+
+body section[class*="bg-white"],
+body section[class*="bg-gray-50"],
+body section[class*="bg-slate-50"],
+body section[class*="bg-zinc-50"] {
+
+  background:
+    var(--t-bg-2) !important;
+
+  color:
+    var(--t-text) !important;
+
+}
+
+
+body section[class*="bg-black"] {
+
+  background:
+    var(--t-bg) !important;
+
+}
+
+
+/* =========================================================
+   08 — WHITE BACKGROUND NORMALIZATION
+========================================================= */
+
+body .bg-white {
+
+  background-color:
+    var(--t-surface) !important;
+
+}
+
+
+body .bg-black {
+
+  background-color:
+    var(--t-bg) !important;
+
+}
+
+
+/* =========================================================
+   09 — TEXT CONTRAST FIXES
+========================================================= */
+
+body .text-black,
+body .text-gray-900,
+body .text-slate-900,
+body .text-zinc-900 {
+
+  color:
+    var(--t-white) !important;
+
+}
+
+
+body .text-gray-800,
+body .text-slate-800 {
+
+  color:
+    #D7E0EC !important;
+
+}
+
+
+body .text-gray-700,
+body .text-slate-700,
+body .text-gray-600,
+body .text-slate-600 {
+
+  color:
+    var(--t-muted) !important;
+
+}
+
+
+body .text-gray-500,
+body .text-slate-500 {
+
+  color:
+    #77869A !important;
+
+}
+
+
+/* =========================================================
+   10 — OLD BLUE → CYAN SYSTEM
+========================================================= */
+
+body .text-blue-400,
+body .text-blue-500,
+body .text-blue-600 {
+
+  color:
+    var(--t-cyan) !important;
+
+}
+
+
+body .bg-blue-500,
+body .bg-blue-600 {
+
+  background:
+    linear-gradient(
+      100deg,
+      #22D3EE,
+      #2DD4BF
+    ) !important;
+
+  color:
+    #041015 !important;
+
+}
+
+
+/* =========================================================
+   11 — BORDERS
+========================================================= */
+
+body .border-gray-100,
+body .border-gray-200,
+body .border-gray-300,
+body .border-slate-200,
+body .border-slate-700,
+body .border-slate-800,
+body .border-white\/10 {
+
+  border-color:
+    var(--t-border) !important;
+
+}
+
+
+/* =========================================================
+   12 — PREMIUM CARDS
+========================================================= */
+
+.tcongs-card,
+.tech-card,
+[data-card],
+[class*="project-card"],
+[class*="service-card"],
+[class*="testimonial-card"],
+[class*="stat-card"] {
+
+  background:
+
+    linear-gradient(
+      145deg,
+      rgba(17,28,48,.86),
+      rgba(10,17,31,.78)
+    );
+
+  border:
+    1px solid var(--t-border);
+
+  box-shadow:
+    var(--t-shadow);
+
+  backdrop-filter:
+    blur(14px);
+
+  -webkit-backdrop-filter:
+    blur(14px);
+
+}
+
+
+/* =========================================================
+   13 — UNIVERSAL CARD HOVER
+========================================================= */
+
+.tcongs-card,
+.tech-card,
+[data-card] {
+
+  transition:
+
+    transform .35s
+    cubic-bezier(.22,1,.36,1),
+
+    border-color .35s ease,
+
+    box-shadow .35s ease;
+
+}
+
+
+.tcongs-card:hover,
+.tech-card:hover,
+[data-card]:hover {
+
+  transform:
+    translateY(-5px);
+
+  border-color:
+    rgba(34,211,238,.30);
+
+  box-shadow:
+
+    0 28px 80px
+    rgba(0,0,0,.40),
+
+    0 0 45px
+    rgba(34,211,238,.06);
+
+}
+
+
+/* =========================================================
+   14 — GRADIENT TEXT
+========================================================= */
+
+.tcongs-gradient-text,
+.gradient-text {
+
+  display:
+    inline-block;
+
+  background:
+    var(--t-gradient);
+
+  background-clip:
+    text;
+
+  -webkit-background-clip:
+    text;
+
+  color:
+    transparent !important;
+
+  -webkit-text-fill-color:
+    transparent;
+
+}
+
+
+/* =========================================================
+   15 — NAVBAR
+========================================================= */
+
+header,
+nav {
+
+  --nav-border:
+    rgba(255,255,255,.08);
+
+}
+
+
+nav[class*="fixed"],
+header[class*="fixed"] {
+
+  backdrop-filter:
+    blur(20px);
+
+  -webkit-backdrop-filter:
+    blur(20px);
+
+}
+
+
+.glass-nav {
+
+  background:
+    rgba(6,10,18,.72) !important;
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+    0 12px 45px rgba(0,0,0,.30);
+
+}
+
+
+/* =========================================================
+   16 — NAV LINKS
+========================================================= */
+
+nav a {
+
+  transition:
+    color .25s ease,
+    opacity .25s ease;
+
+}
+
+
+nav a:hover {
+
+  color:
+    var(--t-cyan);
+
+}
+
+
+/* =========================================================
+   17 — HERO
+========================================================= */
+
+.hero,
+#hero,
+section:first-of-type {
+
+  isolation:
+    isolate;
+
+}
+
+
+.hero::before,
+#hero::before {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  width:
+    700px;
+
+  height:
+    700px;
+
+  left:
+    -360px;
+
+  top:
+    -250px;
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(34,211,238,.08);
+
+  filter:
+    blur(130px);
+
+  pointer-events:
+    none;
+
+  z-index:
+    -1;
+
+}
+
+
+.hero::after,
+#hero::after {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  width:
+    700px;
+
+  height:
+    700px;
+
+  right:
+    -380px;
+
+  top:
+    80px;
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(139,92,246,.075);
+
+  filter:
+    blur(140px);
+
+  pointer-events:
+    none;
+
+  z-index:
+    -1;
+
+}
+
+
+/* =========================================================
+   18 — HERO HEADING
+========================================================= */
+
+.hero h1,
+#hero h1 {
+
+  color:
+    #F7F9FC;
+
+  text-shadow:
+    0 8px 40px rgba(0,0,0,.20);
+
+}
+
+
+/* =========================================================
+   19 — PRIMARY BUTTON
+========================================================= */
+
+.tcongs-primary,
+.btn-primary-tech {
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    10px;
+
+  border:
+    0;
+
+  border-radius:
+    12px;
+
+  background:
+
+    linear-gradient(
+      100deg,
+      #22D3EE,
+      #2DD4BF
+    );
+
+  color:
+    #041015;
+
+  font-weight:
+    700;
+
+  box-shadow:
+    0 14px 40px rgba(34,211,238,.18);
+
+  transition:
+
+    transform .25s ease,
+
+    box-shadow .25s ease,
+
+    filter .25s ease;
+
+}
+
+
+.tcongs-primary:hover,
+.btn-primary-tech:hover {
+
+  transform:
+    translateY(-2px);
+
+  filter:
+    brightness(1.06);
+
+  box-shadow:
+    0 18px 50px rgba(34,211,238,.27);
+
+}
+
+
+/* =========================================================
+   20 — SECONDARY BUTTON
+========================================================= */
+
+.tcongs-secondary,
+.btn-secondary-tech {
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  border:
+    1px solid rgba(255,255,255,.12);
+
+  border-radius:
+    12px;
+
+  background:
+    rgba(255,255,255,.035);
+
+  color:
+    var(--t-white);
+
+  backdrop-filter:
+    blur(10px);
+
+  transition:
+
+    border-color .25s ease,
+
+    background .25s ease,
+
+    transform .25s ease;
+
+}
+
+
+.tcongs-secondary:hover,
+.btn-secondary-tech:hover {
+
+  transform:
+    translateY(-2px);
+
+  border-color:
+    rgba(34,211,238,.32);
+
+  background:
+    rgba(34,211,238,.055);
+
+}
+
+
+/* =========================================================
+   21 — PRODUCT MOCKUP
+========================================================= */
+
+.product-mockup,
+[class*="mockup"] {
+
+  border-color:
+    rgba(148,163,184,.14) !important;
+
+  box-shadow:
+
+    0 35px 100px
+    rgba(0,0,0,.40),
+
+    0 0 80px
+    rgba(34,211,238,.035);
+
+}
+
+
+/* =========================================================
+   22 — SECTION LABELS
+========================================================= */
+
+.section-label,
+[class*="section-label"] {
+
+  color:
+    var(--t-cyan);
+
+  letter-spacing:
+    .14em;
+
+  text-transform:
+    uppercase;
+
+}
+
+
+/* =========================================================
+   23 — SERVICES
+========================================================= */
+
+#services {
+
+  background:
+
+    radial-gradient(
+      700px 500px at 90% 20%,
+      rgba(45,212,191,.045),
+      transparent 70%
+    ),
+
+    var(--t-bg-2);
+
+}
+
+
+/* =========================================================
+   24 — CAPABILITIES
+========================================================= */
+
+#capabilities {
+
+  background:
+    var(--t-bg);
+
+}
+
+
+/* =========================================================
+   25 — PROCESS
+========================================================= */
+
+#process {
+
+  background:
+
+    linear-gradient(
+      180deg,
+      #080E19,
+      #0A1120
+    ) !important;
+
+}
+
+
+/* =========================================================
+   26 — PROJECTS
+========================================================= */
+
+#projects {
+
+  background:
+
+    radial-gradient(
+      700px 500px at 15% 50%,
+      rgba(139,92,246,.05),
+      transparent 70%
+    ),
+
+    var(--t-bg);
+
+}
+
+
+/* =========================================================
+   27 — PROJECT CARD IMAGE
+========================================================= */
+
+#projects img {
+
+  transition:
+    transform .65s
+    cubic-bezier(.22,1,.36,1),
+
+    filter .4s ease;
+
+}
+
+
+#projects a:hover img,
+#projects [class*="group"]:hover img {
+
+  transform:
+    scale(1.025);
+
+}
+
+
+/* =========================================================
+   28 — LAUNCH TIMELINE
+========================================================= */
+
+#launch,
+#launch-timeline {
+
+  background:
+    #070B14;
+
+}
+
+
+/* =========================================================
+   29 — TIMELINE TRACK
+========================================================= */
+
+.launch-timeline-track {
+
+  background:
+    rgba(148,163,184,.13);
+
+}
+
+
+/* =========================================================
+   30 — TIMELINE PROGRESS
+========================================================= */
+
+.launch-timeline-progress {
+
+  background:
+
+    linear-gradient(
+      180deg,
+      #22D3EE 0%,
+      #2DD4BF 50%,
+      #8B5CF6 100%
+    );
+
+  box-shadow:
+
+    0 0 10px rgba(34,211,238,.55),
+
+    0 0 28px rgba(139,92,246,.22);
+
+}
+
+
+/* =========================================================
+   31 — TIMELINE GLOW HEAD
+========================================================= */
+
+.launch-timeline-progress::after {
+
+  background:
+    #2DD4BF;
+
+  box-shadow:
+
+    0 0 10px #22D3EE,
+
+    0 0 24px rgba(45,212,191,.65),
+
+    0 0 45px rgba(139,92,246,.30);
+
+}
+
+
+/* =========================================================
+   32 — TIMELINE ICON
+========================================================= */
+
+.launch-stage-icon {
+
+  background:
+    #080E19;
+
+  color:
+    var(--t-cyan);
+
+  border-color:
+    rgba(34,211,238,.28);
+
+}
+
+
+/* =========================================================
+   33 — ACTIVE TIMELINE ICON
+========================================================= */
+
+.launch-stage-icon-active {
+
+  color:
+    #FFFFFF;
+
+  border-color:
+    var(--t-teal);
+
+  background:
+
+    linear-gradient(
+      145deg,
+      rgba(34,211,238,.13),
+      rgba(139,92,246,.10)
+    );
+
+  box-shadow:
+
+    0 0 0 5px rgba(34,211,238,.04),
+
+    0 0 24px rgba(34,211,238,.18);
+
+}
+
+
+/* =========================================================
+   34 — TIMELINE TASK
+========================================================= */
+
+.launch-task {
+
+  background:
+    #0E1627;
+
+  color:
+    var(--t-muted);
+
+  border-color:
+    var(--t-border);
+
+}
+
+
+/* =========================================================
+   35 — ACTIVE TIMELINE TASK
+========================================================= */
+
+.launch-task-active {
+
+  color:
+    #DDE8F4;
+
+  border-color:
+    rgba(34,211,238,.22);
+
+  background:
+
+    linear-gradient(
+      90deg,
+      rgba(34,211,238,.055),
+      rgba(139,92,246,.025),
+      #0E1627 70%
+    );
+
+}
+
+
+/* =========================================================
+   36 — STATS
+========================================================= */
+
+#stats {
+
+  background:
+    var(--t-bg-2);
+
+}
+
+
+#stats [class*="text-"] {
+
+  text-shadow:
+    0 10px 35px rgba(0,0,0,.15);
+
+}
+
+
+/* =========================================================
+   37 — TESTIMONIALS
+========================================================= */
+
+#testimonials {
+
+  background:
+
+    radial-gradient(
+      800px 500px at 80% 50%,
+      rgba(99,102,241,.05),
+      transparent 70%
+    ),
+
+    var(--t-bg);
+
+}
+
+
+/* =========================================================
+   38 — TESTIMONIAL CARDS
+========================================================= */
+
+#testimonials article,
+#testimonials [class*="card"] {
+
+  border-color:
+    var(--t-border);
+
+}
+
+
+/* =========================================================
+   39 — QUOTE DETAILS
+========================================================= */
+
+#testimonials blockquote {
+
+  color:
+    #C9D4E2;
+
+}
+
+
+/* =========================================================
+   40 — CONTACT
+========================================================= */
+
+#contact {
+
+  background:
+
+    radial-gradient(
+      700px 500px at 20% 50%,
+      rgba(34,211,238,.06),
+      transparent 70%
+    ),
+
+    radial-gradient(
+      700px 500px at 90% 80%,
+      rgba(139,92,246,.055),
+      transparent 70%
+    ),
+
+    #080E19;
+
+}
+
+
+/* =========================================================
+   41 — FORM INPUTS
+========================================================= */
+
+#contact input,
+#contact textarea,
+#contact select {
+
+  background:
+    rgba(14,22,39,.78);
+
+  color:
+    var(--t-white);
+
+  border-color:
+    var(--t-border);
+
+  outline:
+    none;
+
+  transition:
+
+    border-color .25s ease,
+
+    box-shadow .25s ease,
+
+    background .25s ease;
+
+}
+
+
+#contact input:focus,
+#contact textarea:focus,
+#contact select:focus {
+
+  border-color:
+    rgba(34,211,238,.50);
+
+  background:
+    rgba(17,28,48,.90);
+
+  box-shadow:
+    0 0 0 4px rgba(34,211,238,.06);
+
+}
+
+
+/* =========================================================
+   42 — PLACEHOLDERS
+========================================================= */
+
+#contact input::placeholder,
+#contact textarea::placeholder {
+
+  color:
+    #64748B;
+
+}
+
+
+/* =========================================================
+   43 — FOOTER
+========================================================= */
+
+footer {
+
+  background:
+    #05080F !important;
+
+  border-color:
+    rgba(148,163,184,.10) !important;
+
+}
+
+
+/* =========================================================
+   44 — FOOTER LINKS
+========================================================= */
+
+footer a {
+
+  color:
+    #8290A3;
+
+  transition:
+    color .25s ease;
+
+}
+
+
+footer a:hover {
+
+  color:
+    var(--t-cyan);
+
+}
+
+
+/* =========================================================
+   45 — TECH TICKER
+========================================================= */
+
+.tech-ticker,
+[class*="ticker"] {
+
+  border-color:
+    rgba(148,163,184,.10);
+
+}
+
+
+/* =========================================================
+   46 — AMBIENT CYAN
+========================================================= */
+
+.tcongs-glow-cyan {
+
+  position:
+    absolute;
+
+  width:
+    500px;
+
+  height:
+    500px;
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(34,211,238,.09);
+
+  filter:
+    blur(130px);
+
+  pointer-events:
+    none;
+
+}
+
+
+/* =========================================================
+   47 — AMBIENT VIOLET
+========================================================= */
+
+.tcongs-glow-violet {
+
+  position:
+    absolute;
+
+  width:
+    500px;
+
+  height:
+    500px;
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(139,92,246,.08);
+
+  filter:
+    blur(140px);
+
+  pointer-events:
+    none;
+
+}
+
+
+/* =========================================================
+   48 — SUBTLE TECH GRID
+========================================================= */
+
+.tcongs-grid {
+
+  background-image:
+
+    linear-gradient(
+      rgba(255,255,255,.022) 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.022) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    72px 72px;
+
+}
+
+
+/* =========================================================
+   49 — BADGES
+========================================================= */
+
+.tcongs-badge,
+[class*="badge"] {
+
+  border-color:
+    rgba(34,211,238,.18);
+
+  background:
+    rgba(34,211,238,.055);
+
+}
+
+
+/* =========================================================
+   50 — CYAN DOT
+========================================================= */
+
+.status-dot,
+[class*="status-dot"] {
+
+  box-shadow:
+    0 0 14px rgba(34,211,238,.45);
+
+}
+
+
+/* =========================================================
+   51 — DIVIDERS
+========================================================= */
+
+hr {
+
+  border-color:
+    rgba(148,163,184,.10);
+
+}
+
+
+/* =========================================================
+   52 — IMAGE POLISH
+========================================================= */
+
+img {
+
+  image-rendering:
+    auto;
+
+}
+
+
+/* =========================================================
+   53 — FOCUS ACCESSIBILITY
+========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+
+  outline:
+    2px solid rgba(34,211,238,.70);
+
+  outline-offset:
+    4px;
+
+}
+
+
+/* =========================================================
+   54 — BUTTON RESET POLISH
+========================================================= */
+
+button {
+
+  font:
+    inherit;
+
+}
+
+
+/* =========================================================
+   55 — MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+  :root {
+
+    --t-radius:
+      17px;
+
+  }
+
+
+  body {
+
+    background:
+
+      radial-gradient(
+        500px 400px at 20% 0%,
+        rgba(34,211,238,.06),
+        transparent 70%
+      ),
+
+      var(--t-bg);
+
+  }
+
+
+  .hero::before,
+  #hero::before,
+  .hero::after,
+  #hero::after {
+
+    opacity:
+      .60;
+
+  }
+
+
+  .tcongs-card:hover,
+  .tech-card:hover,
+  [data-card]:hover {
+
+    transform:
+      none;
+
+  }
+
+}
+
+
+/* =========================================================
+   56 — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+
+    scroll-behavior:
+      auto;
+
+  }
+
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration:
+      .01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      .01ms !important;
+
+  }
+
+}
+
+
+/* =========================================================
+   END — TCONGS PREMIUM DARK TECH BATCH 01
+========================================================= */
+
+

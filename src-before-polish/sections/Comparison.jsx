@@ -1,0 +1,193 @@
+import { Check, Minus } from "lucide-react";
+
+import Container from "../components/Container";
+import Reveal from "../components/Reveal";
+
+const rows = [
+  {
+    label: "Product thinking",
+    typical: false,
+    tcongs: true,
+  },
+  {
+    label: "Design + development",
+    typical: true,
+    tcongs: true,
+  },
+  {
+    label: "Flexible collaboration",
+    typical: false,
+    tcongs: true,
+  },
+  {
+    label: "Transparent workflow",
+    typical: false,
+    tcongs: true,
+  },
+  {
+    label: "Growth-focused approach",
+    typical: false,
+    tcongs: true,
+  },
+];
+
+function Status({ active }) {
+  return active ? (
+    <span
+      className="
+        flex h-8 w-8
+        items-center
+        justify-center
+        rounded-full
+        bg-[#2563EB]
+        text-black
+      "
+    >
+      <Check size={14} strokeWidth={3} />
+    </span>
+  ) : (
+    <span
+      className="
+        flex h-8 w-8
+        items-center
+        justify-center
+        rounded-full
+        bg-white/5
+        text-white/25
+      "
+    >
+      <Minus size={14} />
+    </span>
+  );
+}
+
+export default function Comparison() {
+  return (
+    <section
+      className="
+        bg-[#111111]
+        py-24
+        text-white
+        md:py-32
+      "
+    >
+      <Container>
+        <Reveal>
+          <div
+            className="
+              flex
+              flex-col
+              gap-6
+              border-b
+              border-white/10
+              pb-12
+              md:flex-row
+              md:items-end
+              md:justify-between
+            "
+          >
+            <h2
+              className="
+                max-w-[850px]
+                text-[clamp(3rem,6vw,6.5rem)]
+                font-black
+                leading-[0.9]
+                tracking-[-0.065em]
+              "
+            >
+              A DIFFERENT WAY
+              <br />
+
+              <span className="text-white/20">
+                TO BUILD.
+              </span>
+            </h2>
+
+            <p
+              className="
+                max-w-[330px]
+                text-sm
+                leading-6
+                text-white/40
+              "
+            >
+              A connected product approach instead
+              of treating design, technology and
+              growth as separate conversations.
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <div className="mt-12 overflow-hidden">
+            <div
+              className="
+                grid
+                grid-cols-[1.5fr_.7fr_.7fr]
+                border-b
+                border-white/10
+                pb-5
+              "
+            >
+              <span />
+
+              <span
+                className="
+                  text-[10px]
+                  font-bold
+                  uppercase
+                  tracking-[0.14em]
+                  text-white/30
+                "
+              >
+                Typical
+              </span>
+
+              <span
+                className="
+                  text-[10px]
+                  font-bold
+                  uppercase
+                  tracking-[0.14em]
+                  text-[#2563EB]
+                "
+              >
+                Tcongs
+              </span>
+            </div>
+
+            {rows.map((row) => (
+              <div
+                key={row.label}
+                className="
+                  grid
+                  min-h-[86px]
+                  grid-cols-[1.5fr_.7fr_.7fr]
+                  items-center
+                  border-b
+                  border-white/10
+                "
+              >
+                <p
+                  className="
+                    pr-4
+                    text-base
+                    font-semibold
+                    tracking-[-0.02em]
+                    md:text-lg
+                  "
+                >
+                  {row.label}
+                </p>
+
+                <Status active={row.typical} />
+
+                <Status active={row.tcongs} />
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
