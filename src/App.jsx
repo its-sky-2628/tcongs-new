@@ -5,6 +5,7 @@ import ServicesStatement from "./components/ServicesStatement";
 import WorkMarquee from "./components/WorkMarquee";
 import CapabilitiesMarquee from "./components/CapabilitiesMarquee";
 import ProofStatement from "./components/ProofStatement";
+import ConversionCTA from "./components/ConversionCTA";
 import BackToTop from "./components/BackToTop";
 import MobileProjectCTA from "./components/MobileProjectCTA";
 import SkipLink from "./components/SkipLink";
@@ -73,6 +74,8 @@ export default function App() {
         <ProofStatement />
 
         <FAQ />
+
+        <ConversionCTA />
 
         <Contact />
       </main>

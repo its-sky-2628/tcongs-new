@@ -70,10 +70,9 @@ export default function SelectedWork() {
                     md:text-lg
                   "
                 >
-                  A glimpse into the kind of digital
-                  experiences we design and build —
-                  clear, purposeful and made to
-                  perform.
+                  Not just interfaces that look polished. We shape
+                  digital experiences around clarity, usability,
+                  performance and the business outcome behind them.
                 </p>
 
                 <span

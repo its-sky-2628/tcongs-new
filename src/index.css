@@ -5367,3 +5367,634 @@ footer .footer-section-title {
   letter-spacing: 0.16em;
 }
 
+
+/* =========================================
+   TCONGS — DARK GOLD THEME PREVIEW
+   Remove this block to revert
+========================================= */
+
+/* Existing cream/light sections → deep charcoal */
+.bg-\[\#f3f0e9\] {
+  background-color: #141414 !important;
+  color: #f4f1e8 !important;
+}
+
+/* Black text inside converted sections → off-white */
+.bg-\[\#f3f0e9\] .text-black {
+  color: #f4f1e8 !important;
+}
+
+.bg-\[\#f3f0e9\] .text-black\/50,
+.bg-\[\#f3f0e9\] .text-black\/45,
+.bg-\[\#f3f0e9\] .text-black\/40 {
+  color: rgba(244, 241, 232, 0.58) !important;
+}
+
+.bg-\[\#f3f0e9\] .text-black\/30,
+.bg-\[\#f3f0e9\] .text-black\/25,
+.bg-\[\#f3f0e9\] .text-black\/20 {
+  color: rgba(244, 241, 232, 0.30) !important;
+}
+
+/* Borders */
+.bg-\[\#f3f0e9\] .border-black\/10 {
+  border-color: rgba(212, 175, 55, 0.16) !important;
+}
+
+/* Main electric-blue accents → premium gold */
+.bg-\[\#f3f0e9\] .text-\[\#315BEF\] {
+  color: #D4AF37 !important;
+}
+
+.bg-\[\#f3f0e9\] .bg-\[\#315BEF\] {
+  background-color: #D4AF37 !important;
+}
+
+/* Selection */
+::selection {
+  background: #D4AF37;
+  color: #111111;
+}
+
+
+
+/* ==========================================================
+   TCONGS — CONVERSION & PREMIUM EXPERIENCE PASS
+========================================================== */
+
+
+/* ==========================================================
+   HERO PROOF STRIP
+========================================================== */
+
+.hero-proof-strip {
+  width: 100%;
+  max-width: 650px;
+
+  margin-top: 32px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  border-top: 1px solid rgba(17,17,17,.13);
+  border-bottom: 1px solid rgba(17,17,17,.13);
+}
+
+.hero-proof-item {
+  min-height: 88px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 17px 17px 17px 0;
+
+  position: relative;
+}
+
+.hero-proof-item:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  right: 12px;
+  top: 20%;
+
+  width: 1px;
+  height: 60%;
+
+  background: rgba(17,17,17,.10);
+}
+
+.hero-proof-item strong {
+  color: #315BEF;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  letter-spacing: .12em;
+}
+
+.hero-proof-item > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  color: #111;
+
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.hero-proof-item small {
+  color: rgba(17,17,17,.42);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+
+/* ==========================================================
+   HERO — stronger visual relationship
+========================================================== */
+
+@media (min-width: 1024px) {
+
+  #home .hero-product-stage {
+    transform: scale(1.055);
+    transform-origin: center center;
+  }
+
+  #home > div > div {
+    column-gap: 42px !important;
+  }
+
+}
+
+
+/* ==========================================================
+   PROCESS JOURNEY
+========================================================== */
+
+.process-journey {
+  margin-bottom: 34px;
+  padding: 22px 0 30px;
+
+  border-top: 1px solid rgba(17,17,17,.12);
+  border-bottom: 1px solid rgba(17,17,17,.12);
+}
+
+.process-journey-top {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+
+  color: rgba(17,17,17,.42);
+
+  font-size: 10px;
+  font-weight: 850;
+
+  letter-spacing: .15em;
+}
+
+.process-journey-track {
+  height: 3px;
+
+  overflow: hidden;
+
+  background: rgba(17,17,17,.09);
+}
+
+.process-journey-track span {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #315BEF 0%,
+      #315BEF 75%,
+      #D4AF37 100%
+    );
+
+  transform-origin: left;
+
+  animation: tcongsJourneyReveal 1.6s
+    cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes tcongsJourneyReveal {
+
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+
+}
+
+.process-journey-labels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+
+  margin-top: 13px;
+
+  color: rgba(17,17,17,.55);
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.process-journey-labels span:nth-child(n+2) {
+  text-align: center;
+}
+
+.process-journey-labels span:last-child {
+  text-align: right;
+
+  color: #315BEF;
+}
+
+
+/* ==========================================================
+   PROJECT CASE-STUDY DETAILS
+========================================================== */
+
+.project-outcome {
+  margin-top: 25px;
+  padding-top: 17px;
+
+  max-width: 390px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  border-top: 1px solid rgba(17,17,17,.11);
+}
+
+.project-outcome span {
+  color: #315BEF;
+
+  font-size: 9px;
+  font-weight: 900;
+
+  letter-spacing: .16em;
+}
+
+.project-outcome strong {
+  color: rgba(17,17,17,.70);
+
+  font-size: 12px;
+  font-weight: 750;
+
+  letter-spacing: .015em;
+}
+
+
+/* Existing project cards — more interactive */
+
+#work article {
+  transition:
+    border-color 350ms ease,
+    transform 400ms cubic-bezier(.16,1,.3,1);
+}
+
+@media (hover: hover) {
+
+  #work article:hover {
+    border-color: rgba(49,91,239,.48);
+  }
+
+}
+
+
+/* ==========================================================
+   FINAL CONVERSION CTA
+========================================================== */
+
+.conversion-cta {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 110px 0;
+
+  background: #111111;
+  color: #fff;
+}
+
+.conversion-cta::before {
+  content: "";
+
+  position: absolute;
+
+  width: 520px;
+  height: 520px;
+
+  right: -180px;
+  top: -220px;
+
+  border-radius: 50%;
+
+  background: rgba(49,91,239,.16);
+
+  filter: blur(110px);
+
+  pointer-events: none;
+}
+
+.conversion-cta-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.conversion-cta-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 34px;
+
+  color: #D4AF37;
+
+  font-size: 11px;
+  font-weight: 900;
+
+  letter-spacing: .18em;
+}
+
+.conversion-live-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #D4AF37;
+
+  box-shadow:
+    0 0 0 5px rgba(212,175,55,.08),
+    0 0 20px rgba(212,175,55,.28);
+
+  animation: conversionPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes conversionPulse {
+
+  50% {
+    box-shadow:
+      0 0 0 9px rgba(212,175,55,0),
+      0 0 26px rgba(212,175,55,.35);
+  }
+
+}
+
+.conversion-cta h2 {
+  max-width: 1150px;
+
+  font-size: clamp(4rem,9vw,10rem);
+  font-weight: 950;
+
+  line-height: .82;
+
+  letter-spacing: -.075em;
+}
+
+.conversion-cta h2 span {
+  color: rgba(255,255,255,.18);
+
+  transition: color 500ms ease;
+}
+
+.conversion-cta:hover h2 span {
+  color: #315BEF;
+}
+
+.conversion-cta-bottom {
+  margin-top: 55px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 50px;
+}
+
+.conversion-cta-bottom > p {
+  max-width: 490px;
+
+  color: rgba(255,255,255,.50);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.conversion-cta-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.conversion-primary {
+  min-height: 58px;
+
+  padding: 5px 6px 5px 24px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+
+  border-radius: 999px;
+
+  background: #315BEF;
+  color: white;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  letter-spacing: .07em;
+
+  transition:
+    transform 300ms cubic-bezier(.16,1,.3,1),
+    box-shadow 300ms ease;
+}
+
+.conversion-primary > span {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: white;
+  color: #315BEF;
+
+  transition: transform 350ms cubic-bezier(.16,1,.3,1);
+}
+
+.conversion-primary:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 15px 40px rgba(49,91,239,.30);
+}
+
+.conversion-primary:hover > span {
+  transform: rotate(45deg);
+}
+
+.conversion-secondary {
+  min-height: 58px;
+
+  padding: 0 22px;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 11px;
+
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+
+  color: rgba(255,255,255,.65);
+
+  font-size: 11px;
+  font-weight: 850;
+
+  letter-spacing: .07em;
+
+  transition:
+    border-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.conversion-secondary:hover {
+  border-color: #D4AF37;
+
+  color: #D4AF37;
+
+  transform: translateY(-2px);
+}
+
+.conversion-meta {
+  margin-top: 85px;
+  padding-top: 24px;
+
+  display: flex;
+  justify-content: space-between;
+
+  border-top: 1px solid rgba(255,255,255,.10);
+
+  color: rgba(255,255,255,.25);
+
+  font-size: 10px;
+  font-weight: 850;
+
+  letter-spacing: .16em;
+}
+
+
+/* ==========================================================
+   DENSITY REFINEMENT
+========================================================== */
+
+@media (min-width: 1024px) {
+
+  #process,
+  #work {
+    padding-top: 105px !important;
+    padding-bottom: 105px !important;
+  }
+
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 767px) {
+
+  .hero-proof-strip {
+    grid-template-columns: 1fr;
+
+    margin-top: 27px;
+  }
+
+  .hero-proof-item {
+    min-height: 67px;
+
+    padding: 13px 0;
+  }
+
+  .hero-proof-item:not(:last-child)::after {
+    left: 0;
+    right: auto;
+    top: auto;
+    bottom: 0;
+
+    width: 100%;
+    height: 1px;
+  }
+
+  .hero-proof-item small {
+    white-space: normal;
+  }
+
+
+  .process-journey {
+    overflow-x: auto;
+  }
+
+  .process-journey-labels {
+    min-width: 520px;
+  }
+
+
+  .conversion-cta {
+    padding: 82px 0;
+  }
+
+  .conversion-cta h2 {
+    font-size: clamp(3.7rem,17vw,6rem);
+
+    line-height: .85;
+  }
+
+  .conversion-cta-bottom {
+    margin-top: 40px;
+
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .conversion-cta-actions {
+    width: 100%;
+
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .conversion-primary,
+  .conversion-secondary {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .conversion-meta {
+    margin-top: 60px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+  }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .process-journey-track span,
+  .conversion-live-dot {
+    animation: none !important;
+  }
+
+}
+

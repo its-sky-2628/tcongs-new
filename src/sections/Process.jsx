@@ -71,10 +71,9 @@ export default function Process() {
                     md:text-lg
                   "
                 >
-                  A structured process keeps the
-                  project moving while leaving room
-                  for collaboration, iteration and
-                  better decisions.
+                  One connected delivery journey — from understanding
+                  the problem to launching, learning and improving
+                  the product after it reaches real users.
                 </p>
 
                 <span
@@ -90,12 +89,33 @@ export default function Process() {
                     text-black/40
                   "
                 >
-                  05 stages
+                  From idea → growth
                 </span>
               </div>
             </Reveal>
           </div>
         </div>
+
+        <Reveal delay={0.12}>
+          <div className="process-journey">
+            <div className="process-journey-top">
+              <span>PRODUCT JOURNEY</span>
+              <span>01 → 05</span>
+            </div>
+
+            <div className="process-journey-track">
+              <span />
+            </div>
+
+            <div className="process-journey-labels">
+              <span>Discover</span>
+              <span>Design</span>
+              <span>Develop</span>
+              <span>Launch</span>
+              <span>Grow</span>
+            </div>
+          </div>
+        </Reveal>
 
         <div>
           {processSteps.map(

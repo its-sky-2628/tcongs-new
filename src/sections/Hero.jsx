@@ -129,10 +129,9 @@ export default function Hero() {
                   md:text-lg
                 "
               >
-                We design and develop websites,
-                applications and digital experiences
-                that turn ambitious ideas into
-                scalable products.
+                From strategy to launch, we design and engineer
+                fast, scalable digital products built to turn
+                ambitious ideas into real business experiences.
               </p>
 
               {/* CTA BUTTONS */}
@@ -247,18 +246,37 @@ export default function Hero() {
               </div>
 
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.8,
                   delay: 0.8,
                 }}
-                className="hero-trust-line"
+                className="hero-proof-strip"
               >
-                <span>Strategy</span>
-                <span>Design</span>
-                <span>Engineering</span>
-                <span>Scale</span>
+                <div className="hero-proof-item">
+                  <strong>01</strong>
+                  <span>
+                    Strategy
+                    <small>Business-first thinking</small>
+                  </span>
+                </div>
+
+                <div className="hero-proof-item">
+                  <strong>02</strong>
+                  <span>
+                    Design
+                    <small>Product-led experiences</small>
+                  </span>
+                </div>
+
+                <div className="hero-proof-item">
+                  <strong>03</strong>
+                  <span>
+                    Engineering
+                    <small>Built to perform & scale</small>
+                  </span>
+                </div>
               </motion.div>
             </motion.div>
           </div>

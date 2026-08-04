@@ -5,7 +5,8 @@ export const projects = [
     category: "E-Commerce",
     year: "2026",
     description:
-      "A modern commerce experience focused on clarity, performance and effortless product discovery.",
+      "A modern commerce experience focused on reducing friction, improving product discovery and creating a clearer path from browsing to action.",
+    outcome: "Clarity · Discovery · Conversion",
     tags: ["UI / UX", "Development", "Commerce"],
     theme: "lime",
   },
@@ -15,7 +16,8 @@ export const projects = [
     category: "Web Application",
     year: "2026",
     description:
-      "A scalable digital platform designed around intuitive workflows and a clean product experience.",
+      "A scalable product platform designed to simplify complex workflows and give users a faster, clearer way to complete important tasks.",
+    outcome: "Workflow · Scale · Usability",
     tags: ["Product Design", "React", "Development"],
     theme: "dark",
   },
@@ -25,7 +27,8 @@ export const projects = [
     category: "Corporate Website",
     year: "2026",
     description:
-      "A bold digital presence built to communicate value clearly and turn attention into action.",
+      "A focused corporate experience built to communicate value quickly, strengthen credibility and guide attention toward meaningful actions.",
+    outcome: "Positioning · Trust · Growth",
     tags: ["Strategy", "Web Design", "Development"],
     theme: "light",
   },

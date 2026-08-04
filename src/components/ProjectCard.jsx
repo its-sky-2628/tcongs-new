@@ -76,14 +76,21 @@ export default function ProjectCard({
               <p
                 className="
                   mt-6
-                  max-w-[340px]
-                  text-sm
-                  leading-6
-                  text-black/50
+                  max-w-[390px]
+                  text-[15px]
+                  leading-7
+                  text-black/55
                 "
               >
                 {project.description}
               </p>
+
+              {project.outcome && (
+                <div className="project-outcome">
+                  <span>FOCUS</span>
+                  <strong>{project.outcome}</strong>
+                </div>
+              )}
             </div>
 
             <div className="mt-10">
