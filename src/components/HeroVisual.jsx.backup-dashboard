@@ -1,0 +1,243 @@
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Code2,
+  Layers3,
+  Palette,
+  Rocket,
+  Sparkles,
+  Activity,
+} from "lucide-react";
+
+const capabilities = [
+  {
+    number: "01",
+    title: "Strategy",
+    copy: "Product direction",
+    icon: Sparkles,
+  },
+  {
+    number: "02",
+    title: "Design",
+    copy: "Digital experience",
+    icon: Palette,
+  },
+  {
+    number: "03",
+    title: "Build",
+    copy: "Production systems",
+    icon: Code2,
+  },
+];
+
+export default function HeroVisual() {
+  return (
+    <div className="hero-v15-shell">
+
+      {/* BACKGROUND SYSTEM */}
+
+      <div className="hero-v15-grid" />
+
+      <div className="hero-v15-orb hero-v15-orb-blue" />
+      <div className="hero-v15-orb hero-v15-orb-gold" />
+
+      <div className="hero-v15-noise" />
+
+
+      {/* TOP BAR */}
+
+      <div className="hero-v15-topbar">
+
+        <div className="hero-v15-brand">
+          <span className="hero-v15-brand-dot" />
+
+          <span>
+            TCONGS / PRODUCT SYSTEM
+          </span>
+        </div>
+
+        <div className="hero-v15-top-meta">
+          <Activity size={13} />
+
+          <span>
+            LIVE ENVIRONMENT
+          </span>
+        </div>
+
+      </div>
+
+
+      {/* MAIN PRODUCT WINDOW */}
+
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: 30,
+          scale: 0.97,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+          scale: 1,
+        }}
+        transition={{
+          duration: 0.9,
+          delay: 0.35,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        className="hero-v15-window"
+      >
+
+        {/* WINDOW HEADER */}
+
+        <div className="hero-v15-window-bar">
+
+          <div className="hero-v15-window-dots">
+            <i />
+            <i />
+            <i />
+          </div>
+
+          <div className="hero-v15-window-address">
+            studio.tcongs / product-001
+          </div>
+
+          <ArrowUpRight
+            size={15}
+            className="hero-v15-window-arrow"
+          />
+
+        </div>
+
+
+        {/* WINDOW CONTENT */}
+
+        <div className="hero-v15-window-content">
+
+          <div className="hero-v15-window-meta">
+
+            <span>
+              DIGITAL PRODUCT / 001
+            </span>
+
+            <span>
+              2026
+            </span>
+
+          </div>
+
+
+          <div className="hero-v15-main-copy">
+
+            <p>
+              DIGITAL PRODUCTS
+            </p>
+
+            <h3>
+              BUILT TO
+              <br />
+
+              <span>
+                PERFORM.
+              </span>
+            </h3>
+
+          </div>
+
+
+          <div className="hero-v15-system-row">
+
+            {capabilities.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.number}
+                  className="hero-v15-system-item"
+                >
+
+                  <div className="hero-v15-system-icon">
+                    <Icon size={15} />
+                  </div>
+
+                  <div>
+                    <span>
+                      {item.number}
+                    </span>
+
+                    <strong>
+                      {item.title}
+                    </strong>
+
+                    <small>
+                      {item.copy}
+                    </small>
+                  </div>
+
+                </div>
+              );
+            })}
+
+          </div>
+
+
+          <div className="hero-v15-window-footer">
+
+            <div>
+              <Layers3 size={14} />
+
+              <span>
+                ONE CONNECTED PRODUCT TEAM
+              </span>
+            </div>
+
+            <div className="hero-v15-launch">
+              <Rocket size={14} />
+              READY TO SHIP
+            </div>
+
+          </div>
+
+        </div>
+
+      </motion.div>
+
+
+      {/* SIDE INDEX */}
+
+      <div className="hero-v15-side-index">
+        <span>01</span>
+        <i />
+        <span>05</span>
+      </div>
+
+
+      {/* BOTTOM SYSTEM LABEL */}
+
+      <div className="hero-v15-bottom-label">
+        <span>
+          STRATEGY
+        </span>
+
+        <i />
+
+        <span>
+          DESIGN
+        </span>
+
+        <i />
+
+        <span>
+          ENGINEERING
+        </span>
+
+        <i />
+
+        <span>
+          GROWTH
+        </span>
+      </div>
+
+    </div>
+  );
+}

@@ -1,0 +1,408 @@
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Activity,
+  Code2,
+  Layers3,
+  Palette,
+  Rocket,
+  Zap,
+  Check,
+  TrendingUp,
+} from "lucide-react";
+
+const pipeline = [
+  {
+    number: "01",
+    title: "Strategy",
+    sub: "Product discovery",
+    icon: Zap,
+    status: "Complete",
+  },
+  {
+    number: "02",
+    title: "Design",
+    sub: "UI / UX system",
+    icon: Palette,
+    status: "In progress",
+  },
+  {
+    number: "03",
+    title: "Build",
+    sub: "Engineering",
+    icon: Code2,
+    status: "In progress",
+  },
+  {
+    number: "04",
+    title: "Launch",
+    sub: "Deployment",
+    icon: Rocket,
+    status: "Ready",
+  },
+];
+
+export default function HeroVisual() {
+  return (
+    <div className="tcongs-dashboard">
+
+      {/* BACKGROUND */}
+      <div className="tcongs-dashboard-grid" />
+      <div className="tcongs-dashboard-glow" />
+
+      {/* ================= HEADER ================= */}
+
+      <div className="tcongs-dashboard-header">
+
+        <div className="tcongs-dashboard-brand">
+          <span className="tcongs-dashboard-logo">
+            T
+          </span>
+
+          <div>
+            <strong>TCONGS STUDIO</strong>
+            <small>DIGITAL PRODUCT SYSTEM</small>
+          </div>
+        </div>
+
+        <div className="tcongs-dashboard-live">
+          <span />
+          LIVE
+        </div>
+
+      </div>
+
+
+      {/* ================= MAIN ================= */}
+
+      <div className="tcongs-dashboard-body">
+
+        {/* INTRO */}
+
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.35 }}
+          className="tcongs-dashboard-intro"
+        >
+          <span className="tcongs-dashboard-eyebrow">
+            PRODUCT / 001
+          </span>
+
+          <h3>
+            DIGITAL PRODUCTS
+            <br />
+            BUILT TO <em>PERFORM.</em>
+          </h3>
+
+          <p>
+            Strategy, design and engineering working
+            together to turn ambitious ideas into
+            scalable digital products.
+          </p>
+
+          <div className="tcongs-dashboard-actions">
+
+            <a href="#work">
+              VIEW WORK
+              <ArrowUpRight size={13} />
+            </a>
+
+            <span>
+              DESIGN × BUILD × SCALE
+            </span>
+
+          </div>
+        </motion.div>
+
+
+        {/* ================= METRICS ================= */}
+
+        <div className="tcongs-dashboard-metrics">
+
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="tcongs-metric"
+          >
+            <div className="tcongs-metric-head">
+              <span>STATUS</span>
+              <Activity size={12} />
+            </div>
+
+            <strong>
+              <i className="metric-green" />
+              ONLINE
+            </strong>
+
+            <small>
+              All systems operational
+            </small>
+
+            <div className="metric-chart metric-chart-green">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+          </motion.div>
+
+
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 }}
+            className="tcongs-metric"
+          >
+            <div className="tcongs-metric-head">
+              <span>PERFORMANCE</span>
+              <TrendingUp size={12} />
+            </div>
+
+            <strong>
+              98.6%
+            </strong>
+
+            <small>
+              Experience score
+            </small>
+
+            <div className="metric-chart">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+          </motion.div>
+
+
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
+            className="tcongs-metric"
+          >
+            <div className="tcongs-metric-head">
+              <span>DELIVERY</span>
+              <Rocket size={12} />
+            </div>
+
+            <strong>
+              READY
+            </strong>
+
+            <small>
+              Production focused
+            </small>
+
+            <div className="metric-bars">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+          </motion.div>
+
+        </div>
+
+
+        {/* ================= PIPELINE ================= */}
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.75 }}
+          className="tcongs-pipeline"
+        >
+
+          <div className="tcongs-panel-title">
+
+            <div>
+              <span>PRODUCT PIPELINE</span>
+              <small>
+                FROM IDEA TO LAUNCH
+              </small>
+            </div>
+
+            <strong>
+              01 → 04
+            </strong>
+
+          </div>
+
+
+          <div className="tcongs-pipeline-items">
+
+            {pipeline.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.number}
+                  className="tcongs-pipeline-step"
+                >
+
+                  <div className="tcongs-pipeline-icon">
+                    <Icon size={14} />
+                  </div>
+
+                  <span>
+                    {item.number}
+                  </span>
+
+                  <strong>
+                    {item.title}
+                  </strong>
+
+                  <small>
+                    {item.sub}
+                  </small>
+
+                  <div className="tcongs-step-status">
+                    <i />
+                    {item.status}
+                  </div>
+
+                  {index !== pipeline.length - 1 && (
+                    <div className="tcongs-pipeline-arrow">
+                      →
+                    </div>
+                  )}
+
+                </div>
+              );
+            })}
+
+          </div>
+
+
+          <div className="tcongs-progress">
+
+            <div className="tcongs-progress-meta">
+              <span>PRODUCT PROGRESS</span>
+              <strong>78%</strong>
+            </div>
+
+            <div className="tcongs-progress-track">
+              <motion.span
+                initial={{ width: 0 }}
+                animate={{ width: "78%" }}
+                transition={{
+                  duration: 1.4,
+                  delay: 1,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              />
+            </div>
+
+          </div>
+
+        </motion.div>
+
+
+        {/* ================= BOTTOM ================= */}
+
+        <div className="tcongs-dashboard-bottom">
+
+          <div className="tcongs-mini-panel">
+
+            <div className="tcongs-panel-title">
+              <div>
+                <span>ACTIVE SYSTEM</span>
+                <small>PRODUCT DELIVERY</small>
+              </div>
+
+              <Layers3 size={13} />
+            </div>
+
+            <div className="tcongs-active-project">
+
+              <div className="tcongs-active-icon">
+                <Code2 size={14} />
+              </div>
+
+              <div>
+                <strong>
+                  Digital Product
+                </strong>
+
+                <small>
+                  Development
+                </small>
+              </div>
+
+              <div className="tcongs-active-progress">
+                <span />
+              </div>
+
+              <strong className="tcongs-percent">
+                78%
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <div className="tcongs-mini-panel">
+
+            <div className="tcongs-panel-title">
+              <div>
+                <span>RECENT ACTIVITY</span>
+                <small>SYSTEM LOG</small>
+              </div>
+            </div>
+
+            <div className="tcongs-activity">
+
+              <div>
+                <Check size={11} />
+                <span>
+                  UI system approved
+                </span>
+                <small>NOW</small>
+              </div>
+
+              <div>
+                <Code2 size={11} />
+                <span>
+                  Build in progress
+                </span>
+                <small>LIVE</small>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      {/* FOOTER */}
+
+      <div className="tcongs-dashboard-footer">
+
+        <span>
+          TCONGS / DIGITAL PRODUCT STUDIO
+        </span>
+
+        <span>
+          STRATEGY × DESIGN × ENGINEERING
+        </span>
+
+      </div>
+
+    </div>
+  );
+}

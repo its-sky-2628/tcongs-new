@@ -4,7 +4,6 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Container from "../components/Container";
 import SectionLabel from "../components/SectionLabel";
 import HeroVisual from "../components/HeroVisual";
-import HeroSystemBadges from "../components/HeroSystemBadges";
 
 export default function Hero() {
   return (
@@ -293,7 +292,6 @@ export default function Hero() {
           >
             <div className="hero-product-stage">
               <HeroVisual />
-              <HeroSystemBadges />
             </div>
           </motion.div>
         </div>

@@ -1,29 +1,21 @@
 import { motion } from "framer-motion";
 import {
+  Check,
   Code2,
   Layers3,
   Zap,
-  Check,
 } from "lucide-react";
 
 export default function HeroSystemBadges() {
   return (
-    <div
-      className="
-        pointer-events-none
-        absolute
-        inset-0
-        z-20
-        hidden
-        lg:block
-      "
-    >
-      {/* TOP STATUS */}
+    <div className="hero-v15-badges">
+
+      {/* SYSTEM ONLINE */}
 
       <motion.div
         initial={{
           opacity: 0,
-          y: 15,
+          y: -15,
           scale: 0.95,
         }}
         animate={{
@@ -32,65 +24,26 @@ export default function HeroSystemBadges() {
           scale: 1,
         }}
         transition={{
-          duration: 0.8,
-          delay: 1,
+          duration: 0.7,
+          delay: 0.9,
           ease: [0.16, 1, 0.3, 1],
         }}
         className="
-          hero-system-card
-          absolute
-          right-[-18px]
-          top-[15%]
+          hero-v15-badge
+          hero-v15-badge-online
         "
       >
-        <span className="hero-live-dot" />
-
-        <span>
-          SYSTEM ONLINE
-        </span>
-      </motion.div>
-
-
-      {/* ENGINEERING */}
-
-      <motion.div
-        initial={{
-          opacity: 0,
-          x: 20,
-        }}
-        animate={{
-          opacity: 1,
-          x: 0,
-        }}
-        transition={{
-          duration: 0.8,
-          delay: 1.15,
-        }}
-        className="
-          hero-floating-card
-          absolute
-          bottom-[23%]
-          right-[-35px]
-        "
-      >
-        <div className="hero-floating-icon">
-          <Code2 size={15} />
-        </div>
+        <span className="hero-v15-live-dot" />
 
         <div>
-          <span className="hero-card-label">
-            ENGINEERING
-          </span>
+          <small>
+            STATUS
+          </small>
 
           <strong>
-            Production ready
+            SYSTEM ONLINE
           </strong>
         </div>
-
-        <Check
-          size={14}
-          className="text-[#315BEF]"
-        />
       </motion.div>
 
 
@@ -99,31 +52,30 @@ export default function HeroSystemBadges() {
       <motion.div
         initial={{
           opacity: 0,
-          x: -20,
+          x: -25,
         }}
         animate={{
           opacity: 1,
           x: 0,
         }}
         transition={{
-          duration: 0.8,
-          delay: 1.3,
+          duration: 0.75,
+          delay: 1.05,
+          ease: [0.16, 1, 0.3, 1],
         }}
         className="
-          hero-floating-card
-          absolute
-          bottom-[8%]
-          left-[-35px]
+          hero-v15-badge
+          hero-v15-badge-product
         "
       >
-        <div className="hero-floating-icon">
-          <Layers3 size={15} />
+        <div className="hero-v15-badge-icon">
+          <Layers3 size={16} />
         </div>
 
         <div>
-          <span className="hero-card-label">
+          <small>
             PRODUCT SYSTEM
-          </span>
+          </small>
 
           <strong>
             Built to scale
@@ -132,9 +84,52 @@ export default function HeroSystemBadges() {
 
         <Zap
           size={14}
-          className="text-[#315BEF]"
+          className="hero-v15-badge-accent"
         />
       </motion.div>
+
+
+      {/* ENGINEERING */}
+
+      <motion.div
+        initial={{
+          opacity: 0,
+          x: 25,
+        }}
+        animate={{
+          opacity: 1,
+          x: 0,
+        }}
+        transition={{
+          duration: 0.75,
+          delay: 1.2,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        className="
+          hero-v15-badge
+          hero-v15-badge-engineering
+        "
+      >
+        <div className="hero-v15-badge-icon">
+          <Code2 size={16} />
+        </div>
+
+        <div>
+          <small>
+            ENGINEERING
+          </small>
+
+          <strong>
+            Production ready
+          </strong>
+        </div>
+
+        <Check
+          size={14}
+          className="hero-v15-badge-accent"
+        />
+      </motion.div>
+
     </div>
   );
 }
