@@ -19019,3 +19019,34 @@ nav a {
 
 }
 
+
+.premium-brand-lockup{
+  display:flex;
+  flex-direction:column;
+  line-height:1;
+}
+
+.premium-brand-name{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-.05em;
+  color:#fff !important;
+}
+
+.premium-brand-subtitle{
+  margin-top:4px;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+}
+
+@media(max-width:768px){
+
+  .premium-brand-subtitle{
+    display:none;
+  }
+
+}
+

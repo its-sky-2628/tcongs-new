@@ -91,19 +91,17 @@ export default function Navbar() {
                 />
               </span>
 
-              <span
-                className="
-                  premium-brand-name
-                  text-[19px]
-                  font-black
-                  tracking-[-0.04em]
-                  text-[#111111]
-                "
-              >
-                TCONGS
-              </span>
+              <div className="premium-brand-lockup">
 
-              <span className="brand-status-dot" />
+                <span className="premium-brand-name">
+                  TCONGS
+                </span>
+
+                <span className="premium-brand-subtitle">
+                  DIGITAL PRODUCT STUDIO
+                </span>
+
+              </div>
             </a>
 
 
