@@ -2,8 +2,8 @@ import {
   Search,
   Palette,
   Code2,
+  FlaskConical,
   Rocket,
-  TrendingUp,
 } from "lucide-react";
 
 export const processSteps = [
@@ -12,39 +12,43 @@ export const processSteps = [
     title: "Discover",
     label: "Understand",
     description:
-      "We start by understanding the business, users, objectives and the problem the product needs to solve.",
+      "We understand the business, users, objectives and the core problem before deciding what should be built.",
     icon: Search,
   },
+
   {
     number: "02",
     title: "Design",
     label: "Shape",
     description:
-      "Ideas become clear user journeys, visual systems and interfaces designed around usability and brand.",
+      "Strategy becomes clear user journeys, interface systems and visual decisions built around usability and brand.",
     icon: Palette,
   },
+
   {
     number: "03",
     title: "Develop",
     label: "Build",
     description:
-      "The approved experience is transformed into a responsive, maintainable and production-ready product.",
+      "Approved experiences become responsive, maintainable and production-ready digital products.",
     icon: Code2,
   },
+
   {
     number: "04",
+    title: "Test",
+    label: "Refine",
+    description:
+      "We test important flows, responsive behaviour and product quality before the experience reaches real users.",
+    icon: FlaskConical,
+  },
+
+  {
+    number: "05",
     title: "Launch",
     label: "Ship",
     description:
-      "We test, refine and prepare the product for a confident release across its intended platforms.",
+      "The product is prepared for release with a clear handoff and a foundation that can continue evolving after launch.",
     icon: Rocket,
-  },
-  {
-    number: "05",
-    title: "Grow",
-    label: "Improve",
-    description:
-      "After launch, insights and feedback can guide improvements, optimization and future product evolution.",
-    icon: TrendingUp,
   },
 ];

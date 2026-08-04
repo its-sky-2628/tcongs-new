@@ -2,37 +2,52 @@ import {
   ArrowUpRight,
   MessageSquareMore,
   ShieldCheck,
-  Sparkles,
+  Clock3,
+  LifeBuoy,
 } from "lucide-react";
 
 const items = [
   {
     number: "01",
-    title: "Clear communication",
+    title: "Transparent Communication",
     icon: MessageSquareMore,
     text:
-      "Priorities, progress and important decisions stay visible throughout the project.",
+      "Priorities, progress and important decisions stay visible throughout the project — without unnecessary guesswork.",
   },
+
   {
     number: "02",
-    title: "Quality first",
-    icon: Sparkles,
-    text:
-      "Design and engineering decisions focus on usability, performance and maintainability.",
-  },
-  {
-    number: "03",
-    title: "Beyond launch",
+    title: "Quality Development",
     icon: ShieldCheck,
     text:
-      "We think beyond handoff and build digital products with future evolution in mind.",
+      "We build around usability, performance, responsive behaviour and maintainable engineering decisions.",
+  },
+
+  {
+    number: "03",
+    title: "On-Time Delivery",
+    icon: Clock3,
+    text:
+      "Clear milestones and focused execution keep the project moving toward agreed delivery goals.",
+  },
+
+  {
+    number: "04",
+    title: "Post-launch Support",
+    icon: LifeBuoy,
+    text:
+      "Launch is not treated as the end. We can help refine, improve and evolve the product as real needs emerge.",
   },
 ];
 
 export default function Guarantees() {
   return (
-    <section className="v3-guarantees">
+    <section
+      className="v3-guarantees"
+      id="commitments"
+    >
       <div className="v3-wrap">
+
         <div className="v3-heading">
           <div>
             <p className="v3-kicker">
@@ -42,18 +57,22 @@ export default function Guarantees() {
             <h2>
               BUILT ON
               <br />
-              <span>TRUST.</span>
+
+              <span>
+                COMMITMENT.
+              </span>
             </h2>
           </div>
 
           <p className="v3-heading-copy">
-            Great products depend on more than code.
-            The process, communication and decisions
-            behind the work matter too.
+            Great digital products depend on more than
+            code. Communication, quality, delivery and
+            support shape the experience too.
           </p>
         </div>
 
         <div className="v3-guarantee-grid">
+
           {items.map((item) => {
             const Icon = item.icon;
 
@@ -63,16 +82,27 @@ export default function Guarantees() {
                 className="v3-guarantee"
               >
                 <div className="v3-guarantee-top">
-                  <span>{item.number}</span>
+
+                  <span>
+                    {item.number}
+                  </span>
 
                   <div>
-                    <Icon size={19} />
+                    <Icon size={20} />
                   </div>
+
                 </div>
 
                 <div className="v3-guarantee-copy">
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
+
+                  <h3>
+                    {item.title}
+                  </h3>
+
+                  <p>
+                    {item.text}
+                  </p>
+
                 </div>
 
                 <ArrowUpRight
@@ -82,6 +112,7 @@ export default function Guarantees() {
               </article>
             );
           })}
+
         </div>
       </div>
     </section>

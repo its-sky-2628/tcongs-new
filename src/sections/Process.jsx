@@ -90,7 +90,7 @@ export default function Process() {
                     text-black/40
                   "
                 >
-                  From idea → growth
+                  From idea → launch
                 </span>
               </div>
             </Reveal>
@@ -112,8 +112,8 @@ export default function Process() {
               <span>Discover</span>
               <span>Design</span>
               <span>Develop</span>
+              <span>Test</span>
               <span>Launch</span>
-              <span>Grow</span>
             </div>
           </div>
         </Reveal>

@@ -4,32 +4,79 @@ export const projects = [
     title: "Digital Commerce",
     category: "E-Commerce",
     year: "2026",
+
+    problem:
+      "Customers needed a faster and clearer path from discovering products to taking action.",
+
+    built:
+      "A conversion-focused commerce experience with simplified navigation, stronger product discovery and a responsive interface.",
+
     description:
-      "A modern commerce experience focused on reducing friction, improving product discovery and creating a clearer path from browsing to action.",
-    outcome: "Clarity · Discovery · Conversion",
-    tags: ["UI / UX", "Development", "Commerce"],
+      "A modern commerce experience designed to reduce friction and create a clearer journey from browsing to action.",
+
+    outcome:
+      "Clearer discovery · Lower friction · Conversion-focused UX",
+
+    tags: [
+      "UI / UX",
+      "Development",
+      "Commerce",
+    ],
+
     theme: "lime",
   },
+
   {
     number: "02",
     title: "Product Platform",
     category: "Web Application",
     year: "2026",
+
+    problem:
+      "Complex workflows were making important tasks harder to understand and slower to complete.",
+
+    built:
+      "A scalable product interface that organizes workflows around clarity, usability and maintainable React architecture.",
+
     description:
-      "A scalable product platform designed to simplify complex workflows and give users a faster, clearer way to complete important tasks.",
-    outcome: "Workflow · Scale · Usability",
-    tags: ["Product Design", "React", "Development"],
+      "A scalable digital platform built to simplify complex workflows and help users complete important tasks with confidence.",
+
+    outcome:
+      "Simpler workflows · Better usability · Scalable foundation",
+
+    tags: [
+      "Product Design",
+      "React",
+      "Development",
+    ],
+
     theme: "dark",
   },
+
   {
     number: "03",
     title: "Growth Experience",
     category: "Corporate Website",
     year: "2026",
+
+    problem:
+      "The digital presence needed to communicate value faster while building stronger credibility with potential customers.",
+
+    built:
+      "A focused corporate experience combining positioning, visual hierarchy and conversion-oriented development.",
+
     description:
-      "A focused corporate experience built to communicate value quickly, strengthen credibility and guide attention toward meaningful actions.",
-    outcome: "Positioning · Trust · Growth",
-    tags: ["Strategy", "Web Design", "Development"],
+      "A bold digital presence designed to communicate value clearly and guide attention toward meaningful business actions.",
+
+    outcome:
+      "Stronger positioning · More trust · Clearer conversion path",
+
+    tags: [
+      "Strategy",
+      "Web Design",
+      "Development",
+    ],
+
     theme: "light",
   },
 ];
