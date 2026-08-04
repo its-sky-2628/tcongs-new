@@ -1,0 +1,10798 @@
+@import "tailwindcss";
+
+/* ========================================
+   TCONGS — GLOBAL DESIGN SYSTEM
+======================================== */
+
+:root {
+  --bg: #f3f0e9;
+  --surface: #ebe7de;
+
+  --dark: #111111;
+  --dark-soft: #181818;
+
+  --text: #111111;
+  --text-muted: #696969;
+
+  --accent: #315BEF;
+  --accent-dark: #9fd600;
+
+  --border: rgba(17, 17, 17, 0.12);
+
+  --container: 1440px;
+}
+
+/* ========================================
+   RESET
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--bg);
+  color: var(--text);
+
+  font-family:
+    Inter,
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ========================================
+   SELECTION
+======================================== */
+
+::selection {
+  background: var(--accent);
+  color: var(--dark);
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b4b0a7;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8f8b83;
+}
+
+/* ========================================
+   LAYOUT
+======================================== */
+
+.site-container {
+  width: min(
+    calc(100% - 48px),
+    var(--container)
+  );
+
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: 120px;
+}
+
+/* ========================================
+   TYPOGRAPHY
+======================================== */
+
+.display-text {
+  font-size: clamp(
+    4rem,
+    9vw,
+    9.5rem
+  );
+
+  line-height: 0.88;
+  letter-spacing: -0.07em;
+  font-weight: 800;
+}
+
+.section-title {
+  font-size: clamp(
+    2.8rem,
+    6vw,
+    6rem
+  );
+
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  font-weight: 750;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ========================================
+   UTILITY
+======================================== */
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .site-container {
+    width: min(
+      calc(100% - 32px),
+      var(--container)
+    );
+  }
+
+  .section-padding {
+    padding-block: 80px;
+  }
+
+  .display-text {
+    letter-spacing: -0.055em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ========================================
+   HERO TICKER
+======================================== */
+
+.ticker-track {
+  animation: tcongsTicker 25s linear infinite;
+}
+
+@keyframes tcongsTicker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   SERVICES
+======================================== */
+
+.service-card {
+  isolation: isolate;
+}
+
+.service-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(49, 91, 239, 0.08),
+      transparent 35%
+    );
+
+  opacity: 1;
+  transition: opacity 0.4s ease;
+
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  opacity: 0;
+}
+
+/* ========================================
+   FOCUS STATES
+======================================== */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   SECTION ANCHORS
+======================================== */
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+
+/* ========================================
+   SERVICES
+======================================== */
+
+.service-card {
+  isolation: isolate;
+}
+
+.service-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(49, 91, 239, 0.08),
+      transparent 35%
+    );
+
+  opacity: 1;
+  transition: opacity 0.4s ease;
+
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  opacity: 0;
+}
+
+/* ========================================
+   FOCUS STATES
+======================================== */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   SECTION ANCHORS
+======================================== */
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+
+/* ========================================
+   PROCESS
+======================================== */
+
+.process-step::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--accent);
+
+  transition:
+    width 0.6s
+    cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.process-step:hover::after {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .process-step {
+    padding-block: 36px;
+  }
+
+  .process-step > div:last-child {
+    position: absolute;
+    right: 0;
+    top: 32px;
+  }
+}
+
+
+/* ========================================
+   SELECTED WORK
+======================================== */
+
+.work-marquee {
+  animation:
+    workMarquee 24s
+    linear infinite;
+}
+
+@keyframes workMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-marquee {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   PROJECT VISUAL POLISH
+======================================== */
+
+#work article {
+  transition:
+    opacity 0.35s ease;
+}
+
+#work article:hover {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  #work:has(article:hover)
+  article:not(:hover) {
+    opacity: 0.55;
+  }
+}
+
+
+/* ========================================
+   CAPABILITIES MARQUEE
+======================================== */
+
+.capabilities-track {
+  animation:
+    capabilitiesMarquee
+    20s linear infinite;
+}
+
+@keyframes capabilitiesMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capabilities-track {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   TECHNOLOGY
+======================================== */
+
+.tech-item {
+  isolation: isolate;
+}
+
+.tech-item::after {
+  content: "";
+
+  position: absolute;
+  right: -60px;
+  top: -60px;
+
+  width: 140px;
+  height: 140px;
+
+  border-radius: 999px;
+
+  background: rgba(
+    200,
+    255,
+    54,
+    0.08
+  );
+
+  filter: blur(30px);
+
+  transition:
+    opacity 0.3s ease;
+
+  pointer-events: none;
+}
+
+.tech-item:hover::after {
+  opacity: 0;
+}
+
+
+/* ========================================
+   CONTACT FORM
+======================================== */
+
+.contact-input {
+  border: 0;
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.12);
+
+  border-radius: 0;
+
+  background: transparent;
+
+  padding:
+    12px 0
+    14px;
+
+  color: white;
+
+  font-size: 15px;
+
+  outline: none;
+
+  transition:
+    border-color 0.25s ease;
+}
+
+.contact-input::placeholder {
+  color:
+    rgba(255, 255, 255, 0.22);
+}
+
+.contact-input:focus {
+  border-color: var(--accent);
+}
+
+select.contact-input {
+  cursor: pointer;
+}
+
+textarea.contact-input {
+  min-height: 140px;
+  line-height: 1.7;
+}
+
+/* Autofill */
+
+.contact-input:-webkit-autofill,
+.contact-input:-webkit-autofill:hover,
+.contact-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: white;
+
+  -webkit-box-shadow:
+    0 0 0 1000px #111111 inset;
+
+  transition:
+    background-color 9999s ease-in-out 0s;
+}
+
+
+/* ========================================
+   NAVIGATION POLISH
+======================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+button,
+a[href] {
+  -webkit-tap-highlight-color:
+    transparent;
+}
+
+/* ========================================
+   MOBILE INTERACTION
+======================================== */
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  button,
+  nav a {
+    min-height: 42px;
+  }
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer a {
+  text-underline-offset: 4px;
+}
+
+/* ========================================
+   BETTER TEXT RENDERING
+======================================== */
+
+body {
+  text-rendering:
+    optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* ========================================
+   MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ========================================
+   SUBTLE GRAIN
+======================================== */
+
+.grain-overlay {
+  opacity: 0.025;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.55'/%3E%3C/svg%3E");
+
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+
+/* ========================================
+   RESPONSIVE POLISH
+======================================== */
+
+@media (max-width: 1024px) {
+  .site-container {
+    width:
+      min(
+        calc(100% - 40px),
+        var(--container)
+      );
+  }
+}
+
+@media (max-width: 767px) {
+  .site-container {
+    width:
+      min(
+        calc(100% - 28px),
+        var(--container)
+      );
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  section {
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-container {
+    width:
+      calc(100% - 24px);
+  }
+}
+
+/* Prevent accidental horizontal scroll */
+
+html,
+body,
+#root {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+
+/* ========================================
+   HERO RESPONSIVE POLISH
+======================================== */
+
+@media (max-width: 767px) {
+  #home {
+    padding-top: 88px;
+  }
+
+  #home h1 {
+    font-size:
+      clamp(
+        3.6rem,
+        19vw,
+        6rem
+      );
+
+    line-height: 0.88;
+
+    letter-spacing: -0.07em;
+  }
+}
+
+@media (max-width: 390px) {
+  #home h1 {
+    font-size:
+      clamp(
+        3.25rem,
+        18vw,
+        5rem
+      );
+  }
+}
+
+
+/* ========================================
+   MOBILE SECTION POLISH
+======================================== */
+
+@media (max-width: 767px) {
+  .service-card {
+    min-height: 390px;
+  }
+
+  .tech-item {
+    min-height: 180px;
+  }
+
+  #work article {
+    padding-block: 44px;
+  }
+
+  #work article:first-of-type {
+    border-top: 1px solid
+      rgba(17, 17, 17, 0.1);
+  }
+
+  select,
+  input,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Avoid sticky behaviour on short screens */
+
+@media (max-height: 700px) {
+  .lg\:sticky {
+    position: static;
+  }
+}
+
+
+/* ========================================
+   FINAL SMOOTH NAVIGATION
+======================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* ========================================
+   TCONGS — FINAL INTERACTION POLISH
+======================================== */
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+textarea {
+  resize: vertical;
+}
+
+body,
+#root {
+  min-height: 100vh;
+}
+
+section {
+  isolation: isolate;
+}
+
+/* Better keyboard interaction */
+
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* smoother card rendering */
+
+.service-card,
+.tech-item {
+  contain: paint;
+}
+
+/* Mobile touch targets */
+
+@media (max-width: 768px) {
+  button,
+  nav a,
+  [role="button"] {
+    min-height: 42px;
+  }
+}
+
+
+/* =========================================================
+   TCONGS — FINAL POLISH SYSTEM
+========================================================= */
+
+:root {
+  --accent: #315BEF;
+  --accent-hover: #2455E6;
+
+  --dark: #111111;
+  --dark-card: #181818;
+  --dark-card-hover: #1d1d1d;
+
+  --paper: #f3f0e9;
+  --paper-alt: #e8e4db;
+
+  --ease-premium:
+    cubic-bezier(0.16, 1, 0.3, 1);
+
+  --section-space:
+    clamp(90px, 10vw, 150px);
+}
+
+/* Unified section rhythm */
+
+.section-space {
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+/* Better readability */
+
+.body-copy {
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.75;
+}
+
+/* Unified interaction */
+
+.premium-transition {
+  transition:
+    transform 300ms var(--ease-premium),
+    background-color 300ms var(--ease-premium),
+    border-color 300ms var(--ease-premium),
+    color 300ms var(--ease-premium),
+    opacity 300ms var(--ease-premium);
+}
+
+/* Secondary giant text */
+
+.ghost-heading {
+  color: rgba(17, 17, 17, 0.16);
+}
+
+.dark-ghost-heading {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+/* Better selection */
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+
+/* =========================================================
+   SERVICES — FINAL POLISH
+========================================================= */
+
+.service-card {
+  background: #181818;
+  border-color: rgba(255, 255, 255, 0.10);
+
+  transition:
+    transform 300ms var(--ease-premium),
+    background-color 300ms var(--ease-premium),
+    border-color 300ms var(--ease-premium),
+    box-shadow 300ms var(--ease-premium);
+
+  will-change: transform;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  background: #315BEF;
+  border-color: #315BEF;
+
+  box-shadow:
+    0 24px 60px
+    rgba(0, 0, 0, 0.18);
+}
+
+.service-card h3 {
+  color: rgba(255, 255, 255, 0.98);
+}
+
+.service-card p {
+  color: rgba(255, 255, 255, 0.60);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.service-card:hover h3,
+.service-card:hover p {
+  color: white;
+}
+
+.service-card:hover p {
+  color: rgba(255, 255, 255, 0.80);
+}
+
+.service-card span {
+  transition:
+    color 250ms var(--ease-premium),
+    border-color 250ms var(--ease-premium),
+    background-color 250ms var(--ease-premium);
+}
+
+
+/* =========================================================
+   TECHNOLOGY CARDS
+========================================================= */
+
+.tech-item {
+  background: #181818;
+
+  transition:
+    transform 280ms var(--ease-premium),
+    background-color 280ms var(--ease-premium),
+    border-color 280ms var(--ease-premium);
+}
+
+.tech-item:hover {
+  transform: translateY(-4px);
+  background: #315BEF;
+  border-color: #315BEF;
+}
+
+.tech-item:hover h3 {
+  transform: translateX(3px);
+}
+
+.tech-item h3 {
+  transition:
+    transform 280ms var(--ease-premium),
+    color 280ms var(--ease-premium);
+}
+
+
+/* =========================================================
+   PROCESS SPACING
+========================================================= */
+
+.process-step-new {
+  min-height: 180px;
+}
+
+.process-step-new p {
+  max-width: 480px;
+}
+
+@media (max-width: 767px) {
+  .process-step-new {
+    min-height: auto;
+    padding-block: 34px;
+  }
+
+  .process-step-new > div:last-of-type {
+    position: static;
+  }
+}
+
+
+/* =========================================================
+   HEADER CTA
+========================================================= */
+
+header a[href="#contact"] {
+  white-space: nowrap;
+}
+
+header a[href="#contact"]:hover {
+  background: #315BEF;
+  color: white;
+}
+
+
+/* =========================================================
+   NAV ACTIVE STATE
+========================================================= */
+
+header nav a {
+  transition:
+    color 250ms var(--ease-premium);
+}
+
+header nav a:hover {
+  color: #315BEF;
+}
+
+
+/* =========================================================
+   HERO VISUAL
+========================================================= */
+
+#home .hero-visual,
+#home [class*="rounded"] {
+  transition:
+    transform 500ms var(--ease-premium),
+    box-shadow 500ms var(--ease-premium);
+}
+
+@media (hover: hover) {
+  #home .hero-visual:hover {
+    transform:
+      translateY(-6px)
+      rotate(-0.5deg);
+
+    box-shadow:
+      0 35px 90px
+      rgba(0, 0, 0, 0.14);
+  }
+}
+
+
+/* =========================================================
+   READABILITY
+========================================================= */
+
+#services p,
+#process p,
+#work p,
+#technology p,
+#faq p,
+#contact p {
+  text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+  #services article p,
+  #process article p,
+  #work article p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+
+/* =========================================================
+   SECTION RHYTHM
+========================================================= */
+
+#services,
+#why-tcongs,
+#process,
+#work,
+#technology,
+#faq,
+#contact {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  #services,
+  #why-tcongs,
+  #process,
+  #work,
+  #technology,
+  #faq,
+  #contact {
+    padding-top: 128px;
+    padding-bottom: 128px;
+  }
+}
+
+
+/* =========================================================
+   FOOTER POLISH
+========================================================= */
+
+footer {
+  border-top:
+    1px solid rgba(255,255,255,.08);
+}
+
+footer a {
+  transition:
+    color 250ms var(--ease-premium),
+    transform 250ms var(--ease-premium);
+}
+
+footer a:hover {
+  color: #315BEF;
+}
+
+footer p {
+  text-wrap: balance;
+}
+
+
+/* =========================================================
+   GHOST TYPOGRAPHY CONSISTENCY
+========================================================= */
+
+.text-black\/20 {
+  color:
+    rgba(17, 17, 17, 0.16);
+}
+
+.text-white\/20 {
+  color:
+    rgba(255, 255, 255, 0.17);
+}
+
+
+/* =========================================================
+   FINAL MOBILE PASS
+========================================================= */
+
+@media (max-width: 767px) {
+
+  #services,
+  #why-tcongs,
+  #process,
+  #work,
+  #technology,
+  #faq,
+  #contact {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
+  #faq button {
+    padding-block: 24px;
+  }
+
+  .service-card {
+    min-height: 360px;
+  }
+
+  .process-step-new h3 {
+    font-size:
+      clamp(2.4rem, 13vw, 3.6rem);
+  }
+
+  footer {
+    padding-bottom: 75px;
+  }
+}
+
+
+/* =========================================================
+   TCONGS — DESIGN REFINEMENT PASS
+   Cleaner / calmer / more premium
+========================================================= */
+
+
+/* ---------- 1. GLOBAL ---------- */
+
+:root {
+  --accent: #315BEF;
+  --accent-deep: #2449D8;
+
+  --ink: #101010;
+  --paper: #F3F0E9;
+
+  --ease-premium:
+    cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+
+/* ---------- 2. NAVBAR ---------- */
+
+header {
+  transition:
+    background-color 350ms var(--ease-premium),
+    border-color 350ms var(--ease-premium),
+    backdrop-filter 350ms var(--ease-premium);
+}
+
+header nav a {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+}
+
+header a[href="#contact"] {
+  box-shadow:
+    0 8px 25px rgba(0,0,0,.10);
+
+  transition:
+    transform 250ms var(--ease-premium),
+    background-color 250ms var(--ease-premium),
+    box-shadow 250ms var(--ease-premium);
+}
+
+header a[href="#contact"]:hover {
+  transform: translateY(-2px);
+
+  background: var(--accent);
+
+  box-shadow:
+    0 12px 30px
+    rgba(49,91,239,.22);
+}
+
+
+/* ---------- 3. LARGE HEADINGS ---------- */
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+h2 span[class*="text-black/"],
+h2 span[class*="text-white/"] {
+  transition:
+    color 400ms var(--ease-premium);
+}
+
+
+/* ---------- 4. SERVICES ---------- */
+
+.service-card {
+  overflow: hidden;
+
+  border:
+    1px solid rgba(255,255,255,.09);
+
+  border-radius: 22px;
+
+  background: #171717;
+
+  transition:
+    transform 350ms var(--ease-premium),
+    border-color 350ms var(--ease-premium),
+    background-color 350ms var(--ease-premium),
+    box-shadow 350ms var(--ease-premium);
+}
+
+.service-card:hover {
+  transform:
+    translateY(-5px);
+
+  border-color:
+    rgba(49,91,239,.65);
+
+  background: #1A1A1A;
+
+  box-shadow:
+    0 24px 65px
+    rgba(0,0,0,.22);
+}
+
+/*
+   Important:
+   Full card BLUE nahi hoga.
+   Blue sirf accent ke roop mein use hoga.
+*/
+
+.service-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 3px;
+  height: 0;
+
+  background: var(--accent);
+
+  transition:
+    height 450ms var(--ease-premium);
+}
+
+.service-card:hover::before {
+  height: 100%;
+}
+
+.service-card h3 {
+  transition:
+    transform 350ms var(--ease-premium),
+    color 350ms var(--ease-premium);
+}
+
+.service-card:hover h3 {
+  transform: translateX(5px);
+  color: white;
+}
+
+.service-card p {
+  color:
+    rgba(255,255,255,.58);
+}
+
+.service-card:hover p {
+  color:
+    rgba(255,255,255,.72);
+}
+
+
+/* ---------- 5. WHY TCONGS ---------- */
+
+#why-tcongs article {
+  border-color:
+    rgba(17,17,17,.11);
+
+  background:
+    rgba(255,255,255,.16);
+
+  box-shadow: none;
+
+  transition:
+    transform 350ms var(--ease-premium),
+    border-color 350ms var(--ease-premium),
+    background-color 350ms var(--ease-premium),
+    box-shadow 350ms var(--ease-premium);
+}
+
+#why-tcongs article:hover {
+  transform:
+    translateY(-5px);
+
+  border-color:
+    rgba(49,91,239,.45);
+
+  background:
+    rgba(255,255,255,.42);
+
+  box-shadow:
+    0 20px 55px
+    rgba(17,17,17,.06);
+}
+
+
+/* ---------- 6. PROCESS ---------- */
+
+.process-step-new {
+  transition:
+    background-color 300ms var(--ease-premium),
+    padding-left 350ms var(--ease-premium);
+}
+
+.process-step-new:hover {
+  padding-left: 12px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(49,91,239,.045),
+      transparent 55%
+    );
+}
+
+.process-step-new h3 {
+  transition:
+    color 300ms var(--ease-premium),
+    transform 300ms var(--ease-premium);
+}
+
+.process-step-new:hover h3 {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+
+/* ---------- 7. PROJECT / WORK ---------- */
+
+#work article {
+  transition:
+    opacity 350ms var(--ease-premium),
+    transform 350ms var(--ease-premium);
+}
+
+#work article:hover {
+  transform: translateY(-3px);
+}
+
+#work article img {
+  transition:
+    transform 800ms var(--ease-premium);
+}
+
+#work article:hover img {
+  transform: scale(1.025);
+}
+
+
+/* ---------- 8. TECHNOLOGY ---------- */
+
+.tech-item {
+  background: #171717;
+
+  transition:
+    transform 300ms var(--ease-premium),
+    background-color 300ms var(--ease-premium),
+    border-color 300ms var(--ease-premium);
+}
+
+.tech-item:hover {
+  transform:
+    translateY(-4px);
+
+  background: #1D1D1D;
+
+  border-color:
+    rgba(49,91,239,.55);
+}
+
+/*
+   Tech cards bhi full blue nahi.
+*/
+
+.tech-item:hover h3 {
+  color: white;
+}
+
+.tech-item:hover span:first-child {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+
+/* ---------- 9. FAQ ---------- */
+
+#faq article {
+  transition:
+    background-color 300ms var(--ease-premium),
+    border-color 300ms var(--ease-premium);
+}
+
+#faq article:hover {
+  background:
+    rgba(255,255,255,.22);
+
+  border-color:
+    rgba(49,91,239,.35);
+}
+
+#faq button {
+  transition:
+    padding-left 300ms var(--ease-premium);
+}
+
+#faq article:hover button {
+  padding-left: 8px;
+}
+
+
+/* ---------- 10. CONTACT ---------- */
+
+#contact form {
+  border-color:
+    rgba(255,255,255,.11);
+
+  background:
+    rgba(255,255,255,.035);
+
+  box-shadow:
+    0 30px 100px
+    rgba(0,0,0,.14);
+}
+
+.contact-input {
+  transition:
+    border-color 250ms var(--ease-premium),
+    padding-left 250ms var(--ease-premium);
+}
+
+.contact-input:focus {
+  border-color: var(--accent);
+  padding-left: 5px;
+}
+
+
+/* ---------- 11. FOOTER ---------- */
+
+footer {
+  background: #0D0D0D;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+
+/* ---------- 12. BLUE MARQUEE ---------- */
+
+.capabilities-track {
+  animation-duration: 28s;
+}
+
+
+/* ---------- 13. CUSTOM CURSOR ---------- */
+
+@media (pointer: fine) {
+  body {
+    cursor: auto;
+  }
+}
+
+
+/* ---------- 14. FOCUS ---------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline:
+    2px solid var(--accent);
+
+  outline-offset: 4px;
+}
+
+
+/* ---------- 15. MOBILE ---------- */
+
+@media (max-width: 767px) {
+
+  .service-card {
+    border-radius: 18px;
+  }
+
+  .service-card:hover,
+  #why-tcongs article:hover,
+  .tech-item:hover,
+  #work article:hover {
+    transform: none;
+  }
+
+  .process-step-new:hover {
+    padding-left: 0;
+  }
+
+  #faq article:hover button {
+    padding-left: 0;
+  }
+}
+
+
+/* ---------- 16. REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration:
+      0.01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL OVERRIDES
+========================================================= */
+
+.service-card:hover {
+  background: #1A1A1A !important;
+}
+
+.tech-item:hover {
+  background: #1D1D1D !important;
+}
+
+.service-card:hover h3,
+.service-card:hover p,
+.tech-item:hover h3 {
+  color: white;
+}
+
+.service-card:hover [class*="bg-[#315BEF]"],
+.tech-item:hover [class*="bg-[#315BEF]"] {
+  background: #315BEF;
+}
+
+
+/* ========================================
+   CAPABILITIES MARQUEE — COMPACT VERSION
+======================================== */
+
+.capabilities-track {
+  gap: 28px !important;
+}
+
+.capabilities-track span {
+  font-size: 13px !important;
+  line-height: 1 !important;
+  letter-spacing: 0.12em !important;
+  font-weight: 800 !important;
+}
+
+/* Marquee strip ki height bhi choti */
+.capabilities-marquee {
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+  min-height: auto !important;
+}
+
+@media (max-width: 767px) {
+  .capabilities-track {
+    gap: 20px !important;
+  }
+
+  .capabilities-track span {
+    font-size: 11px !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  .capabilities-marquee {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+}
+
+
+/* ========================================
+   CAPABILITIES MARQUEE — FINAL SMALL SIZE
+======================================== */
+
+.capabilities-marquee {
+  min-height: auto !important;
+  padding: 0 !important;
+}
+
+.capabilities-track {
+  gap: 0 !important;
+}
+
+.capabilities-track > div {
+  gap: 16px !important;
+  padding: 12px 20px 12px 0 !important;
+}
+
+.capabilities-track span:first-child {
+  font-size: 11px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+}
+
+.capabilities-track span:last-child {
+  font-size: 9px !important;
+  line-height: 1 !important;
+  opacity: 0.65;
+}
+
+@media (max-width: 767px) {
+  .capabilities-track > div {
+    gap: 13px !important;
+    padding: 10px 16px 10px 0 !important;
+  }
+
+  .capabilities-track span:first-child {
+    font-size: 10px !important;
+  }
+
+  .capabilities-track span:last-child {
+    font-size: 8px !important;
+  }
+}
+
+
+/* ========================================
+   WORK MARQUEE — FINAL COMPACT
+======================================== */
+
+.work-marquee {
+  min-height: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+.work-marquee-track {
+  gap: 0 !important;
+}
+
+.work-marquee-track > div {
+  padding:
+    14px 24px 14px 0 !important;
+
+  gap: 18px !important;
+}
+
+.work-marquee-track span:first-child {
+  font-size: 13px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+}
+
+.work-marquee-track span:last-child {
+  font-size: 9px !important;
+  line-height: 1 !important;
+  color: #315BEF !important;
+}
+
+@media (max-width: 767px) {
+  .work-marquee-track > div {
+    padding:
+      11px 18px 11px 0 !important;
+
+    gap: 14px !important;
+  }
+
+  .work-marquee-track span:first-child {
+    font-size: 10px !important;
+  }
+
+  .work-marquee-track span:last-child {
+    font-size: 8px !important;
+  }
+}
+
+/* ========================================
+   WORK MARQUEE — SIZE + BLUE BORDER
+======================================== */
+
+.work-marquee {
+  border-top: 1px solid #315BEF !important;
+  border-bottom: 1px solid #315BEF !important;
+}
+
+.work-marquee-track > div {
+  padding:
+    18px 30px 18px 0 !important;
+
+  gap: 22px !important;
+}
+
+.work-marquee-track span:first-child {
+  font-size: 18px !important;
+  line-height: 1 !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.1em !important;
+}
+
+.work-marquee-track span:last-child {
+  font-size: 13px !important;
+  color: #315BEF !important;
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .work-marquee-track > div {
+    padding:
+      14px 22px 14px 0 !important;
+
+    gap: 17px !important;
+  }
+
+  .work-marquee-track span:first-child {
+    font-size: 14px !important;
+  }
+
+  .work-marquee-track span:last-child {
+    font-size: 10px !important;
+  }
+}
+
+/* WORK MARQUEE — SLIGHTLY BIGGER */
+
+.work-marquee-track > div {
+  padding: 21px 34px 21px 0 !important;
+  gap: 24px !important;
+}
+
+.work-marquee-track span:first-child {
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.work-marquee-track span:last-child {
+  font-size: 15px !important;
+  color: #315BEF !important;
+}
+
+.work-marquee {
+  border-top: 1px solid #315BEF !important;
+  border-bottom: 1px solid #315BEF !important;
+}
+
+@media (max-width: 767px) {
+  .work-marquee-track > div {
+    padding: 16px 24px 16px 0 !important;
+    gap: 18px !important;
+  }
+
+  .work-marquee-track span:first-child {
+    font-size: 16px !important;
+  }
+
+  .work-marquee-track span:last-child {
+    font-size: 11px !important;
+  }
+}
+
+
+
+/* =========================================================
+   WORK MARQUEE — ELECTRIC BLUE INFINITE LOOP
+========================================================= */
+
+.work-marquee {
+  width: 100%;
+  overflow: hidden;
+
+  background: #315BEF !important;
+
+  border-top: 1px solid #315BEF !important;
+  border-bottom: 1px solid #315BEF !important;
+
+  color: white;
+
+  min-height: auto !important;
+  padding: 0 !important;
+}
+
+.work-marquee-track {
+  display: flex;
+  width: max-content;
+
+  gap: 0 !important;
+
+  animation:
+    tcongsWorkMarquee 32s linear infinite;
+
+  will-change: transform;
+}
+
+.work-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.work-marquee-item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  gap: 24px !important;
+
+  padding:
+    21px 34px 21px 0 !important;
+}
+
+.work-marquee-word {
+  white-space: nowrap;
+
+  font-size: 22px !important;
+  line-height: 1 !important;
+
+  font-weight: 900 !important;
+
+  letter-spacing:
+    0.08em !important;
+
+  color: #ffffff !important;
+}
+
+.work-marquee-star {
+  flex-shrink: 0;
+
+  font-size: 15px !important;
+  line-height: 1 !important;
+
+  color:
+    rgba(255,255,255,.65) !important;
+}
+
+
+/* TRUE CONTINUOUS LOOP */
+
+@keyframes tcongsWorkMarquee {
+
+  from {
+    transform:
+      translate3d(0,0,0);
+  }
+
+  to {
+    transform:
+      translate3d(-50%,0,0);
+  }
+
+}
+
+
+/* Pause slightly on hover */
+
+.work-marquee:hover
+.work-marquee-track {
+  animation-play-state: paused;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .work-marquee-track {
+    animation-duration: 25s;
+  }
+
+  .work-marquee-item {
+    gap: 18px !important;
+
+    padding:
+      16px 24px 16px 0 !important;
+  }
+
+  .work-marquee-word {
+    font-size: 16px !important;
+  }
+
+  .work-marquee-star {
+    font-size: 11px !important;
+  }
+}
+
+/* WORK MARQUEE — 3PX SMALLER */
+
+.work-marquee-word {
+  font-size: 19px !important;
+}
+
+
+/* WORK MARQUEE — FINAL SIZE */
+
+.work-marquee-word {
+  font-size: 14px !important;
+}
+
+
+/* ========================================
+   WORK MARQUEE — HARD FINAL OVERRIDE
+======================================== */
+
+.work-marquee
+.work-marquee-track
+.work-marquee-group
+.work-marquee-item
+.work-marquee-word {
+  font-size: 14px !important;
+  line-height: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.work-marquee
+.work-marquee-track
+.work-marquee-group
+.work-marquee-item {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  padding-right: 30px !important;
+  gap: 18px !important;
+}
+
+.work-marquee
+.work-marquee-star {
+  font-size: 9px !important;
+  line-height: 9px !important;
+  color: rgba(255,255,255,0.7) !important;
+}
+
+.work-marquee {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: #315BEF !important;
+}
+
+
+/* =========================================================
+   ALL BLUE MARQUEES — EXACT SAME SIZE
+========================================================= */
+
+/* Both strips */
+.work-marquee,
+.capabilities-marquee {
+  width: 100% !important;
+  min-height: 0 !important;
+  height: 52px !important;
+  padding: 0 !important;
+
+  overflow: hidden;
+
+  background: #315BEF !important;
+
+  border-top: 1px solid #315BEF !important;
+  border-bottom: 1px solid #315BEF !important;
+}
+
+/* Tracks */
+.work-marquee-track,
+.capabilities-track {
+  height: 100% !important;
+  align-items: center !important;
+}
+
+/* Individual items */
+.work-marquee-item,
+.capabilities-track > div {
+  height: 52px !important;
+
+  display: flex !important;
+  align-items: center !important;
+
+  padding:
+    0 30px 0 0 !important;
+
+  gap: 22px !important;
+}
+
+/* WORK MARQUEE text */
+.work-marquee
+.work-marquee-word {
+  font-size: 10px !important;
+  line-height: 1 !important;
+
+  font-weight: 900 !important;
+
+  letter-spacing:
+    0.16em !important;
+
+  color: #111111 !important;
+}
+
+/* CAPABILITIES text */
+.capabilities-marquee
+.capabilities-track
+span:first-child {
+  font-size: 10px !important;
+  line-height: 1 !important;
+
+  font-weight: 900 !important;
+
+  letter-spacing:
+    0.16em !important;
+
+  color: #111111 !important;
+}
+
+/* Stars */
+.work-marquee
+.work-marquee-star,
+.capabilities-marquee
+.capabilities-track
+span:last-child {
+  font-size: 10px !important;
+  line-height: 1 !important;
+
+  color: #111111 !important;
+
+  opacity: 1 !important;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .work-marquee,
+  .capabilities-marquee {
+    height: 46px !important;
+  }
+
+  .work-marquee-item,
+  .capabilities-track > div {
+    height: 46px !important;
+
+    padding-right:
+      24px !important;
+
+    gap: 17px !important;
+  }
+
+  .work-marquee
+  .work-marquee-word,
+  .capabilities-marquee
+  .capabilities-track
+  span:first-child {
+    font-size: 9px !important;
+  }
+
+  .work-marquee
+  .work-marquee-star,
+  .capabilities-marquee
+  .capabilities-track
+  span:last-child {
+    font-size: 9px !important;
+  }
+}
+
+
+
+/* =========================================================
+   TCONGS — UNIVERSAL INFINITE BLUE MARQUEE
+========================================================= */
+
+.blue-marquee {
+  position: relative;
+
+  width: 100%;
+  height: 52px;
+
+  overflow: hidden;
+
+  background: #315BEF;
+
+  border-top:
+    1px solid rgba(17,17,17,.12);
+
+  border-bottom:
+    1px solid rgba(17,17,17,.12);
+}
+
+
+/* Track contains TWO identical groups */
+
+.blue-marquee-track {
+  display: flex;
+
+  width: max-content;
+  height: 100%;
+
+  align-items: stretch;
+
+  animation:
+    tcongsInfiniteMarquee
+    35s
+    linear
+    infinite;
+
+  will-change: transform;
+}
+
+
+/* Both groups must be identical */
+
+.blue-marquee-group {
+  display: flex;
+
+  flex-shrink: 0;
+
+  height: 100%;
+
+  align-items: center;
+}
+
+
+/* Individual word */
+
+.blue-marquee-item {
+  display: flex;
+
+  flex-shrink: 0;
+
+  height: 100%;
+
+  align-items: center;
+
+  gap: 22px;
+
+  padding:
+    0 32px;
+}
+
+
+/* Text */
+
+.blue-marquee-text {
+  flex-shrink: 0;
+
+  white-space: nowrap;
+
+  font-size: 10px;
+
+  line-height: 1;
+
+  font-weight: 900;
+
+  letter-spacing: .16em;
+
+  color: #111111;
+}
+
+
+/* Star */
+
+.blue-marquee-star {
+  flex-shrink: 0;
+
+  font-size: 9px;
+
+  line-height: 1;
+
+  color: #111111;
+
+  opacity: .9;
+}
+
+
+/* 
+   IMPORTANT:
+   Because track has TWO exactly identical groups,
+   -50% lands exactly where second copy begins.
+*/
+
+@keyframes tcongsInfiniteMarquee {
+
+  from {
+    transform:
+      translate3d(0,0,0);
+  }
+
+  to {
+    transform:
+      translate3d(-50%,0,0);
+  }
+
+}
+
+
+/* Don't pause — always moving */
+
+.blue-marquee:hover
+.blue-marquee-track {
+  animation-play-state: running;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .blue-marquee {
+    height: 46px;
+  }
+
+  .blue-marquee-track {
+    animation-duration: 27s;
+  }
+
+  .blue-marquee-item {
+    gap: 17px;
+
+    padding:
+      0 24px;
+  }
+
+  .blue-marquee-text {
+    font-size: 9px;
+  }
+
+  .blue-marquee-star {
+    font-size: 8px;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .blue-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+
+/* Old marquee systems are no longer responsible for animation */
+
+.work-marquee-track,
+.capabilities-track {
+  animation: none;
+}
+
+
+/* Smooth anchor navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Navbar services section ko cover na kare */
+#services {
+  scroll-margin-top: 90px;
+}
+
+
+
+/* =========================================================
+   TCONGS HERO — SIGNATURE TYPOGRAPHY
+========================================================= */
+
+.hero-title {
+  font-size: clamp(4rem, 8vw, 8.8rem);
+}
+
+.hero-title-line {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.hero-title-line > span {
+  display: block;
+}
+
+
+/* WE BUILD — solid */
+
+.hero-title-build {
+  color: #101010;
+}
+
+
+/* DIGITAL — outlined signature line */
+
+.hero-title-digital {
+  color: transparent;
+
+  -webkit-text-stroke:
+    2px rgba(16, 16, 16, 0.28);
+
+  text-stroke:
+    2px rgba(16, 16, 16, 0.28);
+}
+
+
+/* Blue light travels through DIGITAL */
+
+.hero-title-digital::after {
+  content: "DIGITAL";
+
+  position: absolute;
+  inset: 0;
+
+  width: 0;
+  overflow: hidden;
+
+  color: #315BEF;
+
+  -webkit-text-stroke:
+    2px #315BEF;
+
+  white-space: nowrap;
+
+  animation:
+    digitalSweep 5s
+    cubic-bezier(.16,1,.3,1)
+    infinite;
+
+  pointer-events: none;
+}
+
+
+@keyframes digitalSweep {
+
+  0%,
+  12% {
+    width: 0%;
+  }
+
+  38%,
+  55% {
+    width: 100%;
+  }
+
+  78%,
+  100% {
+    width: 0%;
+  }
+}
+
+
+/* PRODUCTS */
+
+.hero-title-products {
+  color: #101010;
+}
+
+
+/* Signature blue dot */
+
+.hero-blue-dot {
+  display: inline-block;
+
+  color: #315BEF;
+
+  transform-origin: center;
+
+  animation:
+    heroDotPulse 2.4s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes heroDotPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+
+/* Tiny blue line beside PRODUCTS */
+
+.hero-title-products::after {
+  content: "";
+
+  position: absolute;
+
+  right: -54px;
+  bottom: 12%;
+
+  width: 38px;
+  height: 4px;
+
+  border-radius: 999px;
+
+  background: #315BEF;
+
+  transform-origin: left;
+
+  animation:
+    heroLinePulse 2.4s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes heroLinePulse {
+
+  0%,
+  100% {
+    transform: scaleX(.45);
+    opacity: .35;
+  }
+
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+
+/* Slight interaction */
+
+.hero-title:hover
+.hero-title-digital::after {
+  animation-duration: 2.5s;
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+  .hero-title {
+    font-size:
+      clamp(3.6rem, 18vw, 6rem);
+  }
+
+  .hero-title-digital {
+    -webkit-text-stroke:
+      1.5px rgba(16,16,16,.3);
+  }
+
+  .hero-title-digital::after {
+    -webkit-text-stroke:
+      1.5px #315BEF;
+  }
+
+  .hero-title-products::after {
+    display: none;
+  }
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-title-digital::after {
+    animation: none;
+    width: 0;
+  }
+
+  .hero-blue-dot {
+    animation: none;
+  }
+
+  .hero-title-products::after {
+    animation: none;
+  }
+}
+
+
+
+/* =========================================================
+   HERO — PREMIUM SOFTWARE SYSTEM
+========================================================= */
+
+.hero-product-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+
+/* SUBTLE ENGINEERING GRID */
+
+.hero-product-stage::before {
+  content: "";
+
+  position: absolute;
+  inset: -30px;
+
+  z-index: -2;
+
+  background-image:
+    linear-gradient(
+      rgba(49,91,239,.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(49,91,239,.06) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    32px 32px;
+
+  mask-image:
+    radial-gradient(
+      circle at center,
+      black,
+      transparent 72%
+    );
+
+  -webkit-mask-image:
+    radial-gradient(
+      circle at center,
+      black,
+      transparent 72%
+    );
+
+  opacity: .7;
+}
+
+
+/* SUBTLE BLUE AMBIENT LIGHT */
+
+.hero-product-stage::after {
+  content: "";
+
+  position: absolute;
+
+  width: 60%;
+  aspect-ratio: 1;
+
+  right: -5%;
+  top: 15%;
+
+  z-index: -1;
+
+  border-radius: 999px;
+
+  background:
+    rgba(49,91,239,.10);
+
+  filter:
+    blur(80px);
+
+  pointer-events: none;
+}
+
+
+/* SYSTEM ONLINE */
+
+.hero-system-card {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding:
+    10px 14px;
+
+  border:
+    1px solid rgba(17,17,17,.10);
+
+  border-radius: 999px;
+
+  background:
+    rgba(243,240,233,.85);
+
+  backdrop-filter:
+    blur(16px);
+
+  -webkit-backdrop-filter:
+    blur(16px);
+
+  box-shadow:
+    0 12px 35px
+    rgba(17,17,17,.08);
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: .13em;
+
+  color:
+    rgba(17,17,17,.65);
+}
+
+
+/* LIVE DOT */
+
+.hero-live-dot {
+  position: relative;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 999px;
+
+  background: #315BEF;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(49,91,239,.10);
+}
+
+.hero-live-dot::after {
+  content: "";
+
+  position: absolute;
+  inset: -5px;
+
+  border:
+    1px solid
+    rgba(49,91,239,.35);
+
+  border-radius: inherit;
+
+  animation:
+    heroLivePulse
+    2s
+    ease-out
+    infinite;
+}
+
+@keyframes heroLivePulse {
+
+  0% {
+    transform: scale(.5);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+
+/* FLOATING PRODUCT CARDS */
+
+.hero-floating-card {
+  display: flex;
+  align-items: center;
+
+  min-width: 220px;
+
+  gap: 11px;
+
+  padding:
+    12px 14px;
+
+  border:
+    1px solid
+    rgba(17,17,17,.10);
+
+  border-radius: 14px;
+
+  background:
+    rgba(243,240,233,.90);
+
+  backdrop-filter:
+    blur(18px);
+
+  -webkit-backdrop-filter:
+    blur(18px);
+
+  box-shadow:
+    0 18px 50px
+    rgba(17,17,17,.10);
+
+  animation:
+    heroCardFloat
+    5s
+    ease-in-out
+    infinite;
+}
+
+
+/* Don't animate exactly together */
+
+.hero-floating-card:nth-of-type(3) {
+  animation-delay:
+    -2.5s;
+}
+
+
+@keyframes heroCardFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-7px);
+  }
+}
+
+
+.hero-floating-icon {
+  display: flex;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background:
+    rgba(49,91,239,.10);
+
+  color: #315BEF;
+}
+
+
+.hero-floating-card > div:nth-child(2) {
+  display: flex;
+  flex: 1;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+
+.hero-card-label {
+  font-size: 7px;
+
+  font-weight: 900;
+
+  letter-spacing: .15em;
+
+  color:
+    rgba(17,17,17,.35);
+}
+
+
+.hero-floating-card strong {
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing:
+    -.01em;
+
+  color: #111111;
+}
+
+
+/* =========================================================
+   HERO TRUST / ENGINEERING LINE
+========================================================= */
+
+.hero-trust-line {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 18px;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: .1em;
+
+  text-transform: uppercase;
+
+  color:
+    rgba(17,17,17,.35);
+}
+
+
+.hero-trust-line span {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+
+.hero-trust-line span:not(:last-child)::after {
+  content: "";
+
+  width: 3px;
+  height: 3px;
+
+  margin-left: 4px;
+
+  border-radius: 50%;
+
+  background: #315BEF;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 1023px) {
+
+  .hero-product-stage::before {
+    inset: -15px;
+  }
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-live-dot::after,
+  .hero-floating-card {
+    animation: none;
+  }
+}
+
+
+
+/* =========================================================
+   TCONGS — PREMIUM SOFTWARE NAVBAR
+========================================================= */
+
+.premium-navbar {
+  background:
+    rgba(243, 240, 233, 0.78);
+
+  border-bottom:
+    1px solid rgba(17,17,17,.07);
+
+  backdrop-filter:
+    blur(20px) saturate(160%);
+
+  -webkit-backdrop-filter:
+    blur(20px) saturate(160%);
+
+  transition:
+    background-color 300ms
+    cubic-bezier(.16,1,.3,1);
+}
+
+
+/* ================= BRAND ================= */
+
+.premium-brand-mark {
+  position: relative;
+
+  box-shadow:
+    0 7px 20px
+    rgba(0,0,0,.10);
+
+  transition:
+    transform 350ms
+    cubic-bezier(.16,1,.3,1),
+    background-color 350ms
+    cubic-bezier(.16,1,.3,1);
+}
+
+.premium-brand:hover
+.premium-brand-mark {
+  transform:
+    rotate(-6deg);
+
+  background: #315BEF;
+}
+
+
+/* Tiny live/company indicator */
+
+.brand-status-dot {
+  position: relative;
+
+  width: 6px;
+  height: 6px;
+
+  margin-left: -5px;
+  margin-top: -16px;
+
+  border-radius: 50%;
+
+  background: #315BEF;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(49,91,239,.10);
+}
+
+
+/* ================= CENTER NAV ================= */
+
+.premium-nav-pill {
+  height: 48px;
+
+  padding:
+    5px 6px;
+
+  border:
+    1px solid rgba(17,17,17,.09);
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(255,255,255,.38);
+
+  box-shadow:
+    0 8px 30px
+    rgba(17,17,17,.04);
+
+  backdrop-filter:
+    blur(16px);
+
+  -webkit-backdrop-filter:
+    blur(16px);
+}
+
+
+/* Individual links */
+
+.premium-nav-link {
+  position: relative;
+
+  display: flex;
+
+  height: 36px;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding:
+    0 15px;
+
+  border-radius:
+    999px;
+
+  font-size:
+    10px;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    .04em;
+
+  color:
+    rgba(17,17,17,.48);
+
+  transition:
+    color 250ms
+    cubic-bezier(.16,1,.3,1),
+    background-color 250ms
+    cubic-bezier(.16,1,.3,1);
+}
+
+
+.premium-nav-link:hover {
+  color: #111111;
+
+  background:
+    rgba(17,17,17,.045);
+}
+
+
+/* Active */
+
+.premium-nav-link.is-active {
+  color: #111111;
+
+  background:
+    rgba(255,255,255,.65);
+}
+
+
+.premium-nav-dot {
+  width: 5px;
+  height: 5px;
+
+  flex-shrink: 0;
+
+  border-radius:
+    50%;
+
+  background:
+    #315BEF;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(49,91,239,.10);
+}
+
+
+/* ================= CTA ================= */
+
+.premium-nav-cta {
+  height: 48px;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding:
+    0 8px 0 19px;
+
+  border-radius:
+    999px;
+
+  background:
+    #111111;
+
+  color:
+    white;
+
+  font-size:
+    10px;
+
+  font-weight:
+    900;
+
+  letter-spacing:
+    .06em;
+
+  text-transform:
+    uppercase;
+
+  box-shadow:
+    0 10px 30px
+    rgba(17,17,17,.13);
+
+  transition:
+    transform 300ms
+    cubic-bezier(.16,1,.3,1),
+    background-color 300ms
+    cubic-bezier(.16,1,.3,1),
+    box-shadow 300ms
+    cubic-bezier(.16,1,.3,1);
+}
+
+
+.premium-nav-cta:hover {
+  transform:
+    translateY(-2px);
+
+  background:
+    #315BEF;
+
+  box-shadow:
+    0 14px 35px
+    rgba(49,91,239,.25);
+}
+
+
+.premium-nav-cta-icon {
+  display: flex;
+
+  width: 32px;
+  height: 32px;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius:
+    50%;
+
+  background:
+    white;
+
+  color:
+    #111111;
+
+  transition:
+    transform 350ms
+    cubic-bezier(.16,1,.3,1),
+    color 350ms
+    cubic-bezier(.16,1,.3,1);
+}
+
+
+.premium-nav-cta:hover
+.premium-nav-cta-icon {
+  transform:
+    rotate(45deg);
+
+  color:
+    #315BEF;
+}
+
+
+/* ================= DESKTOP WIDTH ================= */
+
+@media (max-width: 1150px) {
+
+  .premium-nav-link {
+    padding:
+      0 11px;
+  }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 1023px) {
+
+  .premium-navbar {
+    background:
+      rgba(243,240,233,.90);
+  }
+
+}
+
+
+
+/* =========================================================
+   TCONGS NAVBAR — OFFICIAL LOGO
+========================================================= */
+
+.premium-logo-wrap {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: rgba(255,255,255,.72);
+
+  border: 1px solid rgba(17,17,17,.07);
+
+  box-shadow:
+    0 8px 24px rgba(17,17,17,.07);
+
+  overflow: hidden;
+
+  transition:
+    transform 350ms cubic-bezier(.16,1,.3,1),
+    box-shadow 350ms cubic-bezier(.16,1,.3,1);
+}
+
+
+.premium-logo-img {
+  display: block;
+
+  width: 34px;
+  height: 34px;
+
+  object-fit: contain;
+
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1);
+}
+
+
+/* Premium hover */
+
+.premium-brand:hover .premium-logo-wrap {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 30px rgba(49,91,239,.13);
+}
+
+
+.premium-brand:hover .premium-logo-img {
+  transform: scale(1.08);
+}
+
+
+/* subtle blue accent */
+
+.premium-logo-wrap::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 2px;
+
+  width: 12px;
+  height: 2px;
+
+  border-radius: 999px;
+
+  background: #315BEF;
+
+  transform:
+    translateX(-50%)
+    scaleX(0);
+
+  transition:
+    transform 350ms cubic-bezier(.16,1,.3,1);
+}
+
+
+.premium-brand:hover
+.premium-logo-wrap::after {
+  transform:
+    translateX(-50%)
+    scaleX(1);
+}
+
+
+/* Remove old brand mark hover styling */
+
+.premium-brand:hover
+.premium-brand-mark {
+  transform: none;
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+  .premium-logo-wrap {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 10px;
+  }
+
+  .premium-logo-img {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+
+
+/* =========================================================
+   NAVBAR — SIZE & LOGO VISIBILITY FIX
+========================================================= */
+
+/* Navbar thoda taller */
+.premium-navbar > div > div {
+  min-height: 104px !important;
+}
+
+
+/* ================= LOGO ================= */
+
+.premium-logo-wrap {
+  width: 58px !important;
+  height: 58px !important;
+
+  padding: 4px !important;
+
+  border-radius: 14px !important;
+
+  background: #ffffff !important;
+
+  border: 1px solid rgba(17,17,17,.08) !important;
+
+  overflow: visible !important;
+}
+
+
+.premium-logo-img {
+  width: 50px !important;
+  height: 50px !important;
+
+  object-fit: contain !important;
+
+  opacity: 1 !important;
+
+  visibility: visible !important;
+}
+
+
+/* ================= TCONGS NAME ================= */
+
+.premium-brand > span:not(.premium-logo-wrap):not(.brand-status-dot) {
+  font-size: 19px !important;
+
+  font-weight: 900 !important;
+
+  letter-spacing: -0.04em !important;
+
+  color: #111 !important;
+}
+
+
+/* ================= CENTER NAV ================= */
+
+.premium-nav-pill {
+  height: 56px !important;
+
+  padding: 6px 8px !important;
+}
+
+
+.premium-nav-link {
+  height: 44px !important;
+
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+
+  font-size: 12px !important;
+
+  font-weight: 800 !important;
+
+  letter-spacing: .025em !important;
+}
+
+
+/* Active blue dot */
+
+.premium-nav-dot {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+
+/* ================= START PROJECT ================= */
+
+.premium-nav-cta {
+  height: 54px !important;
+
+  padding-left: 22px !important;
+  padding-right: 8px !important;
+
+  gap: 15px !important;
+
+  font-size: 11px !important;
+
+  font-weight: 900 !important;
+
+  letter-spacing: .045em !important;
+}
+
+
+.premium-nav-cta-icon {
+  width: 38px !important;
+  height: 38px !important;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 1023px) {
+
+  .premium-logo-wrap {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .premium-logo-img {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+}
+
+
+
+/* ==========================================
+   FINAL NAVBAR LOGO + SIZE OVERRIDE
+========================================== */
+
+.premium-logo-wrap {
+  width: 72px !important;
+  height: 62px !important;
+
+  padding: 0 !important;
+
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  overflow: visible !important;
+}
+
+.premium-logo-img {
+  width: 68px !important;
+  height: 58px !important;
+
+  display: block !important;
+
+  object-fit: contain !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  transform: scale(1.12);
+}
+
+
+/* NAV ITEMS */
+
+.premium-nav-link {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+
+/* START PROJECT */
+
+.premium-nav-cta {
+  font-size: 12px !important;
+  height: 56px !important;
+
+  padding-left: 24px !important;
+}
+
+
+/* Slightly bigger center pill */
+
+.premium-nav-pill {
+  height: 58px !important;
+}
+
+
+/* Navbar overall */
+
+.premium-navbar > div > div {
+  min-height: 100px !important;
+}
+
+
+/* Remove little status dot near logo */
+
+.brand-status-dot {
+  display: none !important;
+}
+
+
+@media (max-width: 1023px) {
+
+  .premium-logo-wrap {
+    width: 60px !important;
+    height: 52px !important;
+  }
+
+  .premium-logo-img {
+    width: 56px !important;
+    height: 48px !important;
+  }
+
+}
+
+
+
+/* =========================================================
+   PAGE LOADER — TCONGS BRAND LOCKUP
+========================================================= */
+
+.loader-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  overflow: visible;
+}
+
+
+/* Existing TCONGS stays dominant */
+
+.loader-brand-text {
+  display: inline-block;
+}
+
+
+/* Actual company symbol */
+
+.loader-symbol-wrap {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  flex-shrink: 0;
+
+  overflow: visible;
+
+  animation:
+    loaderSymbolReveal
+    900ms
+    cubic-bezier(.16,1,.3,1)
+    both;
+
+  animation-delay: 350ms;
+}
+
+
+.loader-symbol {
+  display: block;
+
+  width: 58px;
+  height: 58px;
+
+  object-fit: contain;
+
+  opacity: 1;
+
+  filter:
+    drop-shadow(
+      0 10px 22px
+      rgba(0,0,0,.20)
+    );
+}
+
+
+/* Symbol entrance */
+
+@keyframes loaderSymbolReveal {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateX(-14px)
+      rotate(-8deg)
+      scale(.75);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateX(0)
+      rotate(0)
+      scale(1);
+  }
+
+}
+
+
+/* Very subtle floating effect */
+
+.loader-symbol-wrap::after {
+  content: "";
+
+  position: absolute;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(49,91,239,.12);
+
+  filter: blur(18px);
+
+  z-index: -1;
+
+  animation:
+    loaderSymbolGlow
+    2s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes loaderSymbolGlow {
+
+  0%,
+  100% {
+    opacity: .25;
+    transform: scale(.8);
+  }
+
+  50% {
+    opacity: .7;
+    transform: scale(1.15);
+  }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+  .loader-brand-lockup {
+    gap: 10px;
+  }
+
+  .loader-symbol-wrap {
+    width: 46px;
+    height: 46px;
+  }
+
+  .loader-symbol {
+    width: 43px;
+    height: 43px;
+  }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .loader-symbol-wrap,
+  .loader-symbol-wrap::after {
+    animation: none;
+  }
+
+}
+
+
+
+/* =========================================================
+   LOADER BRAND — FINAL: BIG SYMBOL LEFT + TCONGS RIGHT
+========================================================= */
+
+.loader-brand-lockup {
+  display: inline-flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  gap: 20px !important;
+
+  overflow: visible !important;
+}
+
+
+/* Logo container — text ke size ke close */
+
+.loader-symbol-wrap {
+  width: 96px !important;
+  height: 96px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex-shrink: 0 !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  border: 0 !important;
+
+  overflow: visible !important;
+}
+
+
+/* Actual TCONGS symbol */
+
+.loader-symbol {
+  display: block !important;
+
+  width: 92px !important;
+  height: 92px !important;
+
+  max-width: none !important;
+
+  object-fit: contain !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  filter: none !important;
+}
+
+
+/* TCONGS wordmark */
+
+.loader-brand-text {
+  display: inline-block !important;
+  line-height: .85 !important;
+}
+
+
+/* Glow ko subtle rakho */
+
+.loader-symbol-wrap::after {
+  width: 60px !important;
+  height: 60px !important;
+
+  background: rgba(49, 91, 239, .14) !important;
+  filter: blur(25px) !important;
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+  .loader-brand-lockup {
+    gap: 12px !important;
+  }
+
+  .loader-symbol-wrap {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  .loader-symbol {
+    width: 62px !important;
+    height: 62px !important;
+  }
+}
+
+
+/* LOADER SYMBOL — BIGGER */
+
+.loader-symbol-wrap {
+  width: 124px !important;
+  height: 124px !important;
+}
+
+.loader-symbol {
+  width: 120px !important;
+  height: 120px !important;
+}
+
+.loader-brand-lockup {
+  gap: 18px !important;
+}
+
+@media (max-width: 767px) {
+  .loader-symbol-wrap {
+    width: 82px !important;
+    height: 82px !important;
+  }
+
+  .loader-symbol {
+    width: 80px !important;
+    height: 80px !important;
+  }
+}
+
+
+/* ==========================================
+   LOADER SYMBOL — FINAL LARGE + TIGHT
+========================================== */
+
+.loader-brand-lockup {
+  gap: 4px !important;
+}
+
+.loader-symbol-wrap {
+  width: 148px !important;
+  height: 148px !important;
+
+  margin-right: -6px !important;
+}
+
+.loader-symbol {
+  width: 145px !important;
+  height: 145px !important;
+
+  max-width: none !important;
+  object-fit: contain !important;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+
+  .loader-brand-lockup {
+    gap: 2px !important;
+  }
+
+  .loader-symbol-wrap {
+    width: 100px !important;
+    height: 100px !important;
+
+    margin-right: -4px !important;
+  }
+
+  .loader-symbol {
+    width: 98px !important;
+    height: 98px !important;
+  }
+}
+
+
+/* ==========================================
+   LOADER — PREMIUM COMPANY DESCRIPTOR
+========================================== */
+
+.loader-brand-lockup + * {
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: rgba(255,255,255,.48) !important;
+}
+
+
+/* LOADER TAGLINE — PREMIUM GOLD */
+
+.loader-brand-lockup + * {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase !important;
+
+  color: #D4AF37 !important;
+
+  text-shadow:
+    0 0 18px rgba(212, 175, 55, 0.16) !important;
+}
+
+@media (max-width: 767px) {
+  .loader-brand-lockup + * {
+    font-size: 10px !important;
+    letter-spacing: 0.18em !important;
+  }
+}
+
+
+/* ==========================================
+   LOADER TAGLINE — CLASSIC GOLD
+========================================== */
+
+.loader-tagline {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+
+  font-weight: 700 !important;
+  letter-spacing: 0.24em !important;
+
+  color: #D4AF37 !important;
+
+  text-shadow:
+    0 0 18px rgba(212, 175, 55, 0.20);
+
+  opacity: 1 !important;
+}
+
+@media (max-width: 767px) {
+  .loader-tagline {
+    font-size: 11px !important;
+    letter-spacing: 0.16em !important;
+  }
+}
+
+
+/* =========================================================
+   TCONGS LOADER — PREMIUM MOTION PASS
+========================================================= */
+
+/* 1. Whole brand enters smoothly */
+
+.loader-brand-lockup {
+  animation:
+    loaderBrandEnter 900ms
+    cubic-bezier(.16,1,.3,1)
+    both;
+}
+
+@keyframes loaderBrandEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.96);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+
+/* 2. Logo symbol — subtle premium floating */
+
+.loader-symbol {
+  animation:
+    loaderLogoFloat 2.8s
+    ease-in-out
+    infinite;
+}
+
+@keyframes loaderLogoFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(-1.5deg);
+  }
+}
+
+
+/* 3. TCONGS text — soft shine sweep */
+
+.loader-brand-text {
+  position: relative;
+
+  display: inline-block;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      105deg,
+      #ffffff 0%,
+      #ffffff 38%,
+      #8da8ff 48%,
+      #ffffff 58%,
+      #ffffff 100%
+    );
+
+  background-size: 250% 100%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    loaderTextShine 2.8s
+    ease-in-out
+    infinite;
+}
+
+@keyframes loaderTextShine {
+  0% {
+    background-position: 150% center;
+  }
+
+  55%,
+  100% {
+    background-position: -100% center;
+  }
+}
+
+
+/* 4. Golden tagline reveal */
+
+.loader-tagline {
+  animation:
+    loaderTaglineReveal 900ms
+    cubic-bezier(.16,1,.3,1)
+    300ms
+    both;
+}
+
+@keyframes loaderTaglineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    letter-spacing: .42em;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: .24em;
+  }
+}
+
+
+/* 5. Gold gets a very subtle glow */
+
+.loader-tagline {
+  text-shadow:
+    0 0 12px rgba(212,175,55,.18),
+    0 0 30px rgba(212,175,55,.08) !important;
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-brand-lockup,
+  .loader-symbol,
+  .loader-brand-text,
+  .loader-tagline {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================
+   TCONGS LOADER — SLOW CINEMATIC TIMING
+========================================== */
+
+/* Entire brand slowly enters */
+.loader-brand-lockup {
+  animation:
+    loaderBrandEnter 1.4s
+    cubic-bezier(.16,1,.3,1)
+    both !important;
+}
+
+
+/* Symbol slow floating */
+.loader-symbol {
+  animation:
+    loaderLogoFloat 3.6s
+    ease-in-out
+    0.8s
+    infinite !important;
+}
+
+
+/* TCONGS shine — slower and clearly visible */
+.loader-brand-text {
+  animation:
+    loaderTextShine 4.2s
+    ease-in-out
+    0.5s
+    infinite !important;
+}
+
+
+/* Golden tagline comes slightly later */
+.loader-tagline {
+  animation:
+    loaderTaglineReveal 1.4s
+    cubic-bezier(.16,1,.3,1)
+    1.1s
+    both !important;
+}
+
+
+/* More graceful tagline reveal */
+@keyframes loaderTaglineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    letter-spacing: .48em;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: .24em;
+  }
+}
+
+
+/* Slower logo movement */
+@keyframes loaderLogoFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(-1deg);
+  }
+}
+
+
+/* Slower premium shine */
+@keyframes loaderTextShine {
+  0% {
+    background-position: 160% center;
+  }
+
+  20% {
+    background-position: 160% center;
+  }
+
+  70% {
+    background-position: -100% center;
+  }
+
+  100% {
+    background-position: -100% center;
+  }
+}
+
+
+
+/* =========================================================
+   SERVICES STATEMENT — INTERACTIVE CTA
+========================================================= */
+
+.services-statement-cta {
+  position: relative;
+  overflow: hidden;
+
+  flex-shrink: 0;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+
+  border: 1px solid rgba(17,17,17,.15);
+
+  box-shadow:
+    0 12px 35px rgba(17,17,17,.15);
+
+  transition:
+    transform 350ms cubic-bezier(.16,1,.3,1),
+    background-color 350ms cubic-bezier(.16,1,.3,1),
+    color 350ms cubic-bezier(.16,1,.3,1),
+    box-shadow 350ms cubic-bezier(.16,1,.3,1);
+}
+
+
+/* Arrow */
+
+.services-statement-arrow {
+  position: relative;
+  z-index: 2;
+
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1),
+    opacity 250ms ease;
+}
+
+
+/* LET'S TALK label */
+
+.services-statement-cta-label {
+  position: absolute;
+  z-index: 2;
+
+  font-size: 8px;
+  font-weight: 900;
+
+  letter-spacing: .12em;
+
+  color: #111111;
+
+  opacity: 0;
+
+  transform: translateY(12px);
+
+  transition:
+    opacity 250ms ease,
+    transform 350ms cubic-bezier(.16,1,.3,1);
+}
+
+
+/* Premium expanding background */
+
+.services-statement-cta::before {
+  content: "";
+
+  position: absolute;
+
+  width: 0;
+  height: 0;
+
+  left: 50%;
+  top: 50%;
+
+  border-radius: 50%;
+
+  background: #f3f0e9;
+
+  transform: translate(-50%, -50%);
+
+  transition:
+    width 450ms cubic-bezier(.16,1,.3,1),
+    height 450ms cubic-bezier(.16,1,.3,1);
+}
+
+
+/* DESKTOP HOVER */
+
+@media (hover: hover) {
+
+  .services-statement-cta:hover {
+    transform:
+      translateY(-5px)
+      rotate(-2deg);
+
+    color: #111111;
+
+    box-shadow:
+      0 20px 45px rgba(17,17,17,.22);
+  }
+
+  .services-statement-cta:hover::before {
+    width: 130%;
+    height: 130%;
+  }
+
+  .services-statement-cta:hover
+  .services-statement-arrow {
+    transform:
+      translate(12px, 12px)
+      rotate(10deg);
+
+    opacity: 0;
+  }
+
+  .services-statement-cta:hover
+  .services-statement-cta-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* TOUCH / CLICK FEEDBACK */
+
+.services-statement-cta:active {
+  transform: scale(.91);
+}
+
+
+/* KEYBOARD */
+
+.services-statement-cta:focus-visible {
+  outline: 3px solid #f3f0e9;
+  outline-offset: 5px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+  .services-statement-cta-label {
+    font-size: 7px;
+  }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .services-statement-cta,
+  .services-statement-cta::before,
+  .services-statement-arrow,
+  .services-statement-cta-label {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================
+   LET'S TALK — GOLD → BLUE HOVER
+========================================== */
+
+/* Default = golden/yellow */
+.services-statement-cta-label {
+  color: #D4AF37 !important;
+
+  transition:
+    color 300ms cubic-bezier(.16,1,.3,1),
+    opacity 250ms ease,
+    transform 350ms cubic-bezier(.16,1,.3,1) !important;
+}
+
+/* Cursor jaate hi = electric blue */
+.services-statement-cta:hover
+.services-statement-cta-label {
+  color: #315BEF !important;
+}
+
+/* Touch/click par bhi blue */
+.services-statement-cta:active
+.services-statement-cta-label {
+  color: #315BEF !important;
+}
+
+
+/* =========================================================
+   FINAL CTA + NAVBAR SPACING FIX
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   ONE TEAM CTA — GOLD DEFAULT
+--------------------------------------------------------- */
+
+.services-statement-cta {
+  background: #D4AF37 !important;
+  color: #111111 !important;
+
+  border: 1px solid rgba(255,255,255,.18) !important;
+
+  box-shadow:
+    0 14px 35px rgba(212,175,55,.20) !important;
+}
+
+
+/* Arrow always clearly visible */
+
+.services-statement-arrow {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+
+/* Cursor hover → dark button + blue accent */
+
+@media (hover: hover) {
+
+  .services-statement-cta:hover {
+    background: #111111 !important;
+    color: #315BEF !important;
+
+    box-shadow:
+      0 18px 45px rgba(17,17,17,.25) !important;
+  }
+
+  .services-statement-cta:hover::before {
+    background: #111111 !important;
+  }
+
+  .services-statement-cta:hover
+  .services-statement-cta-label {
+    color: #315BEF !important;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   NAVBAR — SPREAD ALL MENU ITEMS
+--------------------------------------------------------- */
+
+.premium-nav-pill {
+  width: 520px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  padding: 6px 8px !important;
+}
+
+
+/* Every item gets equal space */
+
+.premium-nav-link {
+  flex: 1 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+
+  font-size: 13px !important;
+}
+
+
+/* Don't force desktop nav on mobile */
+
+@media (max-width: 1023px) {
+
+  .premium-nav-pill {
+    display: none !important;
+  }
+
+}
+
+
+/* ONE TEAM ARROW BUTTON — GOLDEN */
+
+.services-statement-cta {
+  background: #D4AF37 !important;
+  color: #111111 !important;
+  border-color: #D4AF37 !important;
+
+  box-shadow:
+    0 10px 30px rgba(212, 175, 55, 0.28) !important;
+}
+
+.services-statement-arrow {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+/* Hover — slightly brighter golden */
+.services-statement-cta:hover {
+  background: #F2C94C !important;
+  color: #111111 !important;
+
+  transform: translateY(-5px) scale(1.05) !important;
+
+  box-shadow:
+    0 16px 42px rgba(212, 175, 55, 0.42) !important;
+}
+
+.services-statement-cta:hover::before {
+  background: #F2C94C !important;
+}
+
+.services-statement-cta:hover .services-statement-cta-label {
+  color: #111111 !important;
+}
+
+
+.service-card {
+  transition: background-color 300ms ease, border-color 300ms ease, transform 300ms ease, box-shadow 300ms ease !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .service-card:hover {
+    background: #315BEF !important;
+    border-color: rgba(255,255,255,.22) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(49,91,239,.18);
+  }
+
+  .service-card:hover h3 {
+    color: #fff !important;
+  }
+
+  .service-card:hover p {
+    color: rgba(255,255,255,.78) !important;
+  }
+
+  .service-card:hover span {
+    color: rgba(255,255,255,.72);
+  }
+
+  .service-card:hover svg {
+    color: #fff !important;
+  }
+
+  .service-card:hover > div:first-of-type > div {
+    background: #111 !important;
+    border-color: #111 !important;
+    color: #fff !important;
+  }
+}
+
+.service-card:active {
+  background: #315BEF !important;
+  transform: scale(.985) !important;
+}
+
+
+.tech-item {
+  cursor: pointer;
+  transition: background-color 300ms ease, border-color 300ms ease, transform 300ms ease, box-shadow 300ms ease !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .tech-item:hover {
+    background: #315BEF !important;
+    border-color: rgba(255,255,255,.22) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(49,91,239,.18);
+  }
+
+  .tech-item:hover h3 {
+    color: #fff !important;
+  }
+
+  .tech-item:hover p {
+    color: rgba(255,255,255,.72) !important;
+  }
+
+  .tech-item:hover > div:first-child > span {
+    background: #111 !important;
+    border-color: #111 !important;
+    color: #fff !important;
+  }
+
+  .tech-item:hover svg {
+    color: #fff !important;
+    opacity: 1 !important;
+    transform: translateY(0);
+  }
+}
+
+.tech-item:active {
+  background: #315BEF !important;
+  transform: scale(.98) !important;
+}
+
+
+/* WHY TCONGS — SUBTLE PREMIUM GOLD GLOW */
+
+#why-tcongs article {
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 175, 55, 0.025),
+    0 0 18px rgba(212, 175, 55, 0.045) !important;
+
+  transition:
+    border-color 350ms cubic-bezier(.16,1,.3,1),
+    box-shadow 350ms cubic-bezier(.16,1,.3,1),
+    transform 350ms cubic-bezier(.16,1,.3,1) !important;
+}
+
+
+/* Hover — halka golden glow */
+
+@media (hover: hover) {
+
+  #why-tcongs article:hover {
+    border-color: rgba(212, 175, 55, 0.62) !important;
+
+    box-shadow:
+      inset 0 0 24px rgba(212, 175, 55, 0.035),
+      0 0 22px rgba(212, 175, 55, 0.10),
+      0 10px 30px rgba(0, 0, 0, 0.06) !important;
+
+    transform: translateY(-3px) !important;
+  }
+
+}
+
+
+/* Number 01 / 02 / 03 / 04 ko gold accent */
+
+#why-tcongs article:hover [class*="text-"] {
+  transition: color 300ms ease;
+}
+
+
+/* Mobile tap feedback */
+
+#why-tcongs article:active {
+  border-color: rgba(212, 175, 55, 0.7) !important;
+
+  box-shadow:
+    0 0 20px rgba(212, 175, 55, 0.12) !important;
+
+  transform: scale(0.99) !important;
+}
+
+
+/* WHY TCONGS — PREMIUM GOLD CARD SYSTEM */
+
+.why-tcongs-card {
+  border-color: rgba(212, 175, 55, 0.38) !important;
+
+  box-shadow:
+    0 0 18px rgba(212, 175, 55, 0.07),
+    inset 0 0 20px rgba(212, 175, 55, 0.025) !important;
+
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1),
+    border-color 400ms cubic-bezier(.16,1,.3,1),
+    box-shadow 400ms cubic-bezier(.16,1,.3,1),
+    background-color 400ms cubic-bezier(.16,1,.3,1) !important;
+}
+
+@media (hover: hover) {
+  .why-tcongs-card:hover {
+    transform: translateY(-6px) !important;
+
+    border-color: rgba(212, 175, 55, 0.9) !important;
+
+    box-shadow:
+      0 0 18px rgba(212, 175, 55, 0.18),
+      0 0 42px rgba(212, 175, 55, 0.10),
+      0 20px 50px rgba(0,0,0,0.07) !important;
+  }
+}
+
+/* 01 / 02 / 03 / 04 */
+.why-tcongs-card > div:nth-of-type(2) > span:first-child {
+  color: #B58B22 !important;
+}
+
+/* Mobile tap */
+.why-tcongs-card:active {
+  transform: scale(.985) !important;
+
+  border-color: #D4AF37 !important;
+
+  box-shadow:
+    0 0 28px rgba(212,175,55,.18) !important;
+}
+
+
+/* WHY TCONGS — BLUE BORDER ONLY */
+
+.why-tcongs-card {
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+  box-shadow: none !important;
+}
+
+.why-tcongs-card:hover {
+  border-color: #315BEF !important;
+  box-shadow: none !important;
+}
+
+/* No gold */
+.why-tcongs-card > div:nth-of-type(2) > span:first-child {
+  color: inherit !important;
+}
+
+.why-tcongs-card:active {
+  border-color: #315BEF !important;
+  box-shadow: none !important;
+}
+
+
+/* WHY TCONGS — ELECTRIC BLUE BORDER HOVER */
+
+#why-tcongs .why-tcongs-card {
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  box-shadow: none !important;
+}
+
+#why-tcongs .why-tcongs-card:hover {
+  border-color: #315BEF !important;
+  box-shadow: 0 0 0 1px #315BEF !important;
+}
+
+
+/* STATS — ELECTRIC BLUE BORDER HOVER */
+
+#about .stats-card {
+  position: relative;
+  z-index: 1;
+
+  border: 1px solid transparent;
+
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+#about .stats-card:hover {
+  z-index: 5;
+
+  border-color: #315BEF !important;
+
+  box-shadow:
+    inset 0 0 0 1px #315BEF !important;
+}
+
+
+/* ==========================================
+   COMPARISON — CLICK TO LIFT
+========================================== */
+
+.comparison-row {
+  position: relative;
+  z-index: 1;
+
+  padding-left: 18px;
+  padding-right: 18px;
+
+  cursor: pointer;
+
+  background: transparent;
+
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1),
+    background-color 350ms ease,
+    border-color 350ms ease,
+    box-shadow 400ms ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* Small hover hint */
+
+@media (hover: hover) {
+  .comparison-row:not(.comparison-row-active):hover {
+    background: rgba(255,255,255,.025);
+    border-color: rgba(49,91,239,.45);
+  }
+}
+
+
+/* CLICKED ROW */
+
+.comparison-row-active {
+  z-index: 5;
+
+  transform: translateY(-8px);
+
+  background:
+    rgba(49,91,239,.10);
+
+  border-color:
+    rgba(49,91,239,.75) !important;
+
+  box-shadow:
+    0 12px 30px rgba(0,0,0,.24),
+    inset 3px 0 0 #315BEF;
+}
+
+
+/* Selected title */
+
+.comparison-row-active .comparison-row-title {
+  color: #ffffff;
+
+  transform: translateX(7px);
+}
+
+.comparison-row-title {
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1),
+    color 300ms ease;
+}
+
+
+/* Tap feedback */
+
+.comparison-row:active {
+  transform: scale(.99);
+}
+
+.comparison-row-active:active {
+  transform:
+    translateY(-8px)
+    scale(.99);
+}
+
+
+/* Keyboard */
+
+.comparison-row:focus-visible {
+  outline: 1px solid #315BEF;
+  outline-offset: -1px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .comparison-row {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .comparison-row-active {
+    transform: translateY(-5px);
+  }
+
+  .comparison-row-active:active {
+    transform:
+      translateY(-5px)
+      scale(.99);
+  }
+}
+
+
+/* PROJECT CARDS — INTERACTIVE LIFT */
+
+.project-interactive-card {
+  position: relative;
+  cursor: pointer;
+
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1),
+    border-color 300ms ease,
+    box-shadow 400ms cubic-bezier(.16,1,.3,1),
+    background-color 300ms ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Desktop cursor interaction */
+
+@media (hover: hover) {
+
+  .project-interactive-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #315BEF !important;
+
+    box-shadow:
+      0 0 0 1px rgba(49,91,239,.35),
+      0 20px 50px rgba(0,0,0,.08);
+  }
+
+}
+
+/* Click / touch */
+
+.project-interactive-card:active {
+  transform:
+    translateY(-8px)
+    scale(.99);
+
+  border-color: #315BEF !important;
+
+  box-shadow:
+    0 0 0 1px #315BEF;
+}
+
+/* View Project circle reacts too */
+
+.project-interactive-card:hover
+[class*="bg-[#111111]"] {
+  transition:
+    transform 300ms cubic-bezier(.16,1,.3,1);
+
+  transform: rotate(8deg) scale(1.06);
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+  .project-interactive-card:active {
+    transform:
+      translateY(-5px)
+      scale(.99);
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .project-interactive-card {
+    transition: none !important;
+  }
+
+}
+
+
+/* CLIENT EXPERIENCE — BLUE BORDER + MOTION */
+
+.client-experience-card {
+  position: relative;
+
+  margin-bottom: 14px;
+  padding: 32px 24px !important;
+
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  transition:
+    transform 350ms cubic-bezier(.16,1,.3,1),
+    border-color 300ms ease,
+    box-shadow 350ms ease !important;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* HOVER */
+
+@media (hover: hover) {
+
+  .client-experience-card:hover {
+    transform: translateY(-7px);
+
+    border-color: #315BEF !important;
+
+    box-shadow:
+      0 0 0 1px rgba(49,91,239,.35),
+      0 16px 35px rgba(0,0,0,.06);
+  }
+
+}
+
+
+/* Number gets subtle blue accent */
+
+.client-experience-card:hover > span:first-child {
+  color: #315BEF !important;
+}
+
+
+/* Title slight movement */
+
+.client-experience-card h3 {
+  transition:
+    transform 350ms cubic-bezier(.16,1,.3,1);
+}
+
+.client-experience-card:hover h3 {
+  transform: translateX(5px);
+}
+
+
+/* CLICK / TOUCH */
+
+.client-experience-card:active {
+  transform:
+    translateY(-5px)
+    scale(.99);
+
+  border-color: #315BEF !important;
+
+  box-shadow:
+    0 0 0 1px #315BEF;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .client-experience-card {
+    padding: 26px 20px !important;
+  }
+
+}
+
+
+/* NAVBAR — BIGGER + MORE SPACED */
+
+@media (min-width: 1024px) {
+
+  .premium-nav-pill {
+    width: 610px !important;
+    padding: 8px 12px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .premium-nav-link {
+    flex: 1 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 10px 16px !important;
+
+    font-size: 15px !important;
+    font-weight: 700 !important;
+
+    letter-spacing: -0.015em !important;
+
+    transition:
+      color 250ms ease,
+      transform 250ms cubic-bezier(.16,1,.3,1) !important;
+  }
+
+  .premium-nav-link:hover {
+    color: #315BEF !important;
+    transform: translateY(-2px);
+  }
+
+}
+
+
+/* NAVBAR — ELECTRIC BLUE HOVER ON EVERY ITEM */
+
+@media (min-width: 1024px) and (hover: hover) {
+
+  .premium-nav-link {
+    position: relative;
+    overflow: hidden;
+    border-radius: 999px;
+
+    transition:
+      color 280ms cubic-bezier(.16,1,.3,1),
+      background-color 280ms cubic-bezier(.16,1,.3,1),
+      transform 280ms cubic-bezier(.16,1,.3,1),
+      box-shadow 280ms ease !important;
+  }
+
+  .premium-nav-link:hover {
+    background: #315BEF !important;
+    color: #ffffff !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+      0 6px 18px rgba(49, 91, 239, 0.22);
+  }
+
+  /* Active/current section bhi blue */
+  .premium-nav-link.active,
+  .premium-nav-link[aria-current="page"] {
+    background: #315BEF !important;
+    color: #ffffff !important;
+  }
+}
+
+
+/* =====================================================
+   TCONGS NAVBAR — FINAL SCALE & ACTIVE STATE
+===================================================== */
+
+@media (min-width: 1024px) {
+
+  /* Navbar overall height */
+  header,
+  .premium-navbar {
+    min-height: 74px !important;
+  }
+
+
+  /* ---------- LOGO ---------- */
+
+  .premium-logo-wrap {
+    width: 52px !important;
+    height: 52px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .premium-logo-img {
+    width: 46px !important;
+    height: 46px !important;
+
+    object-fit: contain !important;
+  }
+
+
+  /* ---------- CENTER NAV PILL ---------- */
+
+  .premium-nav-pill {
+    width: 540px !important;
+    min-height: 48px !important;
+
+    padding: 5px 8px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+
+  /* ---------- NAV LINKS ---------- */
+
+  .premium-nav-link {
+    position: relative;
+
+    flex: 1 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-height: 38px !important;
+
+    padding: 8px 13px !important;
+
+    border-radius: 999px;
+
+    font-size: 13px !important;
+    font-weight: 700 !important;
+
+    letter-spacing: -0.01em !important;
+
+    transition:
+      color 250ms ease,
+      background-color 250ms ease,
+      transform 250ms cubic-bezier(.16,1,.3,1) !important;
+  }
+
+
+  /* Existing hover — keep clean */
+
+  .premium-nav-link:hover {
+    background: #315BEF !important;
+    color: #ffffff !important;
+
+    transform: translateY(-1px) !important;
+  }
+
+
+  /* ---------- ACTIVE SECTION ---------- */
+
+  .premium-nav-link.active,
+  .premium-nav-link[aria-current="page"] {
+    color: #315BEF !important;
+    background: transparent !important;
+  }
+
+  .premium-nav-link.active::after,
+  .premium-nav-link[aria-current="page"]::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 2px;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #315BEF;
+
+    transform: translateX(-50%);
+
+    box-shadow:
+      0 0 8px rgba(49,91,239,.45);
+  }
+
+
+  /* ---------- START PROJECT CTA ---------- */
+
+  .premium-nav-cta {
+    min-height: 48px !important;
+    min-width: 168px !important;
+
+    padding-left: 22px !important;
+    padding-right: 18px !important;
+
+    font-size: 12px !important;
+    font-weight: 800 !important;
+
+    letter-spacing: .03em !important;
+  }
+
+}
+
+
+/* =====================================================
+   HERO — COMPOSITION REFINEMENT
+===================================================== */
+
+/* Hero ke main two columns ko better proportion */
+#home > div > div {
+  align-items: center !important;
+}
+
+@media (min-width: 1024px) {
+
+  /* Right visual ko larger + heading ke center ke closer */
+  #home .hero-visual {
+    width: 108% !important;
+    max-width: none !important;
+
+    transform:
+      translateX(-2%)
+      scale(1.06);
+
+    transform-origin: center center;
+
+    transition:
+      transform 500ms cubic-bezier(.16,1,.3,1);
+  }
+
+}
+
+/* Floating elements/cards ko less distracting */
+#home .hero-floating-card,
+#home .hero-system-badge,
+#home .hero-mini-card {
+  opacity: .72;
+
+  transform: scale(.94);
+
+  transition:
+    opacity 300ms ease,
+    transform 350ms cubic-bezier(.16,1,.3,1);
+}
+
+/* Visual ke paas cursor aaye tab full clarity */
+@media (hover: hover) {
+
+  #home .hero-visual:hover
+  .hero-floating-card,
+  #home .hero-visual:hover
+  .hero-system-badge,
+  #home .hero-visual:hover
+  .hero-mini-card {
+    opacity: .95;
+  }
+
+}
+
+/* Mobile ko disturb nahi karna */
+@media (max-width: 1023px) {
+
+  #home .hero-visual {
+    width: 100% !important;
+    transform: none !important;
+  }
+
+}
+
+
+/* FOOTER — READABILITY & SPACING */
+
+footer {
+  font-size: 16px;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+/* Navigation / Services / Social links */
+footer a {
+  transition:
+    color 250ms ease,
+    transform 250ms cubic-bezier(.16,1,.3,1);
+}
+
+@media (hover: hover) {
+  footer a:hover {
+    transform: translateX(3px);
+  }
+}
+
+/* Desktop columns ko breathing room */
+@media (min-width: 1024px) {
+  footer > div > div:first-child {
+    column-gap: 64px !important;
+  }
+}
+
+/* Mobile spacing */
+@media (max-width: 767px) {
+  footer > div > div:first-child {
+    gap: 48px !important;
+  }
+}
+
+
+/* FOOTER — GOLDEN SECTION HEADINGS */
+
+footer .footer-section-title {
+  color: #D4AF37 !important;
+
+  text-shadow:
+    0 0 16px rgba(212, 175, 55, 0.12);
+
+  letter-spacing: 0.16em;
+}
+
+
+/* =========================================
+   TCONGS — DARK GOLD THEME PREVIEW
+   Remove this block to revert
+========================================= */
+
+/* Existing cream/light sections → deep charcoal */
+.bg-\[\#f3f0e9\] {
+  background-color: #141414 !important;
+  color: #f4f1e8 !important;
+}
+
+/* Black text inside converted sections → off-white */
+.bg-\[\#f3f0e9\] .text-black {
+  color: #f4f1e8 !important;
+}
+
+.bg-\[\#f3f0e9\] .text-black\/50,
+.bg-\[\#f3f0e9\] .text-black\/45,
+.bg-\[\#f3f0e9\] .text-black\/40 {
+  color: rgba(244, 241, 232, 0.58) !important;
+}
+
+.bg-\[\#f3f0e9\] .text-black\/30,
+.bg-\[\#f3f0e9\] .text-black\/25,
+.bg-\[\#f3f0e9\] .text-black\/20 {
+  color: rgba(244, 241, 232, 0.30) !important;
+}
+
+/* Borders */
+.bg-\[\#f3f0e9\] .border-black\/10 {
+  border-color: rgba(212, 175, 55, 0.16) !important;
+}
+
+/* Main electric-blue accents → premium gold */
+.bg-\[\#f3f0e9\] .text-\[\#315BEF\] {
+  color: #D4AF37 !important;
+}
+
+.bg-\[\#f3f0e9\] .bg-\[\#315BEF\] {
+  background-color: #D4AF37 !important;
+}
+
+/* Selection */
+::selection {
+  background: #D4AF37;
+  color: #111111;
+}
+
+
+
+/* ==========================================================
+   TCONGS — CONVERSION & PREMIUM EXPERIENCE PASS
+========================================================== */
+
+
+/* ==========================================================
+   HERO PROOF STRIP
+========================================================== */
+
+.hero-proof-strip {
+  width: 100%;
+  max-width: 650px;
+
+  margin-top: 32px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  border-top: 1px solid rgba(17,17,17,.13);
+  border-bottom: 1px solid rgba(17,17,17,.13);
+}
+
+.hero-proof-item {
+  min-height: 88px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 17px 17px 17px 0;
+
+  position: relative;
+}
+
+.hero-proof-item:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  right: 12px;
+  top: 20%;
+
+  width: 1px;
+  height: 60%;
+
+  background: rgba(17,17,17,.10);
+}
+
+.hero-proof-item strong {
+  color: #315BEF;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  letter-spacing: .12em;
+}
+
+.hero-proof-item > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  color: #111;
+
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.hero-proof-item small {
+  color: rgba(17,17,17,.42);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+
+/* ==========================================================
+   HERO — stronger visual relationship
+========================================================== */
+
+@media (min-width: 1024px) {
+
+  #home .hero-product-stage {
+    transform: scale(1.055);
+    transform-origin: center center;
+  }
+
+  #home > div > div {
+    column-gap: 42px !important;
+  }
+
+}
+
+
+/* ==========================================================
+   PROCESS JOURNEY
+========================================================== */
+
+.process-journey {
+  margin-bottom: 34px;
+  padding: 22px 0 30px;
+
+  border-top: 1px solid rgba(17,17,17,.12);
+  border-bottom: 1px solid rgba(17,17,17,.12);
+}
+
+.process-journey-top {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+
+  color: rgba(17,17,17,.42);
+
+  font-size: 10px;
+  font-weight: 850;
+
+  letter-spacing: .15em;
+}
+
+.process-journey-track {
+  height: 3px;
+
+  overflow: hidden;
+
+  background: rgba(17,17,17,.09);
+}
+
+.process-journey-track span {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #315BEF 0%,
+      #315BEF 75%,
+      #D4AF37 100%
+    );
+
+  transform-origin: left;
+
+  animation: tcongsJourneyReveal 1.6s
+    cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes tcongsJourneyReveal {
+
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+
+}
+
+.process-journey-labels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+
+  margin-top: 13px;
+
+  color: rgba(17,17,17,.55);
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.process-journey-labels span:nth-child(n+2) {
+  text-align: center;
+}
+
+.process-journey-labels span:last-child {
+  text-align: right;
+
+  color: #315BEF;
+}
+
+
+/* ==========================================================
+   PROJECT CASE-STUDY DETAILS
+========================================================== */
+
+.project-outcome {
+  margin-top: 25px;
+  padding-top: 17px;
+
+  max-width: 390px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  border-top: 1px solid rgba(17,17,17,.11);
+}
+
+.project-outcome span {
+  color: #315BEF;
+
+  font-size: 9px;
+  font-weight: 900;
+
+  letter-spacing: .16em;
+}
+
+.project-outcome strong {
+  color: rgba(17,17,17,.70);
+
+  font-size: 12px;
+  font-weight: 750;
+
+  letter-spacing: .015em;
+}
+
+
+/* Existing project cards — more interactive */
+
+#work article {
+  transition:
+    border-color 350ms ease,
+    transform 400ms cubic-bezier(.16,1,.3,1);
+}
+
+@media (hover: hover) {
+
+  #work article:hover {
+    border-color: rgba(49,91,239,.48);
+  }
+
+}
+
+
+/* ==========================================================
+   FINAL CONVERSION CTA
+========================================================== */
+
+.conversion-cta {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 110px 0;
+
+  background: #111111;
+  color: #fff;
+}
+
+.conversion-cta::before {
+  content: "";
+
+  position: absolute;
+
+  width: 520px;
+  height: 520px;
+
+  right: -180px;
+  top: -220px;
+
+  border-radius: 50%;
+
+  background: rgba(49,91,239,.16);
+
+  filter: blur(110px);
+
+  pointer-events: none;
+}
+
+.conversion-cta-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.conversion-cta-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 34px;
+
+  color: #D4AF37;
+
+  font-size: 11px;
+  font-weight: 900;
+
+  letter-spacing: .18em;
+}
+
+.conversion-live-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #D4AF37;
+
+  box-shadow:
+    0 0 0 5px rgba(212,175,55,.08),
+    0 0 20px rgba(212,175,55,.28);
+
+  animation: conversionPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes conversionPulse {
+
+  50% {
+    box-shadow:
+      0 0 0 9px rgba(212,175,55,0),
+      0 0 26px rgba(212,175,55,.35);
+  }
+
+}
+
+.conversion-cta h2 {
+  max-width: 1150px;
+
+  font-size: clamp(4rem,9vw,10rem);
+  font-weight: 950;
+
+  line-height: .82;
+
+  letter-spacing: -.075em;
+}
+
+.conversion-cta h2 span {
+  color: rgba(255,255,255,.18);
+
+  transition: color 500ms ease;
+}
+
+.conversion-cta:hover h2 span {
+  color: #315BEF;
+}
+
+.conversion-cta-bottom {
+  margin-top: 55px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 50px;
+}
+
+.conversion-cta-bottom > p {
+  max-width: 490px;
+
+  color: rgba(255,255,255,.50);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.conversion-cta-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.conversion-primary {
+  min-height: 58px;
+
+  padding: 5px 6px 5px 24px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+
+  border-radius: 999px;
+
+  background: #315BEF;
+  color: white;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  letter-spacing: .07em;
+
+  transition:
+    transform 300ms cubic-bezier(.16,1,.3,1),
+    box-shadow 300ms ease;
+}
+
+.conversion-primary > span {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: white;
+  color: #315BEF;
+
+  transition: transform 350ms cubic-bezier(.16,1,.3,1);
+}
+
+.conversion-primary:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 15px 40px rgba(49,91,239,.30);
+}
+
+.conversion-primary:hover > span {
+  transform: rotate(45deg);
+}
+
+.conversion-secondary {
+  min-height: 58px;
+
+  padding: 0 22px;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 11px;
+
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+
+  color: rgba(255,255,255,.65);
+
+  font-size: 11px;
+  font-weight: 850;
+
+  letter-spacing: .07em;
+
+  transition:
+    border-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.conversion-secondary:hover {
+  border-color: #D4AF37;
+
+  color: #D4AF37;
+
+  transform: translateY(-2px);
+}
+
+.conversion-meta {
+  margin-top: 85px;
+  padding-top: 24px;
+
+  display: flex;
+  justify-content: space-between;
+
+  border-top: 1px solid rgba(255,255,255,.10);
+
+  color: rgba(255,255,255,.25);
+
+  font-size: 10px;
+  font-weight: 850;
+
+  letter-spacing: .16em;
+}
+
+
+/* ==========================================================
+   DENSITY REFINEMENT
+========================================================== */
+
+@media (min-width: 1024px) {
+
+  #process,
+  #work {
+    padding-top: 105px !important;
+    padding-bottom: 105px !important;
+  }
+
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 767px) {
+
+  .hero-proof-strip {
+    grid-template-columns: 1fr;
+
+    margin-top: 27px;
+  }
+
+  .hero-proof-item {
+    min-height: 67px;
+
+    padding: 13px 0;
+  }
+
+  .hero-proof-item:not(:last-child)::after {
+    left: 0;
+    right: auto;
+    top: auto;
+    bottom: 0;
+
+    width: 100%;
+    height: 1px;
+  }
+
+  .hero-proof-item small {
+    white-space: normal;
+  }
+
+
+  .process-journey {
+    overflow-x: auto;
+  }
+
+  .process-journey-labels {
+    min-width: 520px;
+  }
+
+
+  .conversion-cta {
+    padding: 82px 0;
+  }
+
+  .conversion-cta h2 {
+    font-size: clamp(3.7rem,17vw,6rem);
+
+    line-height: .85;
+  }
+
+  .conversion-cta-bottom {
+    margin-top: 40px;
+
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .conversion-cta-actions {
+    width: 100%;
+
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .conversion-primary,
+  .conversion-secondary {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .conversion-meta {
+    margin-top: 60px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+  }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .process-journey-track span,
+  .conversion-live-dot {
+    animation: none !important;
+  }
+
+}
+
+
+
+/* ==========================================================
+   TCONGS V2 — PREMIUM CONVERSION REDESIGN
+   GetMVPBuilt-inspired hierarchy, original TCONGS identity
+========================================================== */
+
+:root {
+  --v2-bg: #0d0d0d;
+  --v2-panel: #151515;
+  --v2-panel-2: #1b1b1b;
+  --v2-gold: #e6b94a;
+  --v2-gold-soft: #f2d37a;
+  --v2-blue: #315BEF;
+  --v2-cream: #f2efe7;
+  --v2-line: rgba(255,255,255,.11);
+}
+
+
+/* ---------------------------
+   GLOBAL
+---------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--v2-bg);
+}
+
+.site-container {
+  width: min(1440px, calc(100% - 48px)) !important;
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .site-container {
+    width: min(100% - 28px, 1440px) !important;
+  }
+}
+
+
+/* ==========================================================
+   NAVBAR — FLOATING PREMIUM BAR
+========================================================== */
+
+.premium-navbar {
+  background: rgba(13,13,13,.78) !important;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.premium-navbar .premium-brand-name {
+  color: #fff !important;
+}
+
+.premium-nav-pill {
+  background: rgba(255,255,255,.055) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 999px;
+  padding: 5px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    0 12px 35px rgba(0,0,0,.18);
+}
+
+.premium-nav-link {
+  color: rgba(255,255,255,.62) !important;
+  border-radius: 999px;
+}
+
+.premium-nav-link:hover {
+  color: #111 !important;
+  background: var(--v2-gold) !important;
+  transform: translateY(-1px);
+}
+
+.premium-nav-link.is-active {
+  color: #fff !important;
+}
+
+.premium-nav-dot {
+  background: var(--v2-gold) !important;
+  box-shadow: 0 0 12px rgba(230,185,74,.7);
+}
+
+.premium-nav-cta {
+  background: var(--v2-gold) !important;
+  color: #111 !important;
+  border-radius: 999px !important;
+  padding: 8px 9px 8px 23px !important;
+  gap: 15px;
+  transition: transform .3s ease, box-shadow .3s ease !important;
+}
+
+.premium-nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(230,185,74,.20);
+}
+
+.premium-nav-cta-icon {
+  background: #111 !important;
+  color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   HERO — BIG SALES / PRODUCT STUDIO LOOK
+========================================================== */
+
+#home {
+  background:
+    radial-gradient(circle at 72% 36%, rgba(49,91,239,.13), transparent 28%),
+    radial-gradient(circle at 18% 25%, rgba(230,185,74,.07), transparent 25%),
+    #0d0d0d !important;
+
+  color: #fff !important;
+  min-height: 100vh;
+}
+
+#home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px, transparent 1px);
+
+  background-size: 70px 70px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+#home .eyebrow {
+  color: var(--v2-gold) !important;
+}
+
+#home .hero-title {
+  color: #fff !important;
+  font-size: clamp(4.6rem, 9.1vw, 10rem) !important;
+  line-height: .80 !important;
+  letter-spacing: -.085em !important;
+}
+
+#home .hero-title * {
+  color: inherit;
+}
+
+/* DIGITAL stays electric / high contrast */
+#home .hero-title-digital,
+#home [class*="digital"] {
+  color: var(--v2-blue) !important;
+}
+
+#home p {
+  color: rgba(255,255,255,.58);
+}
+
+
+/* hero buttons */
+
+#home a[href="#contact"] {
+  background: var(--v2-gold) !important;
+  color: #111 !important;
+  border-color: var(--v2-gold) !important;
+
+  box-shadow:
+    0 12px 40px rgba(230,185,74,.13);
+
+  transition:
+    transform .3s cubic-bezier(.16,1,.3,1),
+    box-shadow .3s ease !important;
+}
+
+#home a[href="#contact"]:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 18px 50px rgba(230,185,74,.22);
+}
+
+
+/* HERO VISUAL */
+
+#home .hero-product-stage,
+#home [class*="hero-product"] {
+  filter:
+    drop-shadow(0 30px 70px rgba(0,0,0,.45));
+}
+
+
+/* ==========================================================
+   HERO TRUST / PROOF STRIP
+========================================================== */
+
+.hero-proof-strip {
+  max-width: 720px !important;
+  margin-top: 40px !important;
+
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 18px;
+
+  background: rgba(255,255,255,.035);
+  backdrop-filter: blur(15px);
+
+  overflow: hidden;
+}
+
+.hero-proof-item {
+  min-height: 94px !important;
+  padding: 18px !important;
+}
+
+.hero-proof-item:not(:last-child)::after {
+  right: 0 !important;
+  top: 18% !important;
+  height: 64% !important;
+  background: rgba(255,255,255,.09) !important;
+}
+
+.hero-proof-item strong {
+  color: var(--v2-gold) !important;
+  font-size: 12px !important;
+}
+
+.hero-proof-item > span {
+  color: white !important;
+  font-size: 13px !important;
+}
+
+.hero-proof-item small {
+  color: rgba(255,255,255,.42) !important;
+}
+
+
+/* ==========================================================
+   BLUE MARQUEES — MORE PREMIUM
+========================================================== */
+
+.blue-marquee {
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+
+  background: var(--v2-gold) !important;
+  color: #111 !important;
+}
+
+.blue-marquee-text,
+.blue-marquee-star {
+  color: #111 !important;
+}
+
+
+/* ==========================================================
+   LIGHT SECTIONS -> PREMIUM DARK / CREAM CARDS
+========================================================== */
+
+.bg-\[\#f3f0e9\] {
+  background: #101010 !important;
+  color: #fff !important;
+}
+
+.bg-\[\#f3f0e9\] .text-black {
+  color: #fff !important;
+}
+
+.bg-\[\#f3f0e9\] .text-black\/50,
+.bg-\[\#f3f0e9\] .text-black\/45,
+.bg-\[\#f3f0e9\] .text-black\/40 {
+  color: rgba(255,255,255,.56) !important;
+}
+
+.bg-\[\#f3f0e9\] .text-black\/35,
+.bg-\[\#f3f0e9\] .text-black\/30,
+.bg-\[\#f3f0e9\] .text-black\/25,
+.bg-\[\#f3f0e9\] .text-black\/20 {
+  color: rgba(255,255,255,.30) !important;
+}
+
+.bg-\[\#f3f0e9\] .border-black\/10,
+.bg-\[\#f3f0e9\] .border-black\/15 {
+  border-color: rgba(255,255,255,.11) !important;
+}
+
+.bg-\[\#f3f0e9\] .eyebrow {
+  color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   SECTION HEADINGS
+========================================================== */
+
+section h2 {
+  text-wrap: balance;
+}
+
+section .eyebrow {
+  font-size: 11px !important;
+  letter-spacing: .18em !important;
+  font-weight: 900 !important;
+}
+
+
+/* ==========================================================
+   STATS — TRUST STRIP
+========================================================== */
+
+#about {
+  background: #0d0d0d !important;
+  color: white;
+  border-color: rgba(255,255,255,.08) !important;
+}
+
+#about > div > div {
+  border-color: rgba(255,255,255,.09) !important;
+}
+
+#about [class*="border-black"] {
+  border-color: rgba(255,255,255,.09) !important;
+}
+
+#about p {
+  color: white;
+}
+
+#about p:last-child {
+  color: rgba(255,255,255,.46) !important;
+}
+
+#about > div > div > div {
+  transition:
+    background .35s ease,
+    transform .35s cubic-bezier(.16,1,.3,1);
+}
+
+#about > div > div > div:hover {
+  background: rgba(230,185,74,.055);
+  transform: translateY(-5px);
+}
+
+
+/* ==========================================================
+   SERVICES — PREMIUM PRODUCT CARDS
+========================================================== */
+
+#services {
+  background: #0b0b0b !important;
+}
+
+.service-card {
+  min-height: 470px !important;
+  border-color: rgba(255,255,255,.10) !important;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015)) !important;
+
+  transition:
+    transform .45s cubic-bezier(.16,1,.3,1),
+    border-color .35s ease,
+    background .35s ease,
+    box-shadow .35s ease !important;
+}
+
+.service-card:hover {
+  transform: translateY(-8px) !important;
+  background: var(--v2-gold) !important;
+  border-color: var(--v2-gold) !important;
+
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.28),
+    0 0 35px rgba(230,185,74,.10);
+}
+
+
+/* ==========================================================
+   SERVICES STATEMENT
+========================================================== */
+
+section.bg-\[\#315BEF\] {
+  background: var(--v2-gold) !important;
+}
+
+.services-statement-cta {
+  color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   WHY TCONGS
+========================================================== */
+
+.why-tcongs-card {
+  border: 1px solid rgba(255,255,255,.11) !important;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.02)) !important;
+
+  border-radius: 26px !important;
+
+  transition:
+    transform .4s cubic-bezier(.16,1,.3,1),
+    border-color .3s ease,
+    box-shadow .3s ease !important;
+}
+
+.why-tcongs-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--v2-gold) !important;
+
+  box-shadow:
+    0 22px 60px rgba(0,0,0,.22),
+    0 0 28px rgba(230,185,74,.08);
+}
+
+
+/* ==========================================================
+   COMPARISON — CONVERSION FOCUS
+========================================================== */
+
+.comparison-row {
+  border-radius: 16px;
+  padding-left: 20px;
+  padding-right: 20px;
+
+  transition:
+    transform .3s cubic-bezier(.16,1,.3,1),
+    background .3s ease,
+    border-color .3s ease;
+}
+
+.comparison-row:hover,
+.comparison-row-active {
+  background: rgba(230,185,74,.07);
+  transform: translateY(-3px);
+}
+
+.comparison-row-active {
+  box-shadow:
+    inset 3px 0 0 var(--v2-gold);
+}
+
+.comparison-row-title {
+  font-size: clamp(1rem,1.5vw,1.25rem) !important;
+}
+
+
+/* ==========================================================
+   PROCESS — PRODUCT JOURNEY
+========================================================== */
+
+#process {
+  background: #f0ede5 !important;
+  color: #111 !important;
+}
+
+.process-step-new {
+  transition:
+    transform .4s cubic-bezier(.16,1,.3,1),
+    background .35s ease,
+    padding .35s ease !important;
+}
+
+.process-step-new:hover {
+  transform: translateX(10px);
+  background: rgba(230,185,74,.10);
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.process-step-new:hover h3 {
+  color: #111 !important;
+}
+
+.process-step-new > div:last-of-type {
+  border-color: rgba(17,17,17,.16);
+}
+
+.process-step-new:hover > div:last-of-type {
+  background: #111 !important;
+  border-color: #111 !important;
+  color: var(--v2-gold) !important;
+}
+
+
+/* Journey progress */
+
+.process-journey-track span {
+  background: linear-gradient(
+    90deg,
+    var(--v2-gold),
+    var(--v2-blue)
+  ) !important;
+}
+
+
+/* ==========================================================
+   SELECTED WORK — LARGE CASE STUDIES
+========================================================== */
+
+#work {
+  background: #efebe2 !important;
+  color: #111 !important;
+}
+
+#work .text-black {
+  color: #111 !important;
+}
+
+#work .text-black\/50,
+#work .text-black\/45,
+#work .text-black\/40 {
+  color: rgba(17,17,17,.55) !important;
+}
+
+#work .text-black\/30,
+#work .text-black\/20 {
+  color: rgba(17,17,17,.28) !important;
+}
+
+.project-interactive-card {
+  margin-bottom: 28px;
+
+  border: 1px solid rgba(17,17,17,.11) !important;
+  background: rgba(255,255,255,.34);
+
+  transition:
+    transform .45s cubic-bezier(.16,1,.3,1),
+    box-shadow .4s ease,
+    border-color .3s ease !important;
+}
+
+.project-interactive-card:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(49,91,239,.45) !important;
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.10);
+}
+
+.project-outcome {
+  margin-top: 25px;
+  padding-top: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  border-top: 1px solid rgba(17,17,17,.10);
+}
+
+.project-outcome span {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .15em;
+  color: rgba(17,17,17,.35);
+}
+
+.project-outcome strong {
+  font-size: 13px;
+  color: #315BEF;
+}
+
+
+/* ==========================================================
+   TECH STACK
+========================================================== */
+
+.tech-item {
+  min-height: 235px !important;
+  background: #141414 !important;
+
+  transition:
+    transform .35s cubic-bezier(.16,1,.3,1),
+    background .35s ease,
+    border-color .35s ease !important;
+}
+
+.tech-item:hover {
+  transform: translateY(-6px);
+  background: var(--v2-gold) !important;
+  border-color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   CLIENT EXPERIENCE
+========================================================== */
+
+.client-experience-card {
+  margin-bottom: 14px;
+  padding-left: 25px !important;
+  padding-right: 25px !important;
+
+  border-radius: 20px;
+
+  transition:
+    transform .35s cubic-bezier(.16,1,.3,1),
+    border-color .3s ease,
+    background .3s ease !important;
+}
+
+.client-experience-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--v2-gold) !important;
+  background: rgba(230,185,74,.06);
+}
+
+
+/* ==========================================================
+   PROOF STATEMENT
+========================================================== */
+
+.bg-\[\#dedad0\] {
+  background: var(--v2-gold) !important;
+}
+
+.bg-\[\#dedad0\] .text-black\/20 {
+  color: rgba(17,17,17,.30) !important;
+}
+
+
+/* ==========================================================
+   FAQ
+========================================================== */
+
+#faq,
+section:has(.faq-item) {
+  background: #efebe2;
+}
+
+button[aria-expanded] {
+  transition:
+    padding .3s ease,
+    background .3s ease;
+}
+
+button[aria-expanded]:hover {
+  padding-left: 15px;
+  padding-right: 15px;
+  background: rgba(230,185,74,.10);
+}
+
+
+/* ==========================================================
+   CONVERSION CTA — BIG MONEY SECTION
+========================================================== */
+
+.conversion-cta {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 80% 30%, rgba(49,91,239,.17), transparent 32%),
+    #0b0b0b !important;
+
+  color: #fff;
+}
+
+.conversion-cta-inner {
+  position: relative;
+
+  padding-top: clamp(90px,10vw,150px) !important;
+  padding-bottom: clamp(90px,10vw,150px) !important;
+}
+
+.conversion-cta h2 {
+  font-size: clamp(4rem,9vw,10rem) !important;
+  line-height: .82 !important;
+  letter-spacing: -.08em !important;
+}
+
+.conversion-cta h2 span {
+  color: var(--v2-gold) !important;
+}
+
+.conversion-live-dot {
+  background: var(--v2-gold) !important;
+  box-shadow: 0 0 15px rgba(230,185,74,.65);
+}
+
+.conversion-primary {
+  background: var(--v2-gold) !important;
+  color: #111 !important;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease !important;
+}
+
+.conversion-primary:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 18px 50px rgba(230,185,74,.20);
+}
+
+
+/* ==========================================================
+   CONTACT
+========================================================== */
+
+#contact {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(49,91,239,.14), transparent 30%),
+    #0b0b0b !important;
+}
+
+#contact h2 span {
+  color: var(--v2-gold) !important;
+}
+
+.contact-input {
+  min-height: 56px;
+  border-bottom-color: rgba(255,255,255,.18) !important;
+}
+
+.contact-input:focus {
+  border-color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+footer {
+  background: #070707 !important;
+}
+
+footer .footer-section-title {
+  color: var(--v2-gold) !important;
+  font-size: 11px !important;
+}
+
+footer a {
+  font-size: 15px;
+}
+
+footer h2 span {
+  color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   CURSOR
+========================================================== */
+
+@media (pointer:fine) {
+  .cursor-hover {
+    cursor: pointer;
+  }
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 1023px) {
+
+  #home .hero-title {
+    font-size: clamp(4.3rem,14vw,7.5rem) !important;
+  }
+
+  .premium-navbar {
+    background: rgba(13,13,13,.92) !important;
+  }
+
+  .premium-navbar button {
+    color: white !important;
+    border-color: rgba(255,255,255,.14) !important;
+    background: rgba(255,255,255,.06) !important;
+  }
+}
+
+
+@media (max-width: 767px) {
+
+  section {
+    scroll-margin-top: 80px;
+  }
+
+  .hero-proof-strip {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-proof-item {
+    min-height: 74px !important;
+  }
+
+  .hero-proof-item:not(:last-child)::after {
+    top: auto !important;
+    bottom: 0 !important;
+    left: 18px;
+    right: 18px !important;
+
+    width: auto !important;
+    height: 1px !important;
+  }
+
+  .service-card {
+    min-height: 400px !important;
+  }
+
+  .process-step-new:hover {
+    transform: translateY(-4px);
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .conversion-cta h2 {
+    font-size: clamp(3.5rem,17vw,6rem) !important;
+  }
+}
+
+
+/* ==========================================================
+   ACCESSIBILITY
+========================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--v2-gold) !important;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--v2-gold);
+  color: #111;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+/* ==========================================================
+   TCONGS V2 — PREMIUM CONVERSION REDESIGN
+   GetMVPBuilt-inspired hierarchy, original TCONGS identity
+========================================================== */
+
+:root {
+  --v2-bg: #0d0d0d;
+  --v2-panel: #151515;
+  --v2-panel-2: #1b1b1b;
+  --v2-gold: #e6b94a;
+  --v2-gold-soft: #f2d37a;
+  --v2-blue: #315BEF;
+  --v2-cream: #f2efe7;
+  --v2-line: rgba(255,255,255,.11);
+}
+
+
+/* ---------------------------
+   GLOBAL
+---------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--v2-bg);
+}
+
+.site-container {
+  width: min(1440px, calc(100% - 48px)) !important;
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .site-container {
+    width: min(100% - 28px, 1440px) !important;
+  }
+}
+
+
+/* ==========================================================
+   NAVBAR — FLOATING PREMIUM BAR
+========================================================== */
+
+.premium-navbar {
+  background: rgba(13,13,13,.78) !important;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.premium-navbar .premium-brand-name {
+  color: #fff !important;
+}
+
+.premium-nav-pill {
+  background: rgba(255,255,255,.055) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 999px;
+  padding: 5px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    0 12px 35px rgba(0,0,0,.18);
+}
+
+.premium-nav-link {
+  color: rgba(255,255,255,.62) !important;
+  border-radius: 999px;
+}
+
+.premium-nav-link:hover {
+  color: #111 !important;
+  background: var(--v2-gold) !important;
+  transform: translateY(-1px);
+}
+
+.premium-nav-link.is-active {
+  color: #fff !important;
+}
+
+.premium-nav-dot {
+  background: var(--v2-gold) !important;
+  box-shadow: 0 0 12px rgba(230,185,74,.7);
+}
+
+.premium-nav-cta {
+  background: var(--v2-gold) !important;
+  color: #111 !important;
+  border-radius: 999px !important;
+  padding: 8px 9px 8px 23px !important;
+  gap: 15px;
+  transition: transform .3s ease, box-shadow .3s ease !important;
+}
+
+.premium-nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(230,185,74,.20);
+}
+
+.premium-nav-cta-icon {
+  background: #111 !important;
+  color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   HERO — BIG SALES / PRODUCT STUDIO LOOK
+========================================================== */
+
+#home {
+  background:
+    radial-gradient(circle at 72% 36%, rgba(49,91,239,.13), transparent 28%),
+    radial-gradient(circle at 18% 25%, rgba(230,185,74,.07), transparent 25%),
+    #0d0d0d !important;
+
+  color: #fff !important;
+  min-height: 100vh;
+}
+
+#home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px, transparent 1px);
+
+  background-size: 70px 70px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+#home .eyebrow {
+  color: var(--v2-gold) !important;
+}
+
+#home .hero-title {
+  color: #fff !important;
+  font-size: clamp(4.6rem, 9.1vw, 10rem) !important;
+  line-height: .80 !important;
+  letter-spacing: -.085em !important;
+}
+
+#home .hero-title * {
+  color: inherit;
+}
+
+/* DIGITAL stays electric / high contrast */
+#home .hero-title-digital,
+#home [class*="digital"] {
+  color: var(--v2-blue) !important;
+}
+
+#home p {
+  color: rgba(255,255,255,.58);
+}
+
+
+/* hero buttons */
+
+#home a[href="#contact"] {
+  background: var(--v2-gold) !important;
+  color: #111 !important;
+  border-color: var(--v2-gold) !important;
+
+  box-shadow:
+    0 12px 40px rgba(230,185,74,.13);
+
+  transition:
+    transform .3s cubic-bezier(.16,1,.3,1),
+    box-shadow .3s ease !important;
+}
+
+#home a[href="#contact"]:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 18px 50px rgba(230,185,74,.22);
+}
+
+
+/* HERO VISUAL */
+
+#home .hero-product-stage,
+#home [class*="hero-product"] {
+  filter:
+    drop-shadow(0 30px 70px rgba(0,0,0,.45));
+}
+
+
+/* ==========================================================
+   HERO TRUST / PROOF STRIP
+========================================================== */
+
+.hero-proof-strip {
+  max-width: 720px !important;
+  margin-top: 40px !important;
+
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 18px;
+
+  background: rgba(255,255,255,.035);
+  backdrop-filter: blur(15px);
+
+  overflow: hidden;
+}
+
+.hero-proof-item {
+  min-height: 94px !important;
+  padding: 18px !important;
+}
+
+.hero-proof-item:not(:last-child)::after {
+  right: 0 !important;
+  top: 18% !important;
+  height: 64% !important;
+  background: rgba(255,255,255,.09) !important;
+}
+
+.hero-proof-item strong {
+  color: var(--v2-gold) !important;
+  font-size: 12px !important;
+}
+
+.hero-proof-item > span {
+  color: white !important;
+  font-size: 13px !important;
+}
+
+.hero-proof-item small {
+  color: rgba(255,255,255,.42) !important;
+}
+
+
+/* ==========================================================
+   BLUE MARQUEES — MORE PREMIUM
+========================================================== */
+
+.blue-marquee {
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+
+  background: var(--v2-gold) !important;
+  color: #111 !important;
+}
+
+.blue-marquee-text,
+.blue-marquee-star {
+  color: #111 !important;
+}
+
+
+/* ==========================================================
+   LIGHT SECTIONS -> PREMIUM DARK / CREAM CARDS
+========================================================== */
+
+.bg-\[\#f3f0e9\] {
+  background: #101010 !important;
+  color: #fff !important;
+}
+
+.bg-\[\#f3f0e9\] .text-black {
+  color: #fff !important;
+}
+
+.bg-\[\#f3f0e9\] .text-black\/50,
+.bg-\[\#f3f0e9\] .text-black\/45,
+.bg-\[\#f3f0e9\] .text-black\/40 {
+  color: rgba(255,255,255,.56) !important;
+}
+
+.bg-\[\#f3f0e9\] .text-black\/35,
+.bg-\[\#f3f0e9\] .text-black\/30,
+.bg-\[\#f3f0e9\] .text-black\/25,
+.bg-\[\#f3f0e9\] .text-black\/20 {
+  color: rgba(255,255,255,.30) !important;
+}
+
+.bg-\[\#f3f0e9\] .border-black\/10,
+.bg-\[\#f3f0e9\] .border-black\/15 {
+  border-color: rgba(255,255,255,.11) !important;
+}
+
+.bg-\[\#f3f0e9\] .eyebrow {
+  color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   SECTION HEADINGS
+========================================================== */
+
+section h2 {
+  text-wrap: balance;
+}
+
+section .eyebrow {
+  font-size: 11px !important;
+  letter-spacing: .18em !important;
+  font-weight: 900 !important;
+}
+
+
+/* ==========================================================
+   STATS — TRUST STRIP
+========================================================== */
+
+#about {
+  background: #0d0d0d !important;
+  color: white;
+  border-color: rgba(255,255,255,.08) !important;
+}
+
+#about > div > div {
+  border-color: rgba(255,255,255,.09) !important;
+}
+
+#about [class*="border-black"] {
+  border-color: rgba(255,255,255,.09) !important;
+}
+
+#about p {
+  color: white;
+}
+
+#about p:last-child {
+  color: rgba(255,255,255,.46) !important;
+}
+
+#about > div > div > div {
+  transition:
+    background .35s ease,
+    transform .35s cubic-bezier(.16,1,.3,1);
+}
+
+#about > div > div > div:hover {
+  background: rgba(230,185,74,.055);
+  transform: translateY(-5px);
+}
+
+
+/* ==========================================================
+   SERVICES — PREMIUM PRODUCT CARDS
+========================================================== */
+
+#services {
+  background: #0b0b0b !important;
+}
+
+.service-card {
+  min-height: 470px !important;
+  border-color: rgba(255,255,255,.10) !important;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015)) !important;
+
+  transition:
+    transform .45s cubic-bezier(.16,1,.3,1),
+    border-color .35s ease,
+    background .35s ease,
+    box-shadow .35s ease !important;
+}
+
+.service-card:hover {
+  transform: translateY(-8px) !important;
+  background: var(--v2-gold) !important;
+  border-color: var(--v2-gold) !important;
+
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.28),
+    0 0 35px rgba(230,185,74,.10);
+}
+
+
+/* ==========================================================
+   SERVICES STATEMENT
+========================================================== */
+
+section.bg-\[\#315BEF\] {
+  background: var(--v2-gold) !important;
+}
+
+.services-statement-cta {
+  color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   WHY TCONGS
+========================================================== */
+
+.why-tcongs-card {
+  border: 1px solid rgba(255,255,255,.11) !important;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.02)) !important;
+
+  border-radius: 26px !important;
+
+  transition:
+    transform .4s cubic-bezier(.16,1,.3,1),
+    border-color .3s ease,
+    box-shadow .3s ease !important;
+}
+
+.why-tcongs-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--v2-gold) !important;
+
+  box-shadow:
+    0 22px 60px rgba(0,0,0,.22),
+    0 0 28px rgba(230,185,74,.08);
+}
+
+
+/* ==========================================================
+   COMPARISON — CONVERSION FOCUS
+========================================================== */
+
+.comparison-row {
+  border-radius: 16px;
+  padding-left: 20px;
+  padding-right: 20px;
+
+  transition:
+    transform .3s cubic-bezier(.16,1,.3,1),
+    background .3s ease,
+    border-color .3s ease;
+}
+
+.comparison-row:hover,
+.comparison-row-active {
+  background: rgba(230,185,74,.07);
+  transform: translateY(-3px);
+}
+
+.comparison-row-active {
+  box-shadow:
+    inset 3px 0 0 var(--v2-gold);
+}
+
+.comparison-row-title {
+  font-size: clamp(1rem,1.5vw,1.25rem) !important;
+}
+
+
+/* ==========================================================
+   PROCESS — PRODUCT JOURNEY
+========================================================== */
+
+#process {
+  background: #f0ede5 !important;
+  color: #111 !important;
+}
+
+.process-step-new {
+  transition:
+    transform .4s cubic-bezier(.16,1,.3,1),
+    background .35s ease,
+    padding .35s ease !important;
+}
+
+.process-step-new:hover {
+  transform: translateX(10px);
+  background: rgba(230,185,74,.10);
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.process-step-new:hover h3 {
+  color: #111 !important;
+}
+
+.process-step-new > div:last-of-type {
+  border-color: rgba(17,17,17,.16);
+}
+
+.process-step-new:hover > div:last-of-type {
+  background: #111 !important;
+  border-color: #111 !important;
+  color: var(--v2-gold) !important;
+}
+
+
+/* Journey progress */
+
+.process-journey-track span {
+  background: linear-gradient(
+    90deg,
+    var(--v2-gold),
+    var(--v2-blue)
+  ) !important;
+}
+
+
+/* ==========================================================
+   SELECTED WORK — LARGE CASE STUDIES
+========================================================== */
+
+#work {
+  background: #efebe2 !important;
+  color: #111 !important;
+}
+
+#work .text-black {
+  color: #111 !important;
+}
+
+#work .text-black\/50,
+#work .text-black\/45,
+#work .text-black\/40 {
+  color: rgba(17,17,17,.55) !important;
+}
+
+#work .text-black\/30,
+#work .text-black\/20 {
+  color: rgba(17,17,17,.28) !important;
+}
+
+.project-interactive-card {
+  margin-bottom: 28px;
+
+  border: 1px solid rgba(17,17,17,.11) !important;
+  background: rgba(255,255,255,.34);
+
+  transition:
+    transform .45s cubic-bezier(.16,1,.3,1),
+    box-shadow .4s ease,
+    border-color .3s ease !important;
+}
+
+.project-interactive-card:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(49,91,239,.45) !important;
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.10);
+}
+
+.project-outcome {
+  margin-top: 25px;
+  padding-top: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  border-top: 1px solid rgba(17,17,17,.10);
+}
+
+.project-outcome span {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .15em;
+  color: rgba(17,17,17,.35);
+}
+
+.project-outcome strong {
+  font-size: 13px;
+  color: #315BEF;
+}
+
+
+/* ==========================================================
+   TECH STACK
+========================================================== */
+
+.tech-item {
+  min-height: 235px !important;
+  background: #141414 !important;
+
+  transition:
+    transform .35s cubic-bezier(.16,1,.3,1),
+    background .35s ease,
+    border-color .35s ease !important;
+}
+
+.tech-item:hover {
+  transform: translateY(-6px);
+  background: var(--v2-gold) !important;
+  border-color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   CLIENT EXPERIENCE
+========================================================== */
+
+.client-experience-card {
+  margin-bottom: 14px;
+  padding-left: 25px !important;
+  padding-right: 25px !important;
+
+  border-radius: 20px;
+
+  transition:
+    transform .35s cubic-bezier(.16,1,.3,1),
+    border-color .3s ease,
+    background .3s ease !important;
+}
+
+.client-experience-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--v2-gold) !important;
+  background: rgba(230,185,74,.06);
+}
+
+
+/* ==========================================================
+   PROOF STATEMENT
+========================================================== */
+
+.bg-\[\#dedad0\] {
+  background: var(--v2-gold) !important;
+}
+
+.bg-\[\#dedad0\] .text-black\/20 {
+  color: rgba(17,17,17,.30) !important;
+}
+
+
+/* ==========================================================
+   FAQ
+========================================================== */
+
+#faq,
+section:has(.faq-item) {
+  background: #efebe2;
+}
+
+button[aria-expanded] {
+  transition:
+    padding .3s ease,
+    background .3s ease;
+}
+
+button[aria-expanded]:hover {
+  padding-left: 15px;
+  padding-right: 15px;
+  background: rgba(230,185,74,.10);
+}
+
+
+/* ==========================================================
+   CONVERSION CTA — BIG MONEY SECTION
+========================================================== */
+
+.conversion-cta {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 80% 30%, rgba(49,91,239,.17), transparent 32%),
+    #0b0b0b !important;
+
+  color: #fff;
+}
+
+.conversion-cta-inner {
+  position: relative;
+
+  padding-top: clamp(90px,10vw,150px) !important;
+  padding-bottom: clamp(90px,10vw,150px) !important;
+}
+
+.conversion-cta h2 {
+  font-size: clamp(4rem,9vw,10rem) !important;
+  line-height: .82 !important;
+  letter-spacing: -.08em !important;
+}
+
+.conversion-cta h2 span {
+  color: var(--v2-gold) !important;
+}
+
+.conversion-live-dot {
+  background: var(--v2-gold) !important;
+  box-shadow: 0 0 15px rgba(230,185,74,.65);
+}
+
+.conversion-primary {
+  background: var(--v2-gold) !important;
+  color: #111 !important;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease !important;
+}
+
+.conversion-primary:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 18px 50px rgba(230,185,74,.20);
+}
+
+
+/* ==========================================================
+   CONTACT
+========================================================== */
+
+#contact {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(49,91,239,.14), transparent 30%),
+    #0b0b0b !important;
+}
+
+#contact h2 span {
+  color: var(--v2-gold) !important;
+}
+
+.contact-input {
+  min-height: 56px;
+  border-bottom-color: rgba(255,255,255,.18) !important;
+}
+
+.contact-input:focus {
+  border-color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+footer {
+  background: #070707 !important;
+}
+
+footer .footer-section-title {
+  color: var(--v2-gold) !important;
+  font-size: 11px !important;
+}
+
+footer a {
+  font-size: 15px;
+}
+
+footer h2 span {
+  color: var(--v2-gold) !important;
+}
+
+
+/* ==========================================================
+   CURSOR
+========================================================== */
+
+@media (pointer:fine) {
+  .cursor-hover {
+    cursor: pointer;
+  }
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 1023px) {
+
+  #home .hero-title {
+    font-size: clamp(4.3rem,14vw,7.5rem) !important;
+  }
+
+  .premium-navbar {
+    background: rgba(13,13,13,.92) !important;
+  }
+
+  .premium-navbar button {
+    color: white !important;
+    border-color: rgba(255,255,255,.14) !important;
+    background: rgba(255,255,255,.06) !important;
+  }
+}
+
+
+@media (max-width: 767px) {
+
+  section {
+    scroll-margin-top: 80px;
+  }
+
+  .hero-proof-strip {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-proof-item {
+    min-height: 74px !important;
+  }
+
+  .hero-proof-item:not(:last-child)::after {
+    top: auto !important;
+    bottom: 0 !important;
+    left: 18px;
+    right: 18px !important;
+
+    width: auto !important;
+    height: 1px !important;
+  }
+
+  .service-card {
+    min-height: 400px !important;
+  }
+
+  .process-step-new:hover {
+    transform: translateY(-4px);
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .conversion-cta h2 {
+    font-size: clamp(3.5rem,17vw,6rem) !important;
+  }
+}
+
+
+/* ==========================================================
+   ACCESSIBILITY
+========================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--v2-gold) !important;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--v2-gold);
+  color: #111;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+/* ======================================================
+   TCONGS V2 — HERO CONVERSION PASS
+====================================================== */
+
+
+/* Hero headline gets even more editorial */
+
+#home .hero-title {
+  max-width: 980px !important;
+
+  text-shadow:
+    0 18px 60px rgba(0,0,0,.18);
+}
+
+
+/* Electric word */
+
+#home .hero-title .text-\[\#315BEF\] {
+  position: relative;
+
+  display: inline-block;
+
+  color: #315BEF !important;
+}
+
+
+/* subtle highlight underneath DIGITAL */
+
+#home .hero-title .text-\[\#315BEF\]::after {
+  content: "";
+
+  position: absolute;
+
+  left: 2%;
+  bottom: -5px;
+
+  width: 96%;
+  height: 7px;
+
+  background: #D4AF37;
+
+  transform: scaleX(.28);
+  transform-origin: left;
+
+  opacity: .85;
+
+  transition:
+    transform 700ms cubic-bezier(.16,1,.3,1);
+}
+
+#home:hover .hero-title .text-\[\#315BEF\]::after {
+  transform: scaleX(1);
+}
+
+
+/* Hero paragraph */
+
+#home .hero-copy {
+  max-width: 570px !important;
+
+  font-size: 17px !important;
+  line-height: 1.75 !important;
+
+  color: rgba(255,255,255,.60) !important;
+}
+
+
+/* ======================================================
+   STATS — GETMVPBUILT STYLE BIG TRUST BLOCKS
+====================================================== */
+
+#about {
+  padding: 0 !important;
+
+  background: #0d0d0d !important;
+}
+
+#about > div > div {
+  overflow: hidden;
+
+  border-color: rgba(255,255,255,.10) !important;
+}
+
+#about > div > div > div {
+  position: relative;
+
+  min-height: 270px !important;
+
+  padding: 38px !important;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.035),
+      rgba(255,255,255,.012)
+    );
+
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1),
+    background 350ms ease !important;
+}
+
+#about > div > div > div::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: #D4AF37;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition:
+    transform 450ms cubic-bezier(.16,1,.3,1);
+}
+
+#about > div > div > div:hover {
+  background: #171717 !important;
+
+  transform: translateY(-7px);
+}
+
+#about > div > div > div:hover::after {
+  transform: scaleX(1);
+}
+
+
+/* BIG WEB / APP / UIUX / GROW */
+
+#about p[class*="text-[clamp"] {
+  color: white !important;
+
+  font-size: clamp(3rem,5vw,5.5rem) !important;
+
+  transition:
+    color 300ms ease,
+    transform 350ms cubic-bezier(.16,1,.3,1);
+}
+
+#about > div > div > div:hover p[class*="text-[clamp"] {
+  color: #D4AF37 !important;
+
+  transform: translateY(-4px);
+}
+
+
+/* description */
+
+#about p:last-child {
+  max-width: 220px !important;
+
+  color: rgba(255,255,255,.47) !important;
+
+  font-size: 14px !important;
+
+  line-height: 1.6 !important;
+}
+
+
+/* ======================================================
+   SECTION TITLES — MORE IMPACT
+====================================================== */
+
+#services h2,
+#why-tcongs h2,
+#process h2,
+#work h2 {
+  font-size:
+    clamp(4rem,7.8vw,8.5rem) !important;
+
+  line-height: .84 !important;
+
+  letter-spacing: -.075em !important;
+}
+
+
+/* ======================================================
+   COMPARISON
+====================================================== */
+
+.comparison-row {
+  min-height: 96px !important;
+
+  border-bottom-color:
+    rgba(255,255,255,.09) !important;
+}
+
+.comparison-row:hover {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(212,175,55,.10),
+      rgba(49,91,239,.035)
+    ) !important;
+}
+
+.comparison-row-active {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(212,175,55,.13),
+      rgba(49,91,239,.04)
+    ) !important;
+}
+
+
+/* ======================================================
+   GOLD SECTION LABELS
+====================================================== */
+
+.eyebrow,
+section [class*="tracking"][class*="uppercase"]:first-child {
+  letter-spacing: .17em;
+}
+
+
+/* ======================================================
+   PREMIUM DIVIDERS
+====================================================== */
+
+#services,
+#why-tcongs,
+#process,
+#work {
+  position: relative;
+}
+
+#services::before,
+#why-tcongs::before,
+#process::before,
+#work::before {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 0;
+
+  width: min(1400px, calc(100% - 48px));
+  height: 1px;
+
+  transform: translateX(-50%);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(212,175,55,.25),
+      transparent
+    );
+}
+
+
+/* ======================================================
+   FINAL CTA — SALES MOMENT
+====================================================== */
+
+.conversion-cta h2 span {
+  position: relative;
+
+  color: #D4AF37 !important;
+}
+
+.conversion-cta-bottom > p {
+  font-size: 17px !important;
+
+  line-height: 1.75 !important;
+}
+
+
+/* CTA animated light */
+
+.conversion-primary {
+  position: relative;
+
+  overflow: hidden;
+}
+
+.conversion-primary::before {
+  content: "";
+
+  position: absolute;
+
+  top: -50%;
+  left: -80%;
+
+  width: 45%;
+  height: 200%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.38),
+      transparent
+    );
+
+  transform: rotate(20deg);
+
+  transition:
+    left 650ms cubic-bezier(.16,1,.3,1);
+}
+
+.conversion-primary:hover::before {
+  left: 140%;
+}
+
+
+/* ======================================================
+   MOBILE
+====================================================== */
+
+@media (max-width: 767px) {
+
+  #home .hero-title {
+    font-size:
+      clamp(3.8rem,16vw,6.5rem) !important;
+
+    line-height: .84 !important;
+  }
+
+  #home .hero-copy {
+    font-size: 15px !important;
+  }
+
+  #about > div > div > div {
+    min-height: 220px !important;
+
+    padding: 27px !important;
+  }
+
+  #services h2,
+  #why-tcongs h2,
+  #process h2,
+  #work h2 {
+    font-size:
+      clamp(3.5rem,14vw,5.8rem) !important;
+  }
+
+}
+
+
+/* ==========================================================
+   TCONGS V3 — PREMIUM STUDIO SYSTEM
+========================================================== */
+
+:root {
+  --v3-black: #0a0a0a;
+  --v3-panel: #121212;
+  --v3-cream: #f3f0e9;
+  --v3-blue: #315BEF;
+  --v3-gold: #D4AF37;
+  --v3-gold-light: #efd477;
+}
+
+.v3-wrap {
+  width: min(1400px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+
+/* ==========================================================
+   SHARED HEADINGS
+========================================================== */
+
+.v3-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 70px;
+
+  margin-bottom: 70px;
+}
+
+.v3-kicker {
+  margin-bottom: 25px;
+
+  color: var(--v3-blue);
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .18em;
+}
+
+.v3-heading h2 {
+  font-size: clamp(4rem, 7.5vw, 8.5rem);
+  font-weight: 950;
+  line-height: .84;
+  letter-spacing: -.075em;
+}
+
+.v3-heading h2 span {
+  color: rgba(17,17,17,.19);
+}
+
+.v3-heading-copy {
+  max-width: 430px;
+
+  color: rgba(17,17,17,.50);
+
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.v3-heading-dark h2 span {
+  color: rgba(255,255,255,.17);
+}
+
+.v3-heading-dark .v3-heading-copy {
+  color: rgba(255,255,255,.46);
+}
+
+.v3-heading-dark .v3-kicker {
+  color: var(--v3-gold);
+}
+
+
+/* ==========================================================
+   GOLD CAPABILITY STRIP
+========================================================== */
+
+.v3-status-strip {
+  position: relative;
+  z-index: 5;
+
+  overflow: hidden;
+
+  background: var(--v3-gold);
+  color: #111;
+
+  border-block: 1px solid rgba(0,0,0,.15);
+}
+
+.v3-status-track {
+  display: flex;
+  align-items: center;
+
+  width: max-content;
+
+  animation: v3-marquee 25s linear infinite;
+}
+
+.v3-status-track span {
+  min-height: 58px;
+
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  padding-right: 42px;
+
+  white-space: nowrap;
+
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .15em;
+}
+
+.v3-status-track i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #111;
+}
+
+.v3-status-strip:hover .v3-status-track {
+  animation-play-state: paused;
+}
+
+@keyframes v3-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* ==========================================================
+   COMPARISON
+========================================================== */
+
+.v3-comparison {
+  padding: 125px 0;
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(49,91,239,.11),
+      transparent 28%
+    ),
+    #0b0b0b;
+
+  color: white;
+}
+
+.v3-comparison-scroll {
+  overflow-x: auto;
+}
+
+.v3-comparison-table {
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.v3-comparison-head,
+.v3-comparison-row {
+  display: grid;
+  grid-template-columns:
+    minmax(300px,1.5fr)
+    repeat(3,.65fr);
+
+  align-items: center;
+}
+
+.v3-comparison-head {
+  min-height: 68px;
+
+  border-bottom: 1px solid rgba(255,255,255,.10);
+
+  color: rgba(255,255,255,.30);
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.v3-tcongs-title {
+  color: var(--v3-gold);
+}
+
+.v3-comparison-row {
+  position: relative;
+
+  min-height: 100px;
+
+  border-bottom: 1px solid rgba(255,255,255,.09);
+
+  transition:
+    background 300ms ease,
+    padding 400ms cubic-bezier(.16,1,.3,1);
+}
+
+.v3-comparison-row::before {
+  content: "";
+
+  position: absolute;
+  inset: 0 auto 0 0;
+
+  width: 3px;
+
+  background: var(--v3-gold);
+
+  transform: scaleY(0);
+
+  transition: transform 350ms ease;
+}
+
+.v3-comparison-row:hover {
+  padding-left: 18px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(212,175,55,.10),
+      rgba(49,91,239,.025),
+      transparent
+    );
+}
+
+.v3-comparison-row:hover::before {
+  transform: scaleY(1);
+}
+
+.v3-comparison-label {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.v3-comparison-label > span {
+  color: rgba(255,255,255,.24);
+
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.v3-comparison-label strong {
+  font-size: 17px;
+}
+
+.v3-status {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.v3-status.no {
+  background: rgba(255,255,255,.05);
+  color: rgba(255,255,255,.22);
+}
+
+.v3-status.yes {
+  background: rgba(255,255,255,.10);
+  color: white;
+}
+
+.v3-status.highlight {
+  background: var(--v3-blue);
+
+  box-shadow:
+    0 0 0 5px rgba(49,91,239,.07),
+    0 0 30px rgba(49,91,239,.20);
+}
+
+
+/* ==========================================================
+   PRODUCT SELECTOR
+========================================================== */
+
+.v3-estimator {
+  padding: 125px 0;
+
+  background: var(--v3-cream);
+  color: #111;
+}
+
+.v3-estimator-grid {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 18px;
+}
+
+.v3-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v3-tab {
+  min-height: 96px;
+
+  display: grid;
+  grid-template-columns: 38px 38px 1fr auto;
+  align-items: center;
+  gap: 13px;
+
+  padding: 0 24px;
+
+  border: 1px solid rgba(17,17,17,.12);
+  border-radius: 18px;
+
+  background: rgba(255,255,255,.35);
+  color: #111;
+
+  text-align: left;
+
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1),
+    background 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+.v3-tab:hover {
+  transform: translateX(6px);
+
+  border-color: rgba(49,91,239,.50);
+}
+
+.v3-tab.active {
+  transform: translateX(10px);
+
+  border-color: #111;
+
+  background: #111;
+  color: white;
+}
+
+.v3-tab > span {
+  color: rgba(17,17,17,.28);
+
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.v3-tab.active > span {
+  color: var(--v3-gold);
+}
+
+.v3-tab strong {
+  font-size: 18px;
+}
+
+.v3-product-result {
+  min-height: 470px;
+
+  padding: 44px;
+
+  border-radius: 27px;
+
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      rgba(49,91,239,.20),
+      transparent 30%
+    ),
+    #101010;
+
+  color: white;
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.12);
+
+  animation:
+    v3-result-in 500ms cubic-bezier(.16,1,.3,1);
+}
+
+@keyframes v3-result-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.v3-result-label {
+  color: var(--v3-gold);
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+
+.v3-product-result h3 {
+  margin-top: 14px;
+
+  font-size: clamp(3.5rem,6vw,6.5rem);
+  font-weight: 950;
+  line-height: .85;
+  letter-spacing: -.07em;
+}
+
+.v3-result-copy {
+  max-width: 650px;
+
+  margin-top: 30px;
+
+  color: rgba(255,255,255,.52);
+
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.v3-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+
+  margin-top: 32px;
+}
+
+.v3-feature {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 13px 14px;
+
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+
+  background: rgba(255,255,255,.025);
+
+  color: rgba(255,255,255,.70);
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.v3-feature > span {
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: var(--v3-blue);
+  color: white;
+}
+
+.v3-project-button {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-top: 34px;
+  padding: 6px 6px 6px 21px;
+
+  border-radius: 999px;
+
+  background: var(--v3-gold);
+  color: #111;
+
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+}
+
+.v3-project-button > span {
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #111;
+  color: var(--v3-gold);
+
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1);
+}
+
+.v3-project-button:hover > span {
+  transform: rotate(45deg);
+}
+
+
+/* ==========================================================
+   GUARANTEES
+========================================================== */
+
+.v3-guarantees {
+  padding: 125px 0;
+
+  background: var(--v3-cream);
+  color: #111;
+}
+
+.v3-guarantee-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.v3-guarantee {
+  position: relative;
+
+  min-height: 390px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 30px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(17,17,17,.12);
+  border-radius: 23px;
+
+  background: rgba(255,255,255,.32);
+
+  transition:
+    transform 450ms cubic-bezier(.16,1,.3,1),
+    background 350ms ease,
+    color 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.v3-guarantee::before {
+  content: "";
+
+  position: absolute;
+
+  inset: auto 0 0;
+
+  height: 4px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--v3-blue),
+      var(--v3-gold)
+    );
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition:
+    transform 450ms cubic-bezier(.16,1,.3,1);
+}
+
+.v3-guarantee:hover {
+  transform: translateY(-10px);
+
+  border-color: var(--v3-blue);
+
+  background: #111;
+  color: white;
+
+  box-shadow:
+    0 30px 70px rgba(0,0,0,.13);
+}
+
+.v3-guarantee:hover::before {
+  transform: scaleX(1);
+}
+
+.v3-guarantee-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.v3-guarantee-top > span {
+  color: rgba(17,17,17,.30);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.v3-guarantee:hover
+.v3-guarantee-top > span {
+  color: var(--v3-gold);
+}
+
+.v3-guarantee-top > div {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(17,17,17,.12);
+  border-radius: 50%;
+
+  transition:
+    background 300ms ease,
+    border-color 300ms ease;
+}
+
+.v3-guarantee:hover
+.v3-guarantee-top > div {
+  border-color: var(--v3-blue);
+  background: var(--v3-blue);
+}
+
+.v3-guarantee-copy {
+  margin-top: auto;
+}
+
+.v3-guarantee-copy h3 {
+  max-width: 300px;
+
+  font-size: clamp(2rem,3vw,3rem);
+  font-weight: 950;
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.v3-guarantee-copy p {
+  max-width: 340px;
+
+  margin-top: 20px;
+
+  color: rgba(17,17,17,.50);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.v3-guarantee:hover
+.v3-guarantee-copy p {
+  color: rgba(255,255,255,.52);
+}
+
+.v3-guarantee-arrow {
+  position: absolute;
+
+  right: 28px;
+  bottom: 28px;
+
+  color: var(--v3-gold);
+
+  opacity: 0;
+
+  transform: translateY(10px);
+
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+.v3-guarantee:hover
+.v3-guarantee-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ==========================================================
+   FLOATING START PROJECT CTA
+========================================================== */
+
+.v3-floating-cta {
+  position: fixed;
+
+  right: 25px;
+  bottom: 25px;
+
+  z-index: 9998;
+
+  width: 108px;
+  height: 108px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  border-radius: 50%;
+
+  background: var(--v3-gold);
+  color: #111;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.28),
+    0 0 0 6px rgba(212,175,55,.08);
+
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: .08em;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transform:
+    translateY(25px)
+    scale(.8);
+
+  transition:
+    opacity 350ms ease,
+    transform 450ms cubic-bezier(.16,1,.3,1),
+    background 300ms ease,
+    color 300ms ease;
+}
+
+.v3-floating-cta.visible {
+  opacity: 1;
+  pointer-events: auto;
+
+  transform: none;
+}
+
+.v3-floating-cta:hover {
+  background: var(--v3-blue);
+  color: white;
+
+  transform:
+    translateY(-8px)
+    rotate(-5deg);
+}
+
+
+/* ==========================================================
+   GIANT FINAL CTA
+========================================================== */
+
+.v3-mega-cta {
+  --mega-x: 75%;
+  --mega-y: 30%;
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 130px 0;
+
+  background: #080808;
+  color: white;
+}
+
+.v3-mega-glow {
+  position: absolute;
+
+  left: var(--mega-x);
+  top: var(--mega-y);
+
+  width: 650px;
+  height: 650px;
+
+  border-radius: 50%;
+
+  transform: translate(-50%,-50%);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(49,91,239,.24),
+      rgba(49,91,239,.08) 35%,
+      transparent 70%
+    );
+
+  pointer-events: none;
+
+  transition:
+    left 100ms linear,
+    top 100ms linear;
+}
+
+.v3-mega-orb {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(100px);
+
+  pointer-events: none;
+}
+
+.v3-mega-orb-a {
+  width: 350px;
+  height: 350px;
+
+  right: -100px;
+  top: -120px;
+
+  background: rgba(212,175,55,.09);
+}
+
+.v3-mega-orb-b {
+  width: 350px;
+  height: 350px;
+
+  left: -170px;
+  bottom: -150px;
+
+  background: rgba(49,91,239,.12);
+}
+
+.v3-mega-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.v3-mega-kicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin-bottom: 37px;
+
+  color: var(--v3-gold);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .18em;
+}
+
+.v3-mega-kicker > span {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--v3-gold);
+
+  box-shadow:
+    0 0 22px rgba(212,175,55,.75);
+
+  animation: v3-pulse 2s ease-in-out infinite;
+}
+
+@keyframes v3-pulse {
+  50% {
+    box-shadow:
+      0 0 0 9px rgba(212,175,55,0);
+  }
+}
+
+.v3-mega-cta h2 {
+  max-width: 1200px;
+
+  font-size: clamp(5rem,10vw,11rem);
+  font-weight: 950;
+  line-height: .77;
+  letter-spacing: -.085em;
+}
+
+.v3-mega-cta h2 > span {
+  color: var(--v3-gold);
+}
+
+.v3-mega-subline {
+  margin-top: 24px;
+
+  color: rgba(255,255,255,.18);
+
+  font-size: clamp(2rem,4vw,4.5rem);
+  font-weight: 900;
+  letter-spacing: -.05em;
+}
+
+.v3-mega-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 60px;
+
+  margin-top: 65px;
+}
+
+.v3-mega-copy {
+  max-width: 490px;
+
+  color: rgba(255,255,255,.50);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.v3-mega-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 25px;
+}
+
+.v3-mega-tags span {
+  padding: 8px 11px;
+
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 999px;
+
+  color: rgba(255,255,255,.38);
+
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.v3-mega-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.v3-mega-primary {
+  min-height: 62px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+
+  padding: 6px 6px 6px 25px;
+
+  border-radius: 999px;
+
+  background: var(--v3-gold);
+  color: #111;
+
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .09em;
+
+  transition:
+    transform 350ms cubic-bezier(.16,1,.3,1),
+    box-shadow 300ms ease;
+}
+
+.v3-mega-primary > span {
+  width: 49px;
+  height: 49px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #111;
+  color: var(--v3-gold);
+
+  transition:
+    transform 450ms cubic-bezier(.16,1,.3,1);
+}
+
+.v3-mega-primary:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 20px 60px rgba(212,175,55,.18);
+}
+
+.v3-mega-primary:hover > span {
+  transform: rotate(45deg);
+}
+
+.v3-mega-secondary {
+  min-height: 62px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 0 23px;
+
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 999px;
+
+  color: rgba(255,255,255,.58);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .09em;
+
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease;
+}
+
+.v3-mega-secondary:hover {
+  transform: translateY(-4px);
+
+  border-color: var(--v3-blue);
+
+  color: white;
+}
+
+.v3-mega-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 95px;
+  padding-top: 25px;
+
+  border-top: 1px solid rgba(255,255,255,.10);
+
+  color: rgba(255,255,255,.25);
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+
+/* ==========================================================
+   EXISTING PROCESS — PREMIUM MOTION
+========================================================== */
+
+#process article {
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1),
+    border-color 300ms ease,
+    background 300ms ease;
+}
+
+#process article:hover {
+  transform: translateY(-6px);
+
+  border-color: rgba(49,91,239,.55) !important;
+}
+
+
+/* ==========================================================
+   EXISTING PROJECTS — CASE STUDY FEEL
+========================================================== */
+
+#work article {
+  transition:
+    transform 450ms cubic-bezier(.16,1,.3,1);
+}
+
+#work article:hover {
+  transform: translateY(-4px);
+}
+
+
+/* ==========================================================
+   MOBILE / TABLET
+========================================================== */
+
+@media (max-width: 900px) {
+
+  .v3-heading {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 30px;
+  }
+
+  .v3-estimator-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v3-guarantee-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v3-guarantee {
+    min-height: 320px;
+  }
+
+  .v3-comparison-table {
+    min-width: 760px;
+  }
+
+  .v3-mega-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+@media (max-width: 640px) {
+
+  .v3-wrap {
+    width: min(100% - 30px, 1400px);
+  }
+
+  .v3-comparison,
+  .v3-estimator,
+  .v3-guarantees,
+  .v3-mega-cta {
+    padding: 85px 0;
+  }
+
+  .v3-heading {
+    margin-bottom: 45px;
+  }
+
+  .v3-heading h2 {
+    font-size: clamp(3.5rem,15vw,5.5rem);
+  }
+
+  .v3-tab {
+    min-height: 80px;
+
+    grid-template-columns: 27px 30px 1fr auto;
+
+    padding: 0 15px;
+  }
+
+  .v3-tab strong {
+    font-size: 15px;
+  }
+
+  .v3-product-result {
+    min-height: auto;
+
+    padding: 26px;
+  }
+
+  .v3-product-result h3 {
+    font-size: clamp(3rem,15vw,5rem);
+  }
+
+  .v3-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v3-floating-cta {
+    width: 82px;
+    height: 82px;
+
+    right: 15px;
+    bottom: 82px;
+
+    font-size: 7px;
+  }
+
+  .v3-mega-glow {
+    display: none;
+  }
+
+  .v3-mega-cta h2 {
+    font-size: clamp(4rem,18vw,6.2rem);
+  }
+
+  .v3-mega-subline {
+    font-size: 2rem;
+  }
+
+  .v3-mega-actions {
+    width: 100%;
+
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .v3-mega-primary,
+  .v3-mega-secondary {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .v3-mega-footer {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-top: 60px;
+  }
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .v3-status-track,
+  .v3-mega-kicker > span {
+    animation: none !important;
+  }
+
+  .v3-mega-glow {
+    display: none;
+  }
+}
+
+
+/* ==========================================================
+   TCONGS V4 — PREMIUM MICRO INTERACTION PASS
+   Depth / Shine / Spotlight / Motion
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   01 — PREMIUM SECTION DEPTH
+---------------------------------------------------------- */
+
+#services,
+#why-tcongs,
+#process,
+#work,
+.v3-estimator,
+.v3-guarantees,
+.v3-comparison,
+.v3-mega-cta {
+  position: relative;
+  isolation: isolate;
+}
+
+
+/* ----------------------------------------------------------
+   02 — PREMIUM BLUE + GOLD TEXT SELECTION
+---------------------------------------------------------- */
+
+::selection {
+  background: #315BEF;
+  color: #ffffff;
+}
+
+
+/* ----------------------------------------------------------
+   03 — MAIN HEADINGS — BETTER RENDERING
+---------------------------------------------------------- */
+
+h1,
+h2,
+h3 {
+  text-rendering: geometricPrecision;
+}
+
+#home h1,
+#services h2,
+#why-tcongs h2,
+#process h2,
+#work h2,
+.v3-heading h2,
+.v3-mega-cta h2 {
+  text-wrap: balance;
+}
+
+
+/* ----------------------------------------------------------
+   04 — PREMIUM HEADING SHINE
+---------------------------------------------------------- */
+
+.v3-heading h2,
+.v3-mega-cta h2 {
+  position: relative;
+}
+
+.v3-heading h2::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -20px;
+
+  width: 55px;
+  height: 3px;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #315BEF,
+      #D4AF37
+    );
+
+  transition:
+    width 600ms cubic-bezier(.16,1,.3,1);
+}
+
+.v3-heading:hover h2::after {
+  width: 125px;
+}
+
+
+/* ----------------------------------------------------------
+   05 — PRODUCT RESULT GLASS DEPTH
+---------------------------------------------------------- */
+
+.v3-product-result {
+  position: relative;
+  isolation: isolate;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+    0 35px 90px rgba(0,0,0,.16),
+    inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+.v3-product-result::before {
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  right: -100px;
+  top: -120px;
+
+  z-index: -1;
+
+  border-radius: 50%;
+
+  background:
+    rgba(49,91,239,.25);
+
+  filter: blur(90px);
+
+  transition:
+    transform 800ms cubic-bezier(.16,1,.3,1),
+    opacity 500ms ease;
+}
+
+.v3-product-result:hover::before {
+  transform:
+    translate(-50px,50px)
+    scale(1.25);
+}
+
+
+/* ----------------------------------------------------------
+   06 — PRODUCT FEATURES INTERACTION
+---------------------------------------------------------- */
+
+.v3-feature {
+  position: relative;
+
+  overflow: hidden;
+
+  transition:
+    transform 350ms cubic-bezier(.16,1,.3,1),
+    border-color 300ms ease,
+    background 300ms ease;
+}
+
+.v3-feature:hover {
+  transform: translateX(5px);
+
+  border-color:
+    rgba(49,91,239,.45);
+
+  background:
+    rgba(49,91,239,.07);
+}
+
+.v3-feature > span {
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1),
+    box-shadow 300ms ease;
+}
+
+.v3-feature:hover > span {
+  transform: scale(1.12);
+
+  box-shadow:
+    0 0 20px rgba(49,91,239,.35);
+}
+
+
+/* ----------------------------------------------------------
+   07 — TAB ACTIVE PREMIUM GLOW
+---------------------------------------------------------- */
+
+.v3-tab {
+  position: relative;
+  overflow: hidden;
+}
+
+.v3-tab.active {
+  box-shadow:
+    0 18px 50px rgba(0,0,0,.12);
+}
+
+.v3-tab.active::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 15%;
+
+  width: 3px;
+  height: 70%;
+
+  border-radius:
+    0 999px 999px 0;
+
+  background: #D4AF37;
+
+  box-shadow:
+    0 0 18px rgba(212,175,55,.45);
+}
+
+
+/* ----------------------------------------------------------
+   08 — GUARANTEE CARD SPOTLIGHT
+---------------------------------------------------------- */
+
+.v3-guarantee {
+  isolation: isolate;
+}
+
+.v3-guarantee::after {
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  right: -100px;
+  top: -100px;
+
+  z-index: -1;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(49,91,239,.18),
+      transparent 68%
+    );
+
+  opacity: 0;
+
+  transition:
+    opacity 450ms ease,
+    transform 700ms cubic-bezier(.16,1,.3,1);
+}
+
+.v3-guarantee:hover::after {
+  opacity: 1;
+
+  transform:
+    translate(-40px,40px)
+    scale(1.3);
+}
+
+
+/* ----------------------------------------------------------
+   09 — COMPARISON TCONGS COLUMN PREMIUM EMPHASIS
+---------------------------------------------------------- */
+
+.v3-comparison-head
+.v3-tcongs-title {
+  position: relative;
+
+  width: fit-content;
+
+  padding:
+    7px 12px;
+
+  border:
+    1px solid rgba(212,175,55,.25);
+
+  border-radius: 999px;
+
+  background:
+    rgba(212,175,55,.06);
+
+  color: #D4AF37;
+}
+
+.v3-comparison-row
+.v3-status.highlight {
+  transition:
+    transform 350ms cubic-bezier(.16,1,.3,1),
+    box-shadow 350ms ease;
+}
+
+.v3-comparison-row:hover
+.v3-status.highlight {
+  transform: scale(1.14);
+
+  box-shadow:
+    0 0 0 7px rgba(49,91,239,.08),
+    0 0 32px rgba(49,91,239,.40);
+}
+
+
+/* ----------------------------------------------------------
+   10 — EXISTING SERVICE CARDS — DEPTH
+---------------------------------------------------------- */
+
+.service-card {
+  isolation: isolate;
+
+  transition:
+    transform 450ms cubic-bezier(.16,1,.3,1),
+    border-color 350ms ease,
+    box-shadow 350ms ease,
+    background 350ms ease !important;
+}
+
+.service-card:hover {
+  transform:
+    translateY(-7px);
+
+  box-shadow:
+    0 30px 70px rgba(0,0,0,.18);
+}
+
+
+/* ----------------------------------------------------------
+   11 — TECH CARDS PREMIUM LIFT
+---------------------------------------------------------- */
+
+.tech-item {
+  transition:
+    transform 400ms cubic-bezier(.16,1,.3,1),
+    box-shadow 350ms ease,
+    border-color 350ms ease !important;
+}
+
+.tech-item:hover {
+  transform:
+    translateY(-6px)
+    scale(1.015);
+
+  box-shadow:
+    0 25px 55px rgba(0,0,0,.16);
+}
+
+
+/* ----------------------------------------------------------
+   12 — WHY CARDS BLUE BORDER + PREMIUM LIFT
+---------------------------------------------------------- */
+
+.why-tcongs-card {
+  transition:
+    transform 450ms cubic-bezier(.16,1,.3,1),
+    border-color 300ms ease,
+    box-shadow 350ms ease !important;
+}
+
+.why-tcongs-card:hover {
+  transform:
+    translateY(-7px) !important;
+
+  border-color:
+    rgba(49,91,239,.75) !important;
+
+  box-shadow:
+    0 25px 65px rgba(49,91,239,.09);
+}
+
+
+/* ----------------------------------------------------------
+   13 — PROCESS ROW INTERACTION
+---------------------------------------------------------- */
+
+#process article {
+  position: relative;
+}
+
+#process article::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #315BEF,
+      #D4AF37
+    );
+
+  transition:
+    width 550ms cubic-bezier(.16,1,.3,1);
+}
+
+#process article:hover::after {
+  width: 100%;
+}
+
+
+/* ----------------------------------------------------------
+   14 — PROJECT / CASE STUDY HOVER
+---------------------------------------------------------- */
+
+#work article {
+  position: relative;
+}
+
+#work article h3 {
+  transition:
+    transform 450ms cubic-bezier(.16,1,.3,1),
+    color 300ms ease;
+}
+
+#work article:hover h3 {
+  transform: translateX(8px);
+
+  color: #315BEF;
+}
+
+
+/* ----------------------------------------------------------
+   15 — ALL PREMIUM CTA BUTTONS
+---------------------------------------------------------- */
+
+.v3-project-button,
+.v3-mega-primary,
+.v3-mega-secondary {
+  position: relative;
+
+  overflow: hidden;
+}
+
+.v3-project-button::before,
+.v3-mega-primary::before {
+  content: "";
+
+  position: absolute;
+
+  top: -50%;
+  left: -80%;
+
+  width: 45%;
+  height: 200%;
+
+  transform:
+    rotate(22deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.38),
+      transparent
+    );
+
+  transition:
+    left 700ms cubic-bezier(.16,1,.3,1);
+}
+
+.v3-project-button:hover::before,
+.v3-mega-primary:hover::before {
+  left: 140%;
+}
+
+
+/* ----------------------------------------------------------
+   16 — FLOATING CTA BREATHING EFFECT
+---------------------------------------------------------- */
+
+.v3-floating-cta.visible {
+  animation:
+    v4-floating-breathe
+    3.2s
+    ease-in-out
+    infinite;
+}
+
+.v3-floating-cta.visible:hover {
+  animation: none;
+}
+
+@keyframes v4-floating-breathe {
+
+  0%,
+  100% {
+    box-shadow:
+      0 20px 60px rgba(0,0,0,.28),
+      0 0 0 0 rgba(212,175,55,.18);
+  }
+
+  50% {
+    box-shadow:
+      0 25px 70px rgba(0,0,0,.30),
+      0 0 0 12px rgba(212,175,55,0);
+  }
+
+}
+
+
+/* ----------------------------------------------------------
+   17 — MEGA CTA HUGE TEXT DEPTH
+---------------------------------------------------------- */
+
+.v3-mega-cta h2 {
+  text-shadow:
+    0 15px 50px rgba(0,0,0,.30);
+}
+
+.v3-mega-cta h2 > span {
+  position: relative;
+
+  text-shadow:
+    0 0 50px rgba(212,175,55,.08);
+}
+
+
+/* ----------------------------------------------------------
+   18 — MEGA CTA GOLD LINE
+---------------------------------------------------------- */
+
+.v3-mega-inner::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: -45px;
+
+  width: 70px;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #D4AF37,
+      transparent
+    );
+}
+
+
+/* ----------------------------------------------------------
+   19 — PREMIUM LINK UNDERLINE
+---------------------------------------------------------- */
+
+footer a,
+nav a {
+  text-decoration: none;
+}
+
+
+/* ----------------------------------------------------------
+   20 — DESKTOP CURSOR INTERACTION
+---------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .v3-tab,
+  .v3-guarantee,
+  .v3-feature,
+  .service-card,
+  .tech-item,
+  .why-tcongs-card,
+  #process article,
+  #work article {
+    will-change: transform;
+  }
+
+}
+
+
+/* ----------------------------------------------------------
+   MOBILE — DON'T OVERDO EFFECTS
+---------------------------------------------------------- */
+
+@media (max-width: 640px) {
+
+  .v3-heading h2::after {
+    bottom: -13px;
+
+    width: 42px;
+  }
+
+  .v3-guarantee:hover,
+  .service-card:hover,
+  .tech-item:hover,
+  .why-tcongs-card:hover {
+    transform: none !important;
+  }
+
+  #work article:hover h3 {
+    transform: none;
+  }
+
+}
+
+
+/* ----------------------------------------------------------
+   ACCESSIBILITY
+---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .v3-floating-cta.visible {
+    animation: none !important;
+  }
+
+  .v3-project-button::before,
+  .v3-mega-primary::before {
+    display: none;
+  }
+
+}
+
+
+/* ==========================================================
+   TCONGS V5 — CASE STUDY CARDS
+========================================================== */
+
+.v5-project-card {
+  position: relative;
+  margin-bottom: 34px;
+  padding: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(17,17,17,.12);
+  border-radius: 28px;
+  background: rgba(255,255,255,.28);
+  transition:
+    transform .5s cubic-bezier(.16,1,.3,1),
+    border-color .35s ease,
+    box-shadow .4s ease;
+}
+
+.v5-project-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(49,91,239,.55);
+  box-shadow: 0 32px 80px rgba(0,0,0,.10);
+}
+
+
+/* TOP */
+
+.v5-project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(17,17,17,.09);
+}
+
+.v5-project-index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .15em;
+  color: rgba(17,17,17,.38);
+}
+
+.v5-project-index > span:first-child {
+  color: #315BEF;
+}
+
+.v5-project-index i {
+  width: 32px;
+  height: 1px;
+  background: rgba(17,17,17,.20);
+}
+
+.v5-project-year {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid rgba(17,17,17,.10);
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  color: rgba(17,17,17,.48);
+}
+
+.v5-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #D4AF37;
+  box-shadow: 0 0 0 4px rgba(212,175,55,.10);
+}
+
+
+/* MAIN 2-COLUMN LAYOUT */
+
+.v5-project-grid {
+  display: grid;
+  grid-template-columns: minmax(300px,.65fr) minmax(0,1.35fr);
+  gap: 48px;
+  padding-top: 30px;
+}
+
+
+/* LEFT */
+
+.v5-project-content {
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 4px 5px;
+}
+
+.v5-project-category {
+  color: #D4AF37;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.v5-project-title {
+  max-width: 460px;
+  margin-top: 16px;
+  font-size: clamp(3rem,4.8vw,5.4rem);
+  font-weight: 950;
+  line-height: .86;
+  letter-spacing: -.07em;
+  transition:
+    transform .45s cubic-bezier(.16,1,.3,1),
+    color .3s ease;
+}
+
+.v5-project-card:hover .v5-project-title {
+  transform: translateX(7px);
+  color: #315BEF;
+}
+
+.v5-project-description {
+  max-width: 400px;
+  margin-top: 27px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(17,17,17,.55);
+}
+
+
+/* PROJECT FOCUS */
+
+.v5-project-outcome {
+  max-width: 400px;
+  margin-top: 30px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(17,17,17,.10);
+  border-bottom: 1px solid rgba(17,17,17,.10);
+}
+
+.v5-project-outcome span {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(17,17,17,.30);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+
+.v5-project-outcome strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+
+/* TAGS */
+
+.v5-project-bottom {
+  margin-top: 35px;
+}
+
+.v5-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v5-project-tags span {
+  padding: 8px 12px;
+  border: 1px solid rgba(17,17,17,.11);
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(17,17,17,.50);
+  transition: .3s ease;
+}
+
+.v5-project-tags span:hover {
+  border-color: #315BEF;
+  background: #315BEF;
+  color: white;
+}
+
+
+/* VIEW PROJECT */
+
+.v5-view-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  width: fit-content;
+  margin-top: 26px;
+  color: #111;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .1em;
+}
+
+.v5-view-project i {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #111;
+  color: #D4AF37;
+  font-style: normal;
+  transition: .4s cubic-bezier(.16,1,.3,1);
+}
+
+.v5-view-project:hover i {
+  transform: rotate(45deg) scale(1.08);
+  background: #315BEF;
+  color: white;
+}
+
+
+/* RIGHT VISUAL */
+
+.v5-project-visual {
+  position: relative;
+  min-height: 540px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #111;
+  box-shadow: 0 25px 65px rgba(0,0,0,.15);
+  transition:
+    transform .55s cubic-bezier(.16,1,.3,1),
+    box-shadow .4s ease;
+}
+
+.v5-project-card:hover .v5-project-visual {
+  transform: translateY(-5px) scale(1.008);
+  box-shadow: 0 35px 80px rgba(0,0,0,.20);
+}
+
+
+/* BROWSER BAR */
+
+.v5-visual-toolbar {
+  position: relative;
+  z-index: 5;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 17px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: #0d0d0d;
+  color: rgba(255,255,255,.32);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+
+.v5-browser-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.v5-browser-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+}
+
+.v5-browser-dots span:first-child {
+  background: #D4AF37;
+}
+
+.v5-browser-dots span:nth-child(2) {
+  background: #315BEF;
+}
+
+
+/* EXISTING PROJECT VISUAL */
+
+.v5-visual-inner {
+  position: absolute;
+  inset: 48px 0 0;
+  overflow: hidden;
+  transition: transform .7s cubic-bezier(.16,1,.3,1);
+}
+
+.v5-project-card:hover .v5-visual-inner {
+  transform: scale(1.025);
+}
+
+
+/* FLOATING VISUAL LABEL */
+
+.v5-visual-overlay {
+  position: absolute;
+  z-index: 8;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px;
+  background: rgba(10,10,10,.78);
+  backdrop-filter: blur(15px);
+  color: rgba(255,255,255,.72);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  transition: .35s ease;
+}
+
+.v5-project-card:hover .v5-visual-overlay {
+  transform: translateY(-5px);
+  background: #315BEF;
+  color: white;
+}
+
+
+/* BOTTOM BLUE → GOLD ACCENT */
+
+.v5-project-accent {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #315BEF 0%,
+    #315BEF 60%,
+    #D4AF37 100%
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .6s cubic-bezier(.16,1,.3,1);
+}
+
+.v5-project-card:hover .v5-project-accent {
+  transform: scaleX(1);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+  .v5-project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v5-project-content {
+    min-height: auto;
+  }
+
+  .v5-project-visual {
+    min-height: 470px;
+  }
+}
+
+@media (max-width: 640px) {
+  .v5-project-card {
+    padding: 19px;
+    border-radius: 21px;
+  }
+
+  .v5-project-grid {
+    gap: 30px;
+  }
+
+  .v5-project-title {
+    font-size: clamp(3rem,14vw,4.5rem);
+  }
+
+  .v5-project-visual {
+    min-height: 380px;
+  }
+}
+
+
+/* ==========================================================
+   PROCESS — READABILITY FIX
+   Cream background par washed-out white text remove
+========================================================== */
+
+/* Process section ke actual step rows */
+#process .process-step h3,
+#process .process-step h2 {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+/* Step description */
+#process .process-step p {
+  color: rgba(17,17,17,.62) !important;
+  opacity: 1 !important;
+}
+
+/* PHASE / small metadata */
+#process .process-step [class*="uppercase"] {
+  color: rgba(17,17,17,.38) !important;
+}
+
+/* Icons */
+#process .process-step svg {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================
+   FALLBACK — current ProcessStep doesn't have process-step
+   class ho to Process section ke rows ko directly target karo
+========================================================== */
+
+#process article h3,
+#process article h2 {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+#process article p {
+  color: rgba(17,17,17,.60) !important;
+  opacity: 1 !important;
+}
+
+#process article svg {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+/* Main step title — Discover / Design / Develop etc. */
+#process article [class*="text-4xl"],
+#process article [class*="text-5xl"],
+#process article [class*="text-6xl"] {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+/* Divider visibility */
+#process article {
+  border-color: rgba(17,17,17,.13) !important;
+}
+
+
+/* ==========================================================
+   PRODUCT JOURNEY BAR
+========================================================== */
+
+#process .product-journey,
+#process [class*="journey"] {
+  color: rgba(17,17,17,.65);
+}
+
+/* ==========================================================
+   PROCESS HOVER — subtle premium interaction
+========================================================== */
+
+@media (hover: hover) {
+
+  #process article {
+    transition:
+      transform 350ms cubic-bezier(.16,1,.3,1),
+      background-color 350ms ease,
+      border-color 350ms ease !important;
+  }
+
+  #process article:hover {
+    transform: translateX(7px);
+    border-color: rgba(49,91,239,.35) !important;
+    background: rgba(49,91,239,.025);
+  }
+
+  #process article:hover h3,
+  #process article:hover h2 {
+    color: #315BEF !important;
+  }
+
+}
+
+
+/* Don't change intentionally faded hero line */
+#process > * {
+  --process-readable-black: #111111;
+}
+
+
+/* ==========================================================
+   PROCESS HEADER — READABILITY FIX
+========================================================== */
+
+/* Main intro description */
+#process .process-intro-copy {
+  color: rgba(17,17,17,.62) !important;
+  opacity: 1 !important;
+}
+
+/* From idea → growth */
+#process .process-growth-pill {
+  color: #111111 !important;
+  border-color: rgba(212,175,55,.55) !important;
+  background: rgba(212,175,55,.07) !important;
+  opacity: 1 !important;
+}
+
+/* subtle hover */
+#process .process-growth-pill:hover {
+  background: #D4AF37 !important;
+  border-color: #D4AF37 !important;
+  color: #111111 !important;
+}
+
+
+/* ==========================================================
+   PROCESS HEADER — FINAL VISIBILITY FIX
+========================================================== */
+
+#process .process-intro-copy {
+  color: rgba(17, 17, 17, 0.68) !important;
+  opacity: 1 !important;
+  font-weight: 500;
+}
+
+#process .process-growth-pill {
+  color: #111111 !important;
+  opacity: 1 !important;
+
+  border-color: rgba(212, 175, 55, 0.55) !important;
+  background: rgba(212, 175, 55, 0.08) !important;
+
+  font-weight: 800;
+
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    transform 300ms cubic-bezier(.16,1,.3,1);
+}
+
+@media (hover: hover) {
+  #process .process-growth-pill:hover {
+    color: #111111 !important;
+    background: #D4AF37 !important;
+    border-color: #D4AF37 !important;
+    transform: translateY(-2px);
+  }
+}
+
+
+/* ==========================================================
+   TCONGS V6 — PREMIUM CONVERSION HERO
+========================================================== */
+
+#home {
+  position: relative;
+  isolation: isolate;
+}
+
+/* subtle editorial grid */
+
+#home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(17,17,17,.032) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(17,17,17,.032) 1px,
+      transparent 1px
+    );
+
+  background-size: 72px 72px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      rgba(0,0,0,.55),
+      transparent 80%
+    );
+}
+
+
+/* premium blue atmosphere */
+
+#home::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 600px;
+  height: 600px;
+
+  right: -180px;
+  top: 80px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(49,91,239,.10),
+      rgba(49,91,239,.025) 45%,
+      transparent 70%
+    );
+
+  filter: blur(15px);
+  pointer-events: none;
+}
+
+
+/* HERO TITLE */
+
+#home .hero-title {
+  max-width: 980px;
+
+  font-size:
+    clamp(5rem, 9.3vw, 10.2rem);
+
+  line-height: .79 !important;
+
+  letter-spacing:
+    -.082em !important;
+}
+
+#home .hero-title-line {
+  display: block;
+  overflow: hidden;
+}
+
+#home .hero-title-digital,
+#home .hero-title-line:nth-child(2) {
+  color: #315BEF;
+}
+
+
+/* tiny gold accent on punctuation */
+
+#home .hero-blue-dot {
+  color: #D4AF37 !important;
+}
+
+
+/* HERO BODY */
+
+#home .hero-copy {
+  max-width: 500px !important;
+
+  font-size: 17px !important;
+  line-height: 1.72 !important;
+
+  color:
+    rgba(17,17,17,.66) !important;
+}
+
+
+/* ==========================================================
+   HERO PROOF STRIP
+========================================================== */
+
+.hero-proof-strip {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0,1fr));
+
+  max-width: 680px;
+
+  margin-top: 40px;
+
+  border-top:
+    1px solid rgba(17,17,17,.12);
+
+  border-bottom:
+    1px solid rgba(17,17,17,.12);
+}
+
+
+.hero-proof-item {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 13px;
+
+  min-height: 92px;
+
+  padding: 19px 18px 18px 0;
+}
+
+
+.hero-proof-item:not(:last-child) {
+  border-right:
+    1px solid rgba(17,17,17,.10);
+
+  margin-right: 18px;
+}
+
+
+.hero-proof-item > strong {
+  color: #D4AF37;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  letter-spacing: .12em;
+
+  padding-top: 3px;
+}
+
+
+.hero-proof-item > span {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  color: #111;
+
+  font-size: 13px;
+
+  font-weight: 850;
+}
+
+
+.hero-proof-item small {
+  max-width: 130px;
+
+  color:
+    rgba(17,17,17,.43);
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  line-height: 1.45;
+}
+
+
+/* hover */
+
+.hero-proof-item::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -1px;
+
+  width: 0;
+  height: 2px;
+
+  background: #315BEF;
+
+  transition:
+    width .45s cubic-bezier(.16,1,.3,1);
+}
+
+
+.hero-proof-item:hover::after {
+  width: calc(100% - 18px);
+}
+
+
+/* ==========================================================
+   HERO VISUAL — MAKE IT FEEL MORE IMPORTANT
+========================================================== */
+
+.hero-product-stage {
+  position: relative;
+
+  transform:
+    translateY(12px) scale(1.04);
+
+  transform-origin: center;
+
+  transition:
+    transform .6s cubic-bezier(.16,1,.3,1);
+}
+
+
+@media (hover:hover) {
+
+  .hero-product-stage:hover {
+    transform:
+      translateY(5px) scale(1.055);
+  }
+
+}
+
+
+/* ==========================================================
+   STATS — PREMIUM TRUST STRIP
+========================================================== */
+
+#about {
+  position: relative;
+}
+
+#about .stats-card {
+  overflow: hidden;
+
+  transition:
+    background-color .35s ease,
+    transform .4s cubic-bezier(.16,1,.3,1);
+}
+
+
+#about .stats-card::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #315BEF,
+      #D4AF37
+    );
+
+  transform: scaleX(0);
+
+  transform-origin: left;
+
+  transition:
+    transform .45s cubic-bezier(.16,1,.3,1);
+}
+
+
+@media (hover:hover) {
+
+  #about .stats-card:hover {
+    background:
+      rgba(255,255,255,.40);
+
+    transform:
+      translateY(-4px);
+  }
+
+  #about .stats-card:hover::after {
+    transform: scaleX(1);
+  }
+
+}
+
+
+/* ==========================================================
+   SECTION RHYTHM
+========================================================== */
+
+.v3-heading h2 {
+  font-size:
+    clamp(3.8rem,7vw,7.8rem);
+
+  line-height: .87;
+
+  letter-spacing: -.07em;
+}
+
+
+.v3-heading-copy {
+  font-size: 16px !important;
+
+  line-height: 1.7 !important;
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 767px) {
+
+  #home .hero-title {
+    font-size:
+      clamp(4rem,16vw,6.4rem);
+
+    line-height: .82 !important;
+  }
+
+
+  .hero-proof-strip {
+    grid-template-columns: 1fr;
+
+    margin-top: 32px;
+  }
+
+
+  .hero-proof-item {
+    min-height: auto;
+
+    padding: 16px 0;
+  }
+
+
+  .hero-proof-item:not(:last-child) {
+    margin-right: 0;
+
+    border-right: 0;
+
+    border-bottom:
+      1px solid rgba(17,17,17,.08);
+  }
+
+
+  .hero-product-stage {
+    transform: none;
+  }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-product-stage,
+  .hero-proof-item::after,
+  #about .stats-card,
+  #about .stats-card::after {
+    transition: none !important;
+  }
+
+}
+

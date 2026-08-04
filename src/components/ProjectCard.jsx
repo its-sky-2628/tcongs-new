@@ -8,154 +8,120 @@ export default function ProjectCard({
   index,
 }) {
   return (
-    <article
-      className="
-        project-interactive-card
-        border
-        border-black/10
-        rounded-[24px]
-        px-6
-        py-12
-        md:px-8
-        md:py-16
-      "
-    >
-      <div
-        className="
-          grid
-          gap-10
-          lg:grid-cols-[.42fr_1.58fr]
-        "
-      >
-        <Reveal>
-          <div
-            className="
-              flex
-              h-full
-              flex-col
-              justify-between
-            "
-          >
-            <div>
-              <span
-                className="
-                  text-[10px]
-                  font-black
-                  tracking-[0.15em]
-                  text-black/30
-                "
-              >
-                {project.number}
-              </span>
+    <article className="v5-project-card">
 
-              <p
-                className="
-                  mt-7
-                  text-[10px]
-                  font-bold
-                  uppercase
-                  tracking-[0.14em]
-                  text-black/35
-                "
-              >
+      {/* TOP META */}
+      <div className="v5-project-top">
+        <div className="v5-project-index">
+          <span>{project.number}</span>
+          <i />
+          <span>CASE STUDY</span>
+        </div>
+
+        <div className="v5-project-year">
+          <span className="v5-live-dot" />
+          {project.year}
+        </div>
+      </div>
+
+      <div className="v5-project-grid">
+
+        {/* LEFT CONTENT */}
+        <Reveal>
+          <div className="v5-project-content">
+
+            <div>
+              <p className="v5-project-category">
                 {project.category}
               </p>
 
-              <h3
-                className="
-                  mt-3
-                  text-[clamp(2.4rem,4vw,4.7rem)]
-                  font-black
-                  leading-[0.9]
-                  tracking-[-0.065em]
-                "
-              >
+              <h3 className="v5-project-title">
                 {project.title}
               </h3>
 
-              <p
-                className="
-                  mt-6
-                  max-w-[390px]
-                  text-[15px]
-                  leading-7
-                  text-black/55
-                "
-              >
+              <p className="v5-project-description">
                 {project.description}
               </p>
 
               {project.outcome && (
-                <div className="project-outcome">
-                  <span>FOCUS</span>
-                  <strong>{project.outcome}</strong>
+                <div className="v5-project-outcome">
+                  <span>PROJECT FOCUS</span>
+
+                  <strong>
+                    {project.outcome}
+                  </strong>
                 </div>
               )}
             </div>
 
-            <div className="mt-10">
-              <div className="flex flex-wrap gap-2">
+            <div className="v5-project-bottom">
+
+              <div className="v5-project-tags">
                 {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="
-                      rounded-full
-                      border
-                      border-black/10
-                      px-3 py-1.5
-                      text-[9px]
-                      font-bold
-                      uppercase
-                      tracking-[0.1em]
-                      text-black/40
-                    "
-                  >
+                  <span key={tag}>
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <div
-                className="
-                  mt-8
-                  flex
-                  items-center
-                  gap-3
-                  text-xs
-                  font-bold
-                  uppercase
-                  tracking-[0.1em]
-                "
+              <a
+                href="#contact"
+                className="v5-view-project"
               >
-                View project
+                <span>VIEW PROJECT</span>
 
-                <span
-                  className="
-                    flex h-9 w-9
-                    items-center
-                    justify-center
-                    rounded-full
-                    bg-[#111111]
-                    text-[#315BEF]
-                  "
-                >
-                  <ArrowUpRight size={15} />
-                </span>
-              </div>
+                <i>
+                  <ArrowUpRight size={17} />
+                </i>
+              </a>
+
             </div>
+
           </div>
         </Reveal>
 
+
+        {/* RIGHT VISUAL */}
         <Reveal
           delay={0.08}
           y={50}
         >
-          <ProjectVisual
-            theme={project.theme}
-            number={project.number}
-          />
+          <div className="v5-project-visual">
+
+            <div className="v5-visual-toolbar">
+              <div className="v5-browser-dots">
+                <span />
+                <span />
+                <span />
+              </div>
+
+              <span>
+                TCONGS / {project.number}
+              </span>
+            </div>
+
+            <div className="v5-visual-inner">
+              <ProjectVisual
+                theme={project.theme}
+                number={project.number}
+              />
+            </div>
+
+            <div className="v5-visual-overlay">
+              <span>
+                {project.category}
+              </span>
+
+              <ArrowUpRight size={18} />
+            </div>
+
+          </div>
         </Reveal>
+
       </div>
+
+      <div className="v5-project-accent" />
+
     </article>
   );
 }

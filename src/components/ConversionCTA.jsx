@@ -15,9 +15,9 @@ export default function ConversionCTA() {
             </div>
 
             <h2>
-              HAVE AN IDEA?
+              READY TO BUILD?
               <br />
-              <span>LET'S BUILD IT.</span>
+              <span>LET'S SHIP IT.</span>
             </h2>
 
             <div className="conversion-cta-bottom">

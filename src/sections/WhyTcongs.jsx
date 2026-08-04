@@ -56,11 +56,11 @@ export default function WhyTcongs() {
                   tracking-[-0.07em]
                 "
               >
-                MORE THAN
+                BUILT LIKE A
                 <br />
 
                 <span className="text-black/20">
-                  JUST CODE.
+                  PRODUCT TEAM.
                 </span>
               </h2>
             </Reveal>

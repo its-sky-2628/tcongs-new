@@ -64,6 +64,7 @@ export default function Process() {
               >
                 <p
                   className="
+                    process-intro-copy
                     max-w-[530px]
                     text-base
                     leading-7
@@ -78,9 +79,9 @@ export default function Process() {
 
                 <span
                   className="
+                    process-growth-pill
                     rounded-full
                     border
-                    border-black/10
                     px-4 py-2
                     text-[9px]
                     font-bold

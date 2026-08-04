@@ -68,7 +68,7 @@ export default function Hero() {
                     },
                   }}
                 >
-                  WE BUILD
+                  FROM IDEA
                 </motion.span>
               </span>
 
@@ -87,7 +87,7 @@ export default function Hero() {
                     },
                   }}
                 >
-                  DIGITAL
+                  TO DIGITAL
                 </motion.span>
               </span>
 
@@ -106,7 +106,7 @@ export default function Hero() {
                     },
                   }}
                 >
-                  PRODUCTS<span className="hero-blue-dot">.</span>
+                  IMPACT<span className="hero-blue-dot">.</span>
                 </motion.span>
               </span>
             </motion.h1>
@@ -129,9 +129,9 @@ export default function Hero() {
                   md:text-lg
                 "
               >
-                From strategy to launch, we design and engineer
-                fast, scalable digital products built to turn
-                ambitious ideas into real business experiences.
+                One connected product team for strategy, design and
+                engineering. We turn ambitious ideas into polished
+                digital experiences built to launch, perform and grow.
               </p>
 
               {/* CTA BUTTONS */}
@@ -194,7 +194,7 @@ export default function Hero() {
 
                 {/* SECONDARY */}
                 <a
-                  href="#services"
+                  href="#work"
                   className="
                     group
                     inline-flex
@@ -221,7 +221,7 @@ export default function Hero() {
                   "
                 >
                   <span>
-                    View services
+                    Explore our work
                   </span>
 
                   <span

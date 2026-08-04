@@ -1,18 +1,18 @@
 export const stats = [
   {
     value: "WEB",
-    label: "Modern digital experiences",
+    label: "High-performance digital experiences",
   },
   {
     value: "APP",
-    label: "Mobile product development",
+    label: "Scalable mobile product development",
   },
   {
     value: "UI/UX",
-    label: "Product-first design",
+    label: "Product-first interface design",
   },
   {
     value: "GROW",
-    label: "Digital growth support",
+    label: "Built beyond the initial launch",
   },
 ];

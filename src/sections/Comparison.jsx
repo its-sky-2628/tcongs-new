@@ -98,11 +98,11 @@ export default function Comparison() {
                 tracking-[-0.065em]
               "
             >
-              A DIFFERENT WAY
+              NOT JUST ANOTHER
               <br />
 
               <span className="text-white/20">
-                TO BUILD.
+                DEV AGENCY.
               </span>
             </h2>
 
@@ -114,9 +114,9 @@ export default function Comparison() {
                 text-white/40
               "
             >
-              A connected product approach instead
-              of treating design, technology and
-              growth as separate conversations.
+              One connected team across strategy, design and
+              engineering — built around the product instead
+              of disconnected handoffs.
             </p>
           </div>
         </Reveal>
