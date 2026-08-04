@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 import Container from "../components/Container";
 import SectionLabel from "../components/SectionLabel";
@@ -13,68 +14,68 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="
-        bg-[#f3f0e9]
-        py-24
-        md:py-32
-      "
+      className="final-faq"
     >
       <Container>
-        <div
-          className="
-            grid
-            gap-14
-            lg:grid-cols-[.5fr_1.5fr]
-          "
-        >
+
+        <div className="final-faq-layout">
+
           <Reveal>
-            <div className="lg:sticky lg:top-32">
+            <aside className="final-faq-aside">
+
               <SectionLabel>
                 FAQ
               </SectionLabel>
 
-              <p
-                className="
-                  mt-8
-                  max-w-[300px]
-                  text-sm
-                  leading-6
-                  text-black/45
-                "
-              >
-                A few common questions about
-                projects, collaboration and how
-                working with Tcongs can begin.
+              <p>
+                Practical answers about scope,
+                timelines, pricing, technology
+                and what happens after launch.
               </p>
-            </div>
+
+              <a href="#contact">
+                ASK SOMETHING ELSE
+
+                <span>
+                  <ArrowUpRight size={15} />
+                </span>
+              </a>
+
+            </aside>
           </Reveal>
 
-          <div>
+
+          <div className="final-faq-main">
+
             <Reveal>
-              <h2
-                className="
-                  mb-16
-                  text-[clamp(3.5rem,7vw,7.5rem)]
-                  font-black
-                  leading-[0.88]
-                  tracking-[-0.07em]
-                "
-              >
+              <p className="final-faq-kicker">
+                BEFORE WE START
+              </p>
+
+              <h2>
                 QUESTIONS?
                 <br />
 
-                <span className="text-black/16">
+                <span>
                   START HERE.
                 </span>
               </h2>
             </Reveal>
 
-            <div
-              className="
-                border-b
-                border-black/10
-              "
-            >
+            <Reveal delay={0.08}>
+              <div className="final-faq-meta">
+                <span>
+                  08 COMMON QUESTIONS
+                </span>
+
+                <span>
+                  PROJECTS / PROCESS / SUPPORT
+                </span>
+              </div>
+            </Reveal>
+
+            <div className="final-faq-list">
+
               {faqs.map((item, index) => (
                 <FaqItem
                   key={item.question}
@@ -90,9 +91,13 @@ export default function FAQ() {
                   }
                 />
               ))}
+
             </div>
+
           </div>
+
         </div>
+
       </Container>
     </section>
   );

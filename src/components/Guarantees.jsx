@@ -1,119 +1,145 @@
 import {
-  ArrowUpRight,
   MessageSquareMore,
   ShieldCheck,
   Clock3,
   LifeBuoy,
+  ArrowUpRight,
 } from "lucide-react";
 
-const items = [
+const commitments = [
   {
     number: "01",
     title: "Transparent Communication",
+    short: "Stay informed.",
     icon: MessageSquareMore,
     text:
-      "Priorities, progress and important decisions stay visible throughout the project — without unnecessary guesswork.",
+      "Priorities, progress and important decisions stay visible throughout the project, so everyone knows what is happening and what comes next.",
   },
-
   {
     number: "02",
     title: "Quality Development",
+    short: "Built with care.",
     icon: ShieldCheck,
     text:
-      "We build around usability, performance, responsive behaviour and maintainable engineering decisions.",
+      "We focus on usability, responsive behaviour, performance and maintainable engineering rather than treating development as simple implementation.",
   },
-
   {
     number: "03",
-    title: "On-Time Delivery",
+    title: "Focused Delivery",
+    short: "Keep momentum.",
     icon: Clock3,
     text:
-      "Clear milestones and focused execution keep the project moving toward agreed delivery goals.",
+      "Clear milestones and focused execution help the project move consistently toward agreed delivery goals without unnecessary complexity.",
   },
-
   {
     number: "04",
     title: "Post-launch Support",
+    short: "Keep improving.",
     icon: LifeBuoy,
     text:
-      "Launch is not treated as the end. We can help refine, improve and evolve the product as real needs emerge.",
+      "Launch does not have to be the finish line. Products can continue evolving through improvements, support and future iterations.",
   },
 ];
 
 export default function Guarantees() {
   return (
     <section
-      className="v3-guarantees"
       id="commitments"
+      className="final-trust"
     >
-      <div className="v3-wrap">
+      <div className="final-trust-wrap">
 
-        <div className="v3-heading">
+        <div className="final-trust-head">
+
           <div>
-            <p className="v3-kicker">
+            <p className="final-trust-kicker">
               THE TCONGS STANDARD
             </p>
 
             <h2>
               BUILT ON
               <br />
-
               <span>
                 COMMITMENT.
               </span>
             </h2>
           </div>
 
-          <p className="v3-heading-copy">
-            Great digital products depend on more than
-            code. Communication, quality, delivery and
-            support shape the experience too.
+          <p className="final-trust-copy">
+            A strong product needs more than a polished
+            interface. The way it is communicated, built,
+            delivered and supported matters too.
           </p>
+
         </div>
 
-        <div className="v3-guarantee-grid">
 
-          {items.map((item) => {
+        <div className="final-trust-grid">
+
+          {commitments.map((item) => {
             const Icon = item.icon;
 
             return (
               <article
                 key={item.number}
-                className="v3-guarantee"
+                className="final-trust-card"
               >
-                <div className="v3-guarantee-top">
 
+                <div className="final-trust-card-top">
                   <span>
                     {item.number}
                   </span>
 
                   <div>
-                    <Icon size={20} />
+                    <Icon size={21} />
                   </div>
-
                 </div>
 
-                <div className="v3-guarantee-copy">
+                <div className="final-trust-card-content">
+
+                  <p className="final-trust-short">
+                    {item.short}
+                  </p>
 
                   <h3>
                     {item.title}
                   </h3>
 
-                  <p>
+                  <p className="final-trust-text">
                     {item.text}
                   </p>
 
                 </div>
 
                 <ArrowUpRight
-                  className="v3-guarantee-arrow"
-                  size={19}
+                  size={18}
+                  className="final-trust-arrow"
                 />
+
               </article>
             );
           })}
 
         </div>
+
+        <div className="final-trust-footer">
+          <span>
+            STRATEGY
+          </span>
+          <span>
+            DESIGN
+          </span>
+          <span>
+            ENGINEERING
+          </span>
+          <span>
+            DELIVERY
+          </span>
+          <span>
+            SUPPORT
+          </span>
+        </div>
+
       </div>
     </section>
   );

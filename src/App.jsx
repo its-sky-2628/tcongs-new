@@ -77,6 +77,8 @@ export default function App() {
 
         <CapabilitiesMarquee />
 
+        <Guarantees />
+
         <ClientExperience />
 
         <ProofStatement />

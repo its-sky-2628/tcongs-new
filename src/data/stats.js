@@ -1,18 +1,22 @@
 export const stats = [
   {
-    value: "WEB",
-    label: "High-performance digital experiences",
+    value: "END-TO-END",
+    label: "Product Delivery",
+    detail: "Strategy → Design → Development",
   },
   {
-    value: "APP",
-    label: "Scalable mobile product development",
+    value: "WEB + APP",
+    label: "Digital Products",
+    detail: "Responsive experiences across platforms",
   },
   {
-    value: "UI/UX",
-    label: "Product-first interface design",
+    value: "MODERN",
+    label: "Technology Stack",
+    detail: "Built with scalable modern technologies",
   },
   {
-    value: "GROW",
-    label: "Built beyond the initial launch",
+    value: "POST-LAUNCH",
+    label: "Product Support",
+    detail: "Support beyond the initial release",
   },
 ];

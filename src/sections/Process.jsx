@@ -1,7 +1,6 @@
 import Container from "../components/Container";
 import SectionLabel from "../components/SectionLabel";
 import Reveal from "../components/Reveal";
-import ProcessStep from "../components/ProcessStep";
 
 import { processSteps } from "../data/process";
 
@@ -9,127 +8,138 @@ export default function Process() {
   return (
     <section
       id="process"
-      className="
-        bg-[#f3f0e9]
-        py-24
-        md:py-32
-      "
+      className="final-process"
     >
       <Container>
-        <div
-          className="
-            grid
-            gap-12
-            pb-20
-            lg:grid-cols-[.65fr_1.35fr]
-          "
-        >
+
+        <div className="final-process-head">
+
           <Reveal>
-            <SectionLabel>
-              How we work
-            </SectionLabel>
+            <div className="final-process-side">
+              <SectionLabel>
+                How we work
+              </SectionLabel>
+
+              <div className="final-process-index">
+                <span>05</span>
+                <p>
+                  CONNECTED
+                  <br />
+                  PHASES
+                </p>
+              </div>
+            </div>
           </Reveal>
 
           <div>
             <Reveal>
-              <h2
-                className="
-                  max-w-[1000px]
-                  text-[clamp(3.6rem,7.5vw,8rem)]
-                  font-black
-                  leading-[0.87]
-                  tracking-[-0.075em]
-                "
-              >
+              <p className="final-process-kicker">
+                FROM FIRST CONVERSATION TO RELEASE
+              </p>
+
+              <h2 className="final-process-title">
                 CLEAR FROM
                 <br />
-
-                <span className="text-black/16">
+                <span>
                   START TO SHIP.
                 </span>
               </h2>
             </Reveal>
 
-            <Reveal delay={0.1}>
-              <div
-                className="
-                  mt-10
-                  flex
-                  flex-col
-                  gap-6
-                  md:flex-row
-                  md:items-start
-                  md:justify-between
-                "
-              >
-                <p
-                  className="
-                    process-intro-copy
-                    max-w-[530px]
-                    text-base
-                    leading-7
-                    text-black/50
-                    md:text-lg
-                  "
-                >
-                  One connected delivery journey — from understanding
-                  the problem to launching, learning and improving
-                  the product after it reaches real users.
+            <Reveal delay={0.08}>
+              <div className="final-process-intro">
+                <p>
+                  One connected delivery journey from understanding
+                  the problem to designing, building, testing and
+                  launching the product.
                 </p>
 
-                <span
-                  className="
-                    process-growth-pill
-                    rounded-full
-                    border
-                    px-4 py-2
-                    text-[9px]
-                    font-bold
-                    uppercase
-                    tracking-[0.14em]
-                    text-black/40
-                  "
-                >
-                  From idea → launch
+                <span>
+                  IDEA → LAUNCH
                 </span>
               </div>
             </Reveal>
           </div>
+
         </div>
 
-        <Reveal delay={0.12}>
-          <div className="process-journey">
-            <div className="process-journey-top">
+
+        <Reveal delay={0.1}>
+          <div className="final-process-map">
+
+            <div className="final-process-map-top">
               <span>PRODUCT JOURNEY</span>
-              <span>01 → 05</span>
+              <span>01 — 05</span>
             </div>
 
-            <div className="process-journey-track">
-              <span />
+            <div className="final-process-line">
+              <i />
             </div>
 
-            <div className="process-journey-labels">
-              <span>Discover</span>
-              <span>Design</span>
-              <span>Develop</span>
-              <span>Test</span>
-              <span>Launch</span>
+            <div className="final-process-labels">
+              {processSteps.map((step) => (
+                <div key={step.number}>
+                  <span>{step.number}</span>
+                  <strong>{step.title}</strong>
+                </div>
+              ))}
             </div>
+
           </div>
         </Reveal>
 
-        <div>
-          {processSteps.map(
-            (step, index) => (
-              <ProcessStep
+
+        <div className="final-process-steps">
+
+          {processSteps.map((step, index) => {
+            const Icon = step.icon;
+
+            return (
+              <Reveal
                 key={step.number}
-                step={step}
-                index={index}
-                total={processSteps.length}
-              />
-            )
-          )}
+                delay={index * 0.04}
+              >
+                <article className="final-process-step">
+
+                  <div className="final-process-number">
+                    {step.number}
+                  </div>
+
+                  <div className="final-process-icon">
+                    <Icon size={22} />
+                  </div>
+
+                  <div className="final-process-step-title">
+                    <span>
+                      {step.phase}
+                    </span>
+
+                    <h3>
+                      {step.title}
+                    </h3>
+                  </div>
+
+                  <div className="final-process-description">
+                    <span>
+                      {step.label}
+                    </span>
+
+                    <p>
+                      {step.description}
+                    </p>
+                  </div>
+
+                  <div className="final-process-arrow">
+                    →
+                  </div>
+
+                </article>
+              </Reveal>
+            );
+          })}
+
         </div>
+
       </Container>
     </section>
   );
