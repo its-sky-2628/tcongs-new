@@ -18900,3 +18900,122 @@ nav a {
   transform:translateY(-2px);
 }
 
+
+/* ==========================================================
+   HERO PROOF STRIP — PREMIUM HOVER
+========================================================== */
+
+.hero-proof-item{
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:18px;
+
+  transition:
+    transform .45s cubic-bezier(.16,1,.3,1),
+    border-color .35s ease,
+    background .35s ease,
+    box-shadow .45s ease;
+}
+
+.hero-proof-item::before{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  background:
+    radial-gradient(circle at top right,
+    rgba(212,175,55,.18),
+    transparent 70%);
+
+  opacity:0;
+  transition:.4s ease;
+}
+
+.hero-proof-item:hover{
+
+  transform:
+    translateY(-10px);
+
+  border-color:#D4AF37;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(212,175,55,.08),
+      rgba(255,255,255,.95)
+    );
+
+  box-shadow:
+    0 18px 45px rgba(212,175,55,.18);
+}
+
+.hero-proof-item:hover::before{
+  opacity:1;
+}
+
+/* NUMBER */
+
+.hero-proof-item strong{
+  transition:
+    color .35s,
+    transform .35s;
+}
+
+.hero-proof-item:hover strong{
+  color:#D4AF37;
+  transform:scale(1.08);
+}
+
+/* TITLE */
+
+.hero-proof-item span{
+  transition:
+    color .35s;
+}
+
+.hero-proof-item:hover span{
+  color:#111;
+}
+
+/* DESCRIPTION */
+
+.hero-proof-item small{
+  transition:
+    color .35s;
+}
+
+.hero-proof-item:hover small{
+  color:#7a5b00;
+}
+
+/* GOLD LINE */
+
+.hero-proof-item::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+
+  width:0;
+  height:2px;
+
+  background:linear-gradient(90deg,#D4AF37,#FFD76A);
+
+  transition:width .45s ease;
+}
+
+.hero-proof-item:hover::after{
+  width:100%;
+}
+
+@media(max-width:768px){
+
+  .hero-proof-item:hover{
+    transform:translateY(-5px);
+  }
+
+}
+
